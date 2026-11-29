@@ -1,0 +1,368 @@
+
+/* @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Fira+Mono:wght@400;500;700&display=swap'); */
+
+/* ==========================================================================
+   CONFIGURACIÓN 100% OPERATIVA PARA MDBOOK (Halcón68)
+   ========================================================================== */
+
+/* 1. ANCHOS DE LA INTERFAZ */
+
+/* Cambia el ancho inicial del sidebar usando la variable interna que mdBook espera */
+:root {
+    --sidebar-target-width: 380px; /* Un pelín más compacto para dar aire al centro */
+    --content-max-width: 1200px;   /* Ancho amplio para código y diagramas ASCII */
+}
+
+/* 2. TIPOGRAFÍAS Y FUENTES DEL DOCUMENTO */
+
+body, .content main {
+    font-family: 'DejaVu Sans', sans-serif !important;
+    font-size: 16px;   
+    line-height: 1.7 !important;       /* Un poco más de separación entre líneas */
+    letter-spacing: 0.015em !important; /* Separa ligeramente las letras para que respiren */
+}
+
+/* Títulos H2 completos en verde */
+.content h2, 
+.content h2 a {
+    color: #0a5615 !important;
+}
+
+/* Títulos H3 completos en marrón */
+.content h3, 
+.content h3 a {
+    color: #95440a !important;
+}
+
+/* 3. BLOQUES DE CÓDIGO */
+
+code, pre {
+    /* font-family: 'Fira Code', Consolas, Monaco, monospace !important; */
+    font-family: 'DejaVu Sans Mono', Consolas, Monaco, monospace !important;
+    font-size: 1em !important;
+}
+
+/* ==========================================================================
+   Tus estilos personalizados existentes en custom.css van aquí arriba
+   CSS para resaltado de código en los listados
+   ========================================================================== */
+
+/* 1. VARIANTE MODO AUTOMÁTICO (Cuando el sistema operativo/navegador está en oscuro) */
+@media (prefers-color-scheme: dark) {
+  .hljs-comment, .hljs-quote { color: #75715e !important; font-style: italic !important; }
+  .hljs-variable, .hljs-template-variable, .hljs-attribute, .hljs-attr, .hljs-tag, .hljs-name, .hljs-regexp, .hljs-link, .hljs-selector-id, .hljs-selector-class { color: #f8f8f2 !important; }
+  .hljs-number, .hljs-meta, .hljs-built_in, .hljs-builtin-name, .hljs-literal, .hljs-type, .hljs-params { color: #ab9df2 !important; }
+  .hljs-string, .hljs-symbol, .hljs-bullet { color: #ffd866 !important; }
+  .hljs-title, .hljs-section { color: #a6e22e !important; }
+  .hljs-keyword, .hljs-selector-tag { color: #ff007f !important; font-weight: bold !important; }
+  
+  /* CORRECCIÓN: Aplicar fondo negro y display solo a bloques dentro de <pre> */
+  pre > .hljs { display: block !important; overflow-x: auto !important; background: #121214 !important; color: #f8f8f2 !important; }
+  
+  .hljs-emphasis { font-style: italic !important; }
+  .hljs-strong { font-weight: bold !important; }
+  .hljs-addition { color: #a6e22e !important; background-color: #222526 !important; }
+  .hljs-deletion { color: #ff453a !important; background-color: #222526 !important; }
+}
+
+/* 2. VARIANTES TEMAS OSCUROS NATIVOS (Cuando cambias el tema en el menú de la web) */
+
+/* Comentarios */
+html.coal .hljs-comment, html.coal .hljs-quote,
+html.navy .hljs-comment, html.navy .hljs-quote,
+html.ayu  .hljs-comment, html.ayu  .hljs-quote {
+  color: #75715e !important;
+  font-style: italic !important;
+}
+
+/* Variables y Texto plano */
+html.coal .hljs-variable, html.coal .hljs-template-variable, html.coal .hljs-attribute, html.coal .hljs-attr, html.coal .hljs-tag, html.coal .hljs-name, html.coal .hljs-regexp, html.coal .hljs-link, html.coal .hljs-selector-id, html.coal .hljs-selector-class,
+html.navy .hljs-variable, html.navy .hljs-template-variable, html.navy .hljs-attribute, html.navy .hljs-attr, html.navy .hljs-tag, html.navy .hljs-name, html.navy .hljs-regexp, html.navy .hljs-link, html.navy .hljs-selector-id, html.navy .hljs-selector-class,
+html.ayu  .hljs-variable, html.ayu  .hljs-template-variable, html.ayu  .hljs-attribute, html.ayu  .hljs-attr, html.ayu  .hljs-tag, html.ayu  .hljs-name, html.ayu  .hljs-regexp, html.ayu  .hljs-link, html.ayu  .hljs-selector-id, html.ayu  .hljs-selector-class {
+  color: #f8f8f2 !important;
+}
+
+/* Estructuras, Tipos de datos de Rust y Números */
+html.coal .hljs-number, html.coal .hljs-meta, html.coal .hljs-built_in, html.coal .hljs-builtin-name, html.coal .hljs-literal, html.coal .hljs-type, html.coal .hljs-params,
+html.navy .hljs-number, html.navy .hljs-meta, html.navy .hljs-built_in, html.navy .hljs-builtin-name, html.navy .hljs-literal, html.navy .hljs-type, html.navy .hljs-params,
+html.ayu  .hljs-number, html.ayu  .hljs-meta, html.ayu  .hljs-built_in, html.ayu  .hljs-builtin-name, html.ayu  .hljs-literal, html.ayu  .hljs-type, html.ayu  .hljs-params {
+  color: #ab9df2 !important;
+}
+
+/* Cadenas de texto */
+html.coal .hljs-string, html.coal .hljs-symbol, html.coal .hljs-bullet,
+html.navy .hljs-string, html.navy .hljs-symbol, html.navy .hljs-bullet,
+html.ayu  .hljs-string, html.ayu  .hljs-symbol, html.ayu  .hljs-bullet {
+  color: #ffd866 !important;
+}
+
+/* Funciones de Rust */
+html.coal .hljs-title, html.coal .hljs-section,
+html.navy .hljs-title, html.navy .hljs-section,
+html.ayu  .hljs-title, html.ayu  .hljs-section {
+  color: #a6e22e !important;
+}
+
+/* Palabras clave */
+html.coal .hljs-keyword, html.coal .hljs-selector-tag,
+html.navy .hljs-keyword, html.navy .hljs-selector-tag,
+html.ayu  .hljs-keyword, html.ayu  .hljs-selector-tag {
+  color: #ff007f !important;
+  font-weight: bold !important;
+}
+
+/* CORRECCIÓN: Contenedor Base restringido a bloques mediante 'pre > .hljs' */
+html.coal pre > .hljs,
+html.navy pre > .hljs,
+html.ayu  pre > .hljs {
+  display: block !important;
+  overflow-x: auto !important;
+  background: #121214 !important;
+  color: #f8f8f2 !important;
+}
+
+/* Énfasis */
+html.coal .hljs-emphasis, html.navy .hljs-emphasis, html.ayu  .hljs-emphasis { font-style: italic !important; }
+html.coal .hljs-strong,   html.navy .hljs-strong,   html.ayu  .hljs-strong   { font-weight: bold !important; }
+
+/* Diffs */
+html.coal .hljs-addition, html.navy .hljs-addition, html.ayu  .hljs-addition { color: #a6e22e !important; background-color: #222526 !important; }
+html.coal .hljs-deletion, html.navy .hljs-deletion, html.ayu  .hljs-deletion { color: #ff453a !important; background-color: #222526 !important; }
+
+/* ==========================================================================
+   Código en Línea (Palabras sueltas entre comillas) y Bloques Grandes
+   ========================================================================== */
+
+/* 1. Aplica SOLO a los elementos 'code' en línea (en los párrafos normales) */
+html.coal code, 
+html.navy code, 
+html.ayu  code {
+  background-color: #262936 !important; 
+  color: #8be9fd !important;            
+  font-family: "Courier New", Courier, monospace !important;
+  font-weight: normal !important;
+  padding: 2px 4px !important;           
+  border-radius: 3px !important;
+  border: none !important;               
+  font-size: 0.9em !important;
+  display: inline !important;
+}
+
+/* 2. CONFIGURACIÓN COMPLETA DE LOS BLOQUES GRANDES DE CÓDIGO */
+/* Atacamos la caja grande garantizando color de fondo, texto y su margen interno */
+html.coal pre code.hljs, 
+html.navy pre code.hljs, 
+html.ayu  pre code.hljs {
+  background-color: #121214 !important; /* Dracula: #282a36 - Casi negro: #121214*/
+  color: #f8f8f2 !important;            /* Asegura el color base del texto claro */
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  font-size: inherit !important;
+  display: block !important;
+  border-radius: 6px !important;        /* Esquinas suavizadas para la caja */
+  border: none !important;
+  
+  /* Mantén tu padding perfecto arriba/abajo y a los lados */
+  padding: 15px 20px !important; 
+}
+
+/* ==========================================================================
+   CSS para aplicar a los enlaces para ventanas flotantes
+   ========================================================================== */
+
+/* Estado normal del enlace */
+a.enlace {
+  color: #d8dee4 !important;            /* Cambia el color del texto (ej. azul) */
+  text-decoration: underline; /* Muestra el subrayado. Usa 'none' si prefieres quitarlo */
+}
+
+/* Estado cuando pasas el ratón por encima (Hover) */
+a.enlace:hover {
+  color: #FFD85C !important;            /* Un color un poco más oscuro al pasar el cursor */
+  text-decoration: none;      /* Quita el subrayado al pasar el cursor (o viceversa) */
+}
+
+/* Estado cuando el enlace ya ha sido visitado */
+/* a.enlace:visited {
+  color: #d8dee4 !important;           
+} 
+*/
+
+/* ==========================================================================
+   Boton en parte inferior derecha de página para subir arriba
+   ========================================================================== */
+
+/* Botón flotante para volver arriba (al TOC) */
+#btn-subir {
+    position: fixed;
+    bottom: 24px;
+    right: 28px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--sidebar-bg);
+    color: var(--links);
+    border: 1px solid var(--table-border-color);
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.2s ease, background-color 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    z-index: 1000;
+}
+
+#btn-subir.visible {
+    opacity: 0.85;
+    pointer-events: auto;
+}
+
+#btn-subir:hover {
+    opacity: 1;
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   Para hacer que los párafos ocupen 82 carateres pero el código los 1200 px
+   ========================================================================== */
+:root {
+    --sidebar-target-width: 380px; /* Un pelín más compacto para dar aire al centro */
+    --content-max-width: 1200px;   /* Ancho amplio para código y diagramas ASCII */
+}
+
+/* Limita el ancho cómodo solo para párrafos y listas, dejando que <pre> (código) ocupe los 1200px */
+.content main p,
+.content main ul,
+.content main ol,
+.content main blockquote {
+    max-width: 82ch; /* ~82 caracteres por línea: el estándar óptimo de lectura */
+}
+
+/* Asegura que la línea --- quede alineada a la izquierda junto al texto */
+/* Separador ---: necesita width explícito para no estirarse a los 1200px */
+.content main hr {
+    width: 82ch;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: auto;
+}
+
+/* ==========================================================================
+   Para párrafos destacados
+   ========================================================================== */
+.mi-parrafo-destacado {
+    background-color: #151922; /* Fondo verde menta muy suave */
+    border-left: 4px solid #0a5615; /* Línea verde gruesa a la izquierda */
+    padding: 15px; /* Espacio interior para que el texto no toque los bordes */
+    border-radius: 4px; /* Bordes ligeramente redondeados */
+    font-style: italic; /* Texto en cursiva */
+    width: 84ch;
+}
+
+/* Evita el colapso de márgenes y ajusta el padding superior/inferior */
+.mi-parrafo-destacado {
+    display: flow-root; /* Mantiene dentro los márgenes de los hijos */
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+/* Quita el margen superior del primer elemento (ej. el título ###) y el inferior del último */
+.mi-parrafo-destacado > :first-child {
+    margin-top: 0 !important;
+}
+
+.mi-parrafo-destacado > :last-child {
+    margin-bottom: 0 !important;
+}
+
+/* ==========================================================================
+   Para subrayar palabras (Utilizar con <span>). También con <u>palabra</u>
+   ========================================================================== */
+ .subrayado {
+    text-decoration: underline;
+    text-underline-offset: 3px; /* Separa un poco la línea de las letras */
+}
+
+/* ==========================================================================
+   Para destacar los títulos de los niveles en el menú lateral
+   ========================================================================== */
+/* Resalta los títulos de Nivel (#) en el menú lateral de SUMMARY.md */
+.sidebar .chapter li.part-title {
+    color: #e45649;                  /* Color destacado (cámbialo a tu gusto) */
+    font-weight: bold;                 /* Texto en negrita */
+    text-transform: uppercase;         /* Opcional: todo en mayúsculas */
+    border-bottom: 1px solid #e45649;/* Línea inferior sutil */
+    margin-top: 18px;                  /* Separación clara respecto al nivel anterior */
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+}
+
+/* ==========================================================================
+   CSS para el dibujo (IA + Ubuntu + Rust) en introduccion.md
+   ========================================================================== */
+/* Contenedor transparente alineado a la izquierda con el texto */
+/* Centrado exacto sobre el ancho de 82 caracteres del texto */
+.ascii-collab-box {
+    background: transparent;
+    padding: 10px 0;
+    margin: 24px 0;
+    width: 100%;
+    max-width: 82ch;      /* Exactamente el ancho de 82 caracteres */
+    text-align: center;   /* Centra tanto el arte ASCII como el pie de foto */
+}
+
+/* Adapta el color de los bordes al tema activo de mdBook */
+.light .ascii-collab .asc-w,
+.rust .ascii-collab .asc-w {
+    color: #2b2b2b !important;
+}
+
+
+.ascii-collab {
+    font-family: "Fira Code", "Cascadia Code", Consolas, Monaco, monospace;
+    font-size: 14px;
+    line-height: 1.25;
+    display: inline-block;
+    text-align: left;
+    margin: 0;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+/* Paleta de colores fosfo */
+.asc-w { color: #e6edf3; font-weight: bold; } /* Blanco brillante */
+.asc-c { color: #00f0ff; font-weight: bold; } /* Cian fosfo */
+.asc-g { color: #39ff14; font-weight: bold; } /* Verde fosfo */
+.asc-r { color: #ff4d4d; font-weight: bold; } /* Rojo/Coral fosfo */
+.asc-m { color: #ff4dff; font-weight: bold; } /* Magenta para las uniones + */
+
+/* Pie de ilustración */
+.ascii-caption {
+    margin-top: 14px;
+    font-size: 0.9em;
+    color: #b0b8c4;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   CSS para el Icono de Inicio
+   ========================================================================== */
+/* Icono SVG personalizado para el primer enlace (Introducción) en el menú lateral */
+/* Icono SVG personalizado para el enlace a Introducción en la barra lateral */
+nav a[href$="introduccion.html"]::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 12 12'%3E%3Cpath fill='%233b82f6' d='M1 1h3v1H3v3h1v1H1V5h1V2H1z'/%3E%3Cpath fill='%23ef4444' d='M7 1h3v1h1v4H9V4H8v2H6V2h1zm1 1v1h1V2z'/%3E%3Cpath fill='%23facc15' d='M2 7h3v1H2v2h2V9H3V8h2v3H2v-1H1V8h1z'/%3E%3Cpath fill='%2322c55e' d='M6 7h2v1h1V7h2v4H9V9H8v2H6z'/%3E%3C/svg%3E");
+}
+
+

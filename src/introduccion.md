@@ -1,0 +1,90 @@
+<!--
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="imagenes/logo2.png" alt="Logo IA abrazando Ubuntu y Rust - Halcón68" width="280" style="mix-blend-mode: lighten;">
+</div>
+-->
+
+<div class="ascii-collab-box">
+<pre class="ascii-collab">
+                 <span class="asc-w">G</span>
+                <span class="asc-c">()</span>
+               <span class="asc-c">o</span>
+         <span class="asc-r">.----</span><span class="asc-g">[ IA ]</span><span class="asc-r">----.</span>
+        <span class="asc-r">/  (  </span><span class="asc-c">o     o</span>  <span class="asc-r">)  \</span>
+       <span class="asc-r">|       ====       |</span>
+  <span class="asc-w">.----</span><span class="asc-m">+</span><span class="asc-w">-----</span><span class="asc-r">'------'</span><span class="asc-w">-----</span><span class="asc-m">+</span><span class="asc-w">---.</span>
+ <span class="asc-w">/         </span><span class="asc-g">¯\&#95;(^&#95;^)&#95;/¯</span>         <span class="asc-w">\</span>
+<span class="asc-w">|       </span><span class="asc-r">_</span>                       <span class="asc-w">|</span>
+<span class="asc-w">|     </span><span class="asc-r">/   \        .------.</span>     <span class="asc-w">|</span>
+<span class="asc-w">|    </span><span class="asc-r">/  </span><span class="asc-w">*</span>  <span class="asc-r">\      /  </span><span class="asc-c">o  o</span>  <span class="asc-r">\</span>    <span class="asc-w">|</span>
+<span class="asc-w">|   </span><span class="asc-r">(   </span><span class="asc-c">o</span>   <span class="asc-r">)    |  (____)  |</span>   <span class="asc-w">|</span>
+<span class="asc-w">|    </span><span class="asc-r">\ </span><span class="asc-w">*  *</span> <span class="asc-r">/     / / \/ \ \</span>    <span class="asc-w">|</span>
+<span class="asc-w">|     </span><span class="asc-r">'---'</span>                     <span class="asc-w">|</span>
+ <span class="asc-w">\    </span><span class="asc-g">Ubuntu</span>         <span class="asc-g">Rust</span>      <span class="asc-w">/</span>
+  <span class="asc-w">'---------------------------'</span>
+</pre>
+<p class="ascii-caption">
+<b>Sinergia en código abierto:</b> el criterio humano y la asistencia de la IA trabajando juntos sobre el ecosistema libre de Ubuntu y Rust.
+</p>
+</div>
+
+
+
+# Introducción al Libro sobre `Rust`
+
+Bienvenido a este manual práctico y progresivo sobre **Rust**.
+
+Aprender Rust suele tener fama de tener una curva de aprendizaje empinada al principio. Sin embargo, cuando se aborda con el orden adecuado —entendiendo el *porqué* de cada regla antes de pasar a la siguiente—, se convierte en uno de los lenguajes más gratificantes, seguros y divertidos de programar.
+
+Este libro está diseñado como un cuaderno de ruta estructurado en **tres niveles progresivos**, pensado para llevarte desde tu primera línea de código hasta la creación de sistemas completos en producción con redes, interfaces gráficas, hardware embebido e inteligencia artificial.
+
+---
+
+## Estructura del Libro
+
+### 🟢 Nivel 1: Básico
+El objetivo de este bloque es que comprendas las reglas fundamentales del lenguaje y seas capaz de escribir programas que compilen sin pelearte con el compilador:
+* Configuración del entorno con **Rustup**, **Cargo** y **VS Code**.
+* Variables, inmutabilidad por defecto, tipos escalares y control de flujo basado en expresiones.
+* El corazón de Rust: gestión de memoria entre **Stack y Heap**, **Ownership** y **Borrowing**.
+* Estructuras de datos (`Vec`, slices, `String` vs. `&str`), modelado con `struct` y `enum`, manejo seguro de errores (`Option` y `Result`), genéricos, traits e iteradores.
+
+### 🟡 Nivel 2: Ampliación
+Una vez que dominas las bases, este nivel te prepara para escribir código **idiomático, concurrente y de calidad profesional**:
+* Control avanzado de errores con el operador `?`, combinadores funcionales, `thiserror` y `anyhow`.
+* Colecciones avanzadas y punteros inteligentes (`Box<T>`, `Rc<T>` y `RefCell<T>`).
+* Comprensión sin estrés de los **Lifetimes (`'a`)** en funciones y estructuras.
+* Arquitectura modular a escala, documentación con `cargo doc` y pruebas automatizadas.
+* **Concurrencia y Asincronía:** hilos nativos, canales `mpsc`, estado compartido con `Arc<Mutex<T>>` y el ecosistema **Tokio**.
+* Primera toma de contacto práctica con **Serde**, **SQLite**, redes (`std::net`), **`eframe`** y **`Slint`**.
+
+### 🔴 Nivel 3: Módulos Especializados
+Este bloque está dedicado íntegramente a aplicar Rust en proyectos reales de ingeniería:
+1. **Programación de Redes (TCP y UDP):** Sockets asíncronos, protocolos binarios (*framing*) y telemetría de baja latencia.
+2. **Arquitectura de Servidores y APIs:** Desarrollo de servicios web modernos y **WebSockets** con **Axum**.
+3. **Interfaces Gráficas Nativas con `eframe` (`egui`):** Paneles, gráficas vectoriales en tiempo real y comunicación multihilo sin congelar la pantalla.
+4. **Interfaces Declarativas con `Slint`:** Diseño moderno separado de la lógica, animaciones e integración con Tokio.
+5. **Hardware y Sistemas Embebidos con Raspberry Pi:** Compilación cruzada hacia ARM, control de pines GPIO/PWM y buses **I2C/SPI** con `rppal`.
+6. **Visión Artificial con OpenCV:** Captura de cámara, filtros, detección de objetos y *streaming* hacia interfaces gráficas.
+7. **Inteligencia Artificial Aplicada en Rust:** Consumo de APIs de LLMs, inferencia local con **ONNX Runtime (`ort`)** y tensores nativos con **Candle**.
+
+### 🟣 Nivel 4: Monográficos
+El último bloque está dedicado a temas estrechamente relacionados con los anteriores, pero abordados desde una perspectiva más profunda y teórica. Todo lo aprendido en los tres primeros niveles te convencerá de lo útil que resulta entender qué ocurre realmente bajo el capó.
+1. Anatomía de un Binario en Ejecución: Cómo el sistema operativo carga un ejecutable en RAM y reparte tus variables entre las secciones .text, .rodata, .data, el Stack y el Heap.
+
+2. **El *Borrow Checker* bajo el capó (NLL y Polonius):** Cómo evolucionó Rust desde los ámbitos léxicos antiguos hasta los *Non-Lexical Lifetimes* actuales usando grafos de flujo de control.
+3. **Despacho Estático vs. Dinámico (`Monomorphization` y `VTables`):** Qué ocurre exactamente en el binario cuando usas genéricos (`fn procesar<T: Trait>`) frente a objetos rasgo (`&dyn Trait` o `Box<dyn Trait>`), y cómo se construye una tabla virtual en memoria.
+4. **Anatomía de `async` / `.await` (Máquinas de Estado y `Pin<P>`):** Cómo transforma el compilador una función `async` en un `enum` máquina de estados y por qué existe `Pin` para evitar que las referencias internas se invaliden en memoria.
+5. **Alineamiento de Memoria y *Padding* en Estructuras (`#[repr(C)]`):** Cómo ordena Rust los campos de un `struct` para ahorrar bytes frente a C, y por qué es vital entenderlo al diseñar protocolos binarios de red TCP/UDP o comunicarse con hardware.
+---
+
+## Cómo aprovechar este libro
+
+* **Ejecuta los ejemplos:** En los capítulos básicos encontrarás bloques de código con un botón de reproducción (**▶**) en su esquina superior derecha. Púlsalo para compilar y ejecutar el código directamente desde el navegador.
+* **Lee los mensajes del compilador:** En Rust, el compilador no es un obstáculo, sino tu mejor compañero de equipo. Sus mensajes de error suelen incluir la explicación exacta del problema y cómo solucionarlo.
+* **Construye los proyectos:** Al final de cada bloque encontrarás un proyecto integrador que une todo lo aprendido. Escríbelo, modifícalo y experimenta con él.
+
+¡Abre tu editor, prepara tu terminal y disfruta del viaje por el ecosistema Rust! 🦀
+
+
+
