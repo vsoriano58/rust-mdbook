@@ -109,6 +109,7 @@ En la siguiente tabla se van incorporando los **temas completos** a medida que t
 | :--- | :---: |
 | **1. Introducción y Entorno** *(5 apartados)* | 2 de diciembre de 2026 |
 | **2. Primeros pasos: Variables y Tipos** *(6 apartados)* | 2 de diciembre de 2026 |
+| **3. Lógica básica y Control de flujo** *(4 apartados)* | 2 de diciembre de 2026 |
 
 ### Nivel 3 · Módulos especializados
 
