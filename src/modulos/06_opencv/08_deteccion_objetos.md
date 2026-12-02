@@ -1,5 +1,7 @@
 # Detección de objetos y rostros en tiempo real
 
+<!-- toc -->
+
 > **Nota de compatibilidad (Wayland y X11):** Este proyecto está probado en **Ubuntu 26.04 LTS con Wayland**. Al renderizar el vídeo mediante **Slint** en lugar de `opencv::highgui`, **no necesitas cambiar ni una sola línea de código** para ejecutarlo en **X11**: basta con ajustar la variable de entorno al lanzar `cargo run`.
 
 Una de las aplicaciones más vistosas de OpenCV es localizar rostros, ojos o matrículas en tiempo real mediante **Clasificadores en Cascada (*Haar Cascades*)** utilizando el módulo **`opencv::objdetect`**.
@@ -50,13 +52,29 @@ detector_rostros_slint/
     └── detector.slint                      <-- Interfaz gráfica Wayland/X11
 ```
 
+### Fichero `Cargo.toml`
+
+```toml
+[package]
+name = "detector_rostros_slint"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+opencv = "0.102.0"
+slint = "1.19.1"
+
+[build-dependencies]
+slint-build = "1.19.1"
+```
+
 ---
 
 ### Script de compilación (`build.rs`)
 
 Crea el archivo `build.rs` en la raíz del proyecto:
 
-```rust
+```rust,ignore
 fn main() {
     slint_build::compile("ui/detector.slint").expect("Error al compilar ui/detector.slint");
 }
@@ -268,5 +286,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
    * Si se acerca otra persona (o muestras una foto de un rostro frente a la cámara), el contador subirá automáticamente y dibujará un rectángulo independiente para cada rostro.
    * Pulsa la tecla **`ESC`** para cerrar la aplicación de forma limpia.
 
+## Descargar el proyecto
 
+<a href="https://download-directory.github.io/?url=https://github.com/vsoriano58/codigo-rust/tree/main/tema-22/detector_rostros_slint" style="color: white; text-decoration: none;">⬇️ Descargar proyecto: Detección de objetos y rostros en tiempo real</a>
 

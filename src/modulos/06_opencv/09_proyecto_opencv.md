@@ -7,6 +7,28 @@ En este proyecto integrador conectarás **OpenCV** con nuestra interfaz nativa e
 2. Envía el fotograma por un canal **`mpsc`** hacia la interfaz gráfica.
 3. `eframe` carga esos bytes en una **textura GPU (`TextureHandle`)** y los pinta fluidamente dentro de una aplicación con controles interactivos.
 
+## Crear el proyecto
+
+**Paso 1: Crear la estructura del proyecto**
+
+```bash
+cargo new visor_camara_egui
+cd visor_camara_egui
+```
+
+**Paso 2: Configurar `Cargo.toml`**
+
+```toml
+[package]
+name = "streaming_video"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.31"
+opencv = { version = "0.93", default-features = false, features = ["imgproc", "videoio"] }
+```
+
 ## Código completo (`src/main.rs`)
 
 Requiere `eframe` y `opencv`.
@@ -63,7 +85,6 @@ impl VisorCamaraApp {
                         &mut gris,
                         imgproc::COLOR_BGR2GRAY,
                         0,
-                        opencv::core::AlgorithmHint::ALGO_HINT_DEFAULT,
                     );
                     let _ = imgproc::canny(&gris, &mut canny, 50.0, 150.0, 3, false);
                     let _ = imgproc::cvt_color(
@@ -71,7 +92,6 @@ impl VisorCamaraApp {
                         &mut rgb,
                         imgproc::COLOR_GRAY2RGB,
                         0,
-                        opencv::core::AlgorithmHint::ALGO_HINT_DEFAULT,
                     );
                 } else {
                     // Convertimos de BGR (OpenCV) a RGB (egui)
@@ -80,7 +100,6 @@ impl VisorCamaraApp {
                         &mut rgb,
                         imgproc::COLOR_BGR2RGB,
                         0,
-                        opencv::core::AlgorithmHint::ALGO_HINT_DEFAULT,
                     );
                 }
 
@@ -110,6 +129,10 @@ impl VisorCamaraApp {
 
 impl eframe::App for VisorCamaraApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        // Salir al pulsar Escape o Q
+        if ctx.input(|i| i.key_pressed(egui::Key::Escape) || i.key_pressed(egui::Key::Q)) {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+        }
         // Recibimos el último fotograma disponible
         while let Ok(nueva_imagen) = self.rx_frames.try_recv() {
             match &mut self.textura {
@@ -159,3 +182,27 @@ fn main() -> eframe::Result {
 }
 ```
 
+## Cómo funciona por dentro y controles de ejecución
+
+Este ejemplo combina la potencia de procesamiento nativo de **OpenCV** con la interfaz inmediata de **`egui` / `eframe`**, resolviendo el reto clásico de no bloquear la interfaz gráfica mientras se captura vídeo en tiempo real:
+
+1. **Arquitectura multihilo (`std::thread` + `mpsc`):**  
+   La captura desde la cámara web (`VideoCapture`) y el cálculo del filtro de bordes se ejecutan en un hilo secundario independiente. De este modo, la interfaz gráfica siempre responde con fluidez aunque el procesamiento de imagen sea pesado. Cada fotograma convertido a `ColorImage` se envía al hilo principal mediante un canal `mpsc::channel`.
+
+2. **Sincronización sin bloqueos (`Arc<AtomicBool>`):**  
+   Para comunicar al instante la casilla de verificación de la interfaz con el bucle de la cámara sin usar *mutex* costosos, compartimos una bandera atómica (`AtomicBool`). Al marcar o desmarcar el filtro, el hilo de visión artificial cambia de modo en el siguiente fotograma.
+
+3. **Conversión de espacio de color (`BGR` $\rightarrow$ `RGB`):**  
+   OpenCV almacena las imágenes en orden **BGR** (Azul, Verde, Rojo), mientras que `egui` espera píxeles en **RGB**. Por ello, antes de construir la textura de pantalla, transformamos la matriz con `imgproc::cvt_color`.
+
+4. **Actualización eficiente de texturas en GPU (`TextureHandle`):**  
+   En lugar de crear una textura nueva en cada fotograma (lo que saturaría la memoria gráfica), reutilizamos el mismo `TextureHandle` llamando a `.set()`, volcando únicamente los nuevos bytes sobre la textura existente y solicitando el repintado con `ctx.request_repaint()`.
+
+### Controles durante la ejecución
+
+* **Activar / desactivar el filtro:** Haz clic en la casilla **«Activar Detección de Bordes (Canny)»** en la barra superior para alternar en vivo entre la imagen original de la cámara y la detección de contornos.
+* **Salir de la aplicación:** Puedes cerrar el programa limpiamente en cualquier momento pulsando las teclas **`Esc`** o **`Q`** (o haciendo clic en el botón de cierre de la ventana). Al cerrarse la interfaz, el canal de comunicación se desconecta y el hilo de captura libera la cámara web automáticamente.
+
+## Descargar el proyecto
+
+<a href="https://download-directory.github.io/?url=https://github.com/vsoriano58/codigo-rust/tree/main/tema-22/visor_camara_egui" style="color: white; text-decoration: none;">⬇️ Descargar proyecto: Streaming de vídeo procesado hacia eframe o Slint</a>

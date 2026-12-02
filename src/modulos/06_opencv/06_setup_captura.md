@@ -1,5 +1,7 @@
 # Captura de Vídeo en Tiempo Real con OpenCV y Slint (Wayland y X11)
 
+<!-- toc -->
+
 Este programa está probado y verificado en **Ubuntu 26.04 LTS utilizando el sistema de ventanas Wayland**. En distribuciones Linux modernas con Wayland, abrir ventanas directamente mediante el módulo `highgui` de OpenCV suele provocar conflictos con las librerías gráficas tradicionales (Qt/GTK). Para resolverlo de forma limpia y multiplataforma, delegamos la captura y el procesamiento de imagen a **OpenCV** en un hilo secundario y mostramos los fotogramas de forma nativa en una ventana de **Slint**.
 
 > **Nota de compatibilidad con X11:** No necesitas modificar ni una sola línea del código Rust ni del archivo `.slint` para ejecutar este programa en sistemas con **X11**. Slint detecta automáticamente el servidor gráfico activo (Wayland o X11), o puedes indicarlo explícitamente al arrancar mediante una variable de entorno (`WINIT_UNIX_BACKEND=x11 cargo run`), tal como veremos en la sección de pruebas.
@@ -54,7 +56,7 @@ camara_opencv_slint/
 
 Crea el fichero `build.rs` en la raíz del proyecto (al mismo nivel que `Cargo.toml`) para compilar la interfaz declarativa antes de construir el binario:
 
-```rust
+```rust,ignore
 fn main() {
     slint_build::compile("ui/camara.slint").expect("Error al compilar ui/camara.slint");
 }
@@ -109,7 +111,7 @@ export component VentanaCamara inherits Window {
 
 Sustituye el contenido de `src/main.rs` por el siguiente código completo:
 
-```rust
+```rust,ignore
 use opencv::{
     core::Mat,
     imgproc,
@@ -215,3 +217,7 @@ WINIT_UNIX_BACKEND=x11 SLINT_BACKEND=winit cargo run
 ```
 
 Verás abrirse la ventana **"Captura Rust + OpenCV"** mostrando el vídeo fluido de tu cámara web sin errores ni conflictos con el gestor de ventanas.
+
+## Descargar el proyecto
+
+<a href="https://download-directory.github.io/?url=https://github.com/vsoriano58/codigo-rust/tree/main/tema-22/camara_opencv_slint" style="color: white; text-decoration: none;">⬇️ Descargar proyecto: Captura de Vídeo en Tiempo Real con OpenCV y Slint (Wayland y X11)</a>

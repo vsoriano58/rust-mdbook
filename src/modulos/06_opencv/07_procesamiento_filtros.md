@@ -1,5 +1,7 @@
 # Procesamiento de matrices (`Mat`), filtros y detección de bordes
 
+<!-- toc -->
+
 > **Nota de compatibilidad (Wayland y X11):** Este proyecto ha sido desarrollado y probado en **Ubuntu 26.04 LTS utilizando el sistema de ventanas Wayland**. Al delegar la interfaz gráfica a **Slint** en lugar de usar `opencv::highgui`, **no es necesario modificar ni una sola línea de código** para ejecutarlo en **X11**: únicamente cambia la variable de entorno al lanzar `cargo run` (como verás en la sección final de pruebas).
 
 En este capítulo construiremos una aplicación interactiva en tiempo real que captura vídeo desde tu cámara web, aplica una cadena clásica de visión artificial (**Escala de Grises → Desenfoque Gaussiano → Detección de Bordes Canny**) y permite alternar en vivo entre la imagen original a color y el mapa de bordes mediante un interruptor de Slint (además de salir pulsando la tecla **Escape**).
@@ -50,6 +52,22 @@ filtro_bordes_slint/
 
 ---
 
+### Fichero `Cargo.toml`
+
+```toml
+[package]
+name = "filtro_bordes_slint"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+slint = "1.9" # (o la versión que estés usando)
+opencv = "0.93"
+
+[build-dependencies]
+slint-build = "1.9" # ⚠️ Debe coincidir con la misma versión exacta que `slint`
+```
+
 ### Script de compilación (`build.rs`)
 
 Crea el fichero `build.rs` en la raíz del proyecto (junto a `Cargo.toml`):
@@ -98,9 +116,9 @@ export component VentanaBordes inherits Window {
             HorizontalBox {
                 Switch {
                     text: root.activar-canny ? "🔍 Filtro activo: Bordes Canny" : "📷 Vista: Cámara Original (RGB)";
-                    checked: root.activar-canny;
+                    checked <=> root.activar-canny;
                     toggled => {
-                        root.activar-filtro(self.checked);
+                        root.alternar-filtro(self.checked);
                     }
                 }
             }
@@ -266,4 +284,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
    * Haz clic en el interruptor superior (**"🔍 Filtro activo: Bordes Canny"**) para alternar al instante con la cámara a color original y comprobar la diferencia.
    * Pulsa la tecla **`ESC`** en cualquier momento para cerrar la aplicación de forma limpia.
 
+## Descargar el proyecto
 
+<a href="https://download-directory.github.io/?url=https://github.com/vsoriano58/codigo-rust/tree/main/tema-22/filtro_bordes_slint" style="color: white; text-decoration: none;">⬇️ Descargar proyecto: Procesamiento de matrices (Mat), filtros y detección de bordes</a>

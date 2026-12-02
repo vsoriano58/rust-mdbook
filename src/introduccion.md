@@ -4,6 +4,7 @@
 </div>
 -->
 
+
 <div class="ascii-collab-box">
 <pre class="ascii-collab">
                  <span class="asc-w">G</span>
@@ -39,6 +40,10 @@ Aprender Rust suele tener fama de tener una curva de aprendizaje empinada al pri
 Este libro está diseñado como un cuaderno de ruta estructurado en **tres niveles progresivos**, pensado para llevarte desde tu primera línea de código hasta la creación de sistemas completos en producción con redes, interfaces gráficas, hardware embebido e inteligencia artificial.
 
 ---
+
+<div style="margin-top: 100px;">
+  <a href="#revisados" style="color: red; text-decoration: none;">👀 Ver temas revisados</a>
+</div>
 
 ## Estructura del Libro
 
@@ -86,5 +91,31 @@ El último bloque está dedicado a temas estrechamente relacionados con los ante
 
 ¡Abre tu editor, prepara tu terminal y disfruta del viaje por el ecosistema Rust! 🦀
 
+<p style="margin:100px"; align="center">----------</p>
 
+## Estado de la obra y registro de revisiones
+
+Este libro es una **obra viva en constante evolución**. Todos los temas cuentan ya con su estructura base, pero cada capítulo se somete a una revisión en profundidad —ampliando explicaciones técnicas y verificando cada ejemplo compilado— antes de darse por cerrado.
+
+<div id="revisados">
+
+* **Primera publicación en GitHub:** Noviembre de 2026
+
+En la siguiente tabla se van incorporando los **temas completos** a medida que todos sus apartados quedan revisados y validados:
+
+### Nivel 3 · Módulos especializados
+
+| Tema | Revisado |
+| :--- | :---: |
+| **22. Visión Artificial con OpenCV** *(9 apartados)* | 1 de diciembre de 2026 |
+
+### Nivel 4 · Monográficos
+
+| Tema | Revisado |
+| :--- | :---: |
+| **24. El binario en ejecución** | 2 de diciembre de 2026 |
+
+
+<p style="margin:100px"; align="center">----------</p>
+</div>
 
