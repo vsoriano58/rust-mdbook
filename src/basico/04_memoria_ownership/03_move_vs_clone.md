@@ -32,7 +32,7 @@ Para evitarlo, Rust **mueve** la propiedad de `s1` a `s2` e invalida `s1` inmedi
   └──────────┘                  └─────────────────────┘
 ```
 
-Lo mismo ocurre si pasas `s1` como argumento a una función: la función toma la propiedad del `String` y `s1` deja de estar disponible en el lugar desde donde la llamaste.
+Lo mismo ocurre si pasas `s1` como argumento a una función: la función toma la propiedad del `String` y `s1` deja de estar disponible después de la llamada.
 
 ## Duplicar datos explícitamente con `Clone`
 

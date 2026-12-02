@@ -21,6 +21,10 @@ fn main() {
 }
 ```
 
+<p class="mi-parrafo-destacado">
+    Al llegar a la línea <code>let r3 = &mut s</code>, las referencias <code>r1</code> y <code>r2</code> están activas porque se utilizan el la última lína <code>println!()</code>
+</p>
+
 ### El ámbito de uso real (*Non-Lexical Lifetimes*)
 
 El compilador de Rust es muy inteligente: el préstamo de una referencia termina **en el último punto donde se utiliza**, no necesariamente al final de la llave `}`.
