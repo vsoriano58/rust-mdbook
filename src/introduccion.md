@@ -103,6 +103,12 @@ Este libro es una **obra viva en constante evolución**. Todos los temas cuentan
 
 En la siguiente tabla se van incorporando los **temas completos** a medida que todos sus apartados quedan revisados y validados:
 
+### Nivel 1 · Básico
+
+| Tema | Revisado |
+| :--- | :---: |
+| **1. Introducción y Entorno** *(5 apartados)* | 2 de diciembre de 2026 |
+
 ### Nivel 3 · Módulos especializados
 
 | Tema | Revisado |
