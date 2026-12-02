@@ -30,5 +30,5 @@ Para indicar que un tipo de dato es tan ligero y seguro que puede duplicarse bit
 * El tipo carácter (`char`).
 * Tuplas y arrays, **siempre y cuando** todos los elementos que contengan implementen también `Copy`.
 
-> **Adelanto importante:** Más adelante veremos tipos complejos como `String` (texto dinámico) o `Vec` (vectores) que **no** tienen el trait `Copy` porque viven en otra zona de memoria llamada *Heap*. En esos casos, asignar `let b = a;` no copia el dato, sino que **mueve** su propiedad. ¡Saber distinguir si un tipo es `Copy` o no te ahorrará muchos quebraderos de cabeza!
+> **Adelanto importante:** Más adelante veremos tipos complejos como `String` (texto dinámico) o `Vec` (vectores) que **no** tienen el trait `Copy` porque viven en otra zona de memoria llamada *Heap*. En esos casos, asignar `let b = a;` no copia el dato, sino que como veremos **mueve** su propiedad. ¡Saber distinguir si un tipo es `Copy` o no te ahorrará muchos quebraderos de cabeza!
 

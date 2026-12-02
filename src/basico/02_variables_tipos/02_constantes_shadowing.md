@@ -65,3 +65,7 @@ fn main() {
 
 Si hubiéramos intentado hacer esto con `let mut espacios = "   ";` y luego `espacios = espacios.len();`, el compilador habría dado error por intentar guardar un número dentro de una variable de texto.
 
+<p class="mi-parrafo-destacado">
+    <code>&amp;str</code> es un tipo de dato que representa una cadena de texto pero no es igual a un <code>String</code>, aunque guarda una estrecha relación. Lo veremos un poco más adelante.
+</p>
+

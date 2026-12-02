@@ -34,13 +34,13 @@ Sirven para comparar dos cosas. El resultado de estas operaciones siempre es un 
 ## 🧠 Operadores Lógicos (Los detectives)
 Sirven para combinar varias preguntas a la vez. Imagina que para entrar a una mazmorra necesitas: tener el nivel 10 Y tener la llave dorada. ¡Aquí entran en juego los operadores lógicos!
 
-- **&& (Operador Y / AND):** Da true solo si todas las condiciones son verdaderas.
+- **`&&` (Operador Y / AND):** Da true solo si todas las condiciones son verdaderas.
   - `let entrar = (nivel >= 10) && tiene_llave;` (Si una de las dos es false, `entrar` es false).
 
-- **|| (Operador O / OR):** Da true si al menos una de las condiciones es verdadera. (El signo `|` se obtiene con la tecla `Alt Gr + 1` en la mayoría de teclados).
+- **`||` (Operador O / OR):** Da true si al menos una de las condiciones es verdadera. (El signo `|` se obtiene con la tecla `Alt Gr + 1` en la mayoría de teclados).
   - `let jugar = (tengo_consola) || (tengo_pc);` (Con que tengas uno de los dos, ya puedes jugar).
 
-- **! (Operador NO / NOT):** Invierte el resultado. Lo que era `true` lo vuelve `false`, y viceversa. Es el botón de "llevar la contraria".
+- **`!` (Operador NO / NOT):** Invierte el resultado. Lo que era `true` lo vuelve `false`, y viceversa. Es el botón de "llevar la contraria".
   - `let vivo = true;`
   - `let fantasma = !vivo;` (fantasma pasará a valer false).
 
