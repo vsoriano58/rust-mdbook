@@ -74,8 +74,6 @@ Las reglas del juego son:
 
 💻 Comprende la operaciones y la lógica y ejecuta el código mediante el botón ▶️ situado en la parte superior del listado o cópialo en tu Playground. Cambia algunos valores y condiciones a tu gusto y observa los resultados al ejecutarlo.
 
-📄 Fichero: *operadores_reto.rs*
-
 ```rust
 #![allow(warnings)] // Evitamos los avisos amarillos para concentrarnos
 
