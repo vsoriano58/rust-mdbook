@@ -107,7 +107,7 @@ Cuando escribes una función que puede fallar, lo habitual es no gestionar el er
 
 El operador **`?`** simplifica enormemente esta tarea:
 
-```rust
+```rust,ignore
 use std::fs::File;
 use std::io::{self, Read};
 
