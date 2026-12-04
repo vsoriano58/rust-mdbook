@@ -114,6 +114,8 @@ En la siguiente tabla se van incorporando los **temas completos** a medida que t
 | **5. Estructuras de datos fundamentales** *(5 apartados)* | 3 de diciembre de 2026 |
 | **6. Modelado de datos y Manejo de Errores** *(6 apartados)* | 3 de diciembre de 2026 |
 | **7. Abstracción e Idiomaticidad** *(5 apartados)* | 4 de diciembre de 2026 |
+| **8. Ecosistema y Primeros pasos prácticos** *(5 apartados)* | 4 de diciembre de 2026 |
+
 
 ### Nivel 3 · Módulos especializados
 
