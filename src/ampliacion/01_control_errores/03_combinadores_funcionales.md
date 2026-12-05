@@ -88,8 +88,6 @@ El efecto se refleja en esta tabla considerando que ambos métodos reciben Some(
 En resumen:
 - .and_then() deja pasar el resultado tal cual salió de tus llaves `Some(n) o None`. No le añade nada encima.
 - .map() siempre lo mete en un Option nuevo `Some(...)`, sin importar lo que saliera de tus llaves.
-terminar.
-
 
 
 ### 3. `.ok_or()` y `.ok_or_else()` — Convertir `Option` en `Result`

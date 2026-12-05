@@ -116,6 +116,12 @@ En la siguiente tabla se van incorporando los **temas completos** a medida que t
 | **7. Abstracción e Idiomaticidad** *(5 apartados)* | 4 de diciembre de 2026 |
 | **8. Ecosistema y Primeros pasos prácticos** *(5 apartados)* | 4 de diciembre de 2026 |
 
+### Nivel 2 · Ampliacióm
+| Tema | Revisado |
+| :--- | :---: |
+| **11. Control de errores profesional** *(5 apartados)* | 5 de diciembre de 2026 |
+
+
 
 ### Nivel 3 · Módulos especializados
 
