@@ -21,7 +21,7 @@ fn main() {
 
     println!("Clientes únicos conectados: {}", clientes_activos.len()); // 2
 
-    let clientes_vip: HashSet<&str> = ["192.168.1.20", "192.168.1.99"]
+    let clientes_vip = HashSet::from(["192.168.1.20", "192.168.1.99"])
         .into_iter()
         .collect();
 
@@ -44,7 +44,7 @@ fn main() {
 Consideremos las líneas:
 
 ```rust
-let clientes_vip: HashSet<&str> = ["192.168.1.20", "192.168.1.99"]
+let clientes_vip = HashSet::from(["192.168.1.20", "192.168.1.99"])
     .into_iter()
     .collect();
 
