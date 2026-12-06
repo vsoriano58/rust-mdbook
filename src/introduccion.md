@@ -126,6 +126,11 @@ En la siguiente tabla se van incorporando los **temas completos** a medida que t
 | **15. Concurrencia y Asincronía** *(4 apartados)* | 6 de diciembre de 2026 |
 | **16. Datos, Red e Interfaces (Toma de contacto)** *(5 apartados)* | 6 de diciembre de 2026 |
 
+### Nivel 3 · Módulos especializado
+| Tema | Revisado |
+| :--- | :---: |
+| **17. Programación de Redes: TCP y UDP** *(4 apartados)* | 6 de diciembre de 2026 |
+
 
 
 ### Nivel 3 · Módulos especializados
