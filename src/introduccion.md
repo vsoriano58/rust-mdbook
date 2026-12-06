@@ -123,6 +123,7 @@ En la siguiente tabla se van incorporando los **temas completos** a medida que t
 | **12. Colecciones avanzadas y Memoria en el Heap** *(5 apartados)* | 5 de diciembre de 2026 |
 | **13. Referencias avanzadas y Lifetimes** *(5 apartados)* | 6 de diciembre de 2026 |
 | **14. Arquitectura de Proyectos y Calidad** *(4 apartados)* | 6 de diciembre de 2026 |
+| **15. Concurrencia y Asincronía** *(4 apartados)* | 6 de diciembre de 2026 |
 
 
 

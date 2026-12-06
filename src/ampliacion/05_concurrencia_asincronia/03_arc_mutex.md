@@ -6,8 +6,7 @@ En anteriores Capítulos usamos `Rc<RefCell<T>>` para esto en un solo hilo. Sin 
 
 ## ¿Qué son `Mutex<T>` y `Arc<T>`?
 
-* **`Mutex<T>` (*Mutual Exclusion*):** Es un candado que protege un dato. Para acceder al dato interior, un hilo debe pedir el bloqueo con **`.lock()`**, lo que nos entrega un **guardián de bloqueo** (*MutexGuard*). Mientras ese hilo tenga el candado, cualquier otro hilo que intente acceder esperará su turno ordenadamente. En el siguiente ejemplo, cuando la variable guardián `num` sale de su ámbito (al llegar a la llave de cierre `}`), el candado se libera automáticamente.
-. Para acceder al dato interior, un hilo debe pedir el bloqueo con **`.lock()`**. Mientras ese hilo tenga el candado, cualquier otro hilo que intente acceder esperará su turno ordenadamente. En el siguiente ejemplo, cuando el guardia sale de su ámbito, el candado se libera automáticamente.
+* **`Mutex<T>` (*Mutual Exclusion*):** Es un candado que protege un dato. Para acceder al dato interior, un hilo debe pedir el bloqueo con **`.lock()`**, lo que nos entrega un **guardián de bloqueo** (*MutexGuard*). Mientras ese hilo tenga el candado, cualquier otro hilo que intente acceder esperará su turno ordenadamente. En el siguiente ejemplo, cuando la variable guardián `num` sale de su ámbito (al llegar a la llave de cierre `}`), el candado se libera automáticamente. Para acceder al dato interior, un hilo debe pedir el bloqueo con **`.lock()`**. Mientras ese hilo tenga el candado, cualquier otro hilo que intente acceder esperará su turno ordenadamente. En el siguiente ejemplo, cuando el guardia sale de su ámbito, el candado se libera automáticamente.
 * **`Arc<T>` (*Atomic Reference Counting*):** Funciona exactamente igual que `Rc<T>` contando dueños, pero utiliza operaciones atómicas del procesador para que varios hilos puedan clonar y soltar referencias al mismo tiempo sin errores.
 
 ## El patrón estándar: `Arc<Mutex<T>>`
