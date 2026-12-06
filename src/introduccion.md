@@ -124,6 +124,7 @@ En la siguiente tabla se van incorporando los **temas completos** a medida que t
 | **13. Referencias avanzadas y Lifetimes** *(5 apartados)* | 6 de diciembre de 2026 |
 | **14. Arquitectura de Proyectos y Calidad** *(4 apartados)* | 6 de diciembre de 2026 |
 | **15. Concurrencia y Asincronía** *(4 apartados)* | 6 de diciembre de 2026 |
+| **16. Datos, Red e Interfaces (Toma de contacto)** *(5 apartados)* | 6 de diciembre de 2026 |
 
 
 

@@ -33,7 +33,7 @@ serde = { version = "1.0", features = ["derive"] }
 
 -  Con `--features derive`: Puedes anotar tus estructuras y enumeraciones directamente para que Rust genere la implementación por ti:
 
-```rust
+```rust,ignore
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize)]
