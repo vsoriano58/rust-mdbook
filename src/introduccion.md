@@ -130,6 +130,7 @@ En la siguiente tabla se van incorporando los **temas completos** a medida que t
 | Tema | Revisado |
 | :--- | :---: |
 | **17. Programación de Redes: TCP y UDP** *(4 apartados)* | 6 de diciembre de 2026 |
+| **18. Arquitectura de Servidores y APIs** *(4 apartados)* | 6 de diciembre de 2026 |
 
 
 

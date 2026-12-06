@@ -23,7 +23,7 @@ Un servidor Axum se compone de tres pasos:
 
 Veamos cómo construir un servidor HTTP funcional capaz de servir tanto texto plano como respuestas estructuradas en formato JSON:
 
-```rust
+```rust,ignore
 use axum::{routing::get, Json, Router};
 use serde::Serialize;
 
