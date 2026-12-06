@@ -79,9 +79,9 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-eframe = "0.31" # (O la versión instalada por cargo add)
-reqwest = { version = "0.12", features = ["blocking", "json"] }
-serde = { version = "1.0", features = ["derive"] }
+eframe = "0.38.0"
+reqwest = { version = "0.13.5", features = ["blocking", "json"] }
+serde = { version = "1.0.229", features = ["derive"] }
 ```
 
 ---
@@ -144,7 +144,7 @@ impl AsistenteLocalApp {
                 };
 
                 let respuesta_texto = match cliente
-                    .post("http://127.0.0.1:11434/api/generate")
+                    .post("http://127.0.0")
                     .json(&cuerpo)
                     .send()
                 {
@@ -153,7 +153,7 @@ impl AsistenteLocalApp {
                         Err(e) => format!("Error leyendo JSON del modelo: {}", e),
                     },
                     Err(_) => String::from(
-                        "❌ No se pudo conectar con Ollama en http://127.0.0.1:11434.                          Asegúrate de tenerlo arrancado con 'ollama serve'.",
+                        "❌ No se pudo conectar con Ollama en http://127.0.0.1:11434. Asegúrate de tenerlo arrancado con 'ollama serve'.",
                     ),
                 };
 
@@ -180,29 +180,12 @@ impl AsistenteLocalApp {
             pensando: false,
         }
     }
-
-    fn enviar_mensaje(&mut self) {
-        let texto = self.entrada_usuario.trim().to_string();
-        if texto.is_empty() || self.pensando {
-            return;
-        }
-
-        self.historial.push(MensajeHistorial {
-            autor: String::from("Tú"),
-            texto: texto.clone(),
-        });
-        self.entrada_usuario.clear();
-        self.pensando = true;
-
-        // Enviamos la consulta al hilo trabajador de forma instantánea
-        let _ = self.tx_preguntas.send(texto);
-    }
 }
 
 impl eframe::App for AsistenteLocalApp {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        // Comprobamos sin bloquear (try_recv) si llegó alguna respuesta desde el hilo de IA
-        while let Ok(respuesta) = self.rx_respuestas.try_recv() {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        // Comprobamos si el hilo en segundo plano ha terminado alguna respuesta
+        if let Ok(respuesta) = self.rx_respuestas.try_recv() {
             self.historial.push(MensajeHistorial {
                 autor: String::from("IA Local"),
                 texto: respuesta,
@@ -210,71 +193,79 @@ impl eframe::App for AsistenteLocalApp {
             self.pensando = false;
         }
 
-        // Panel superior con el título y el indicador visual de carga
-        egui::TopBottomPanel::top("barra_superior").show(ctx, |ui| {
-            ui.horizontal(|ui| {
-                ui.heading("🧠 Asistente IA Local en Rust");
-                if self.pensando {
-                    ui.spinner();
-                    ui.label("Generando respuesta...");
-                }
-            });
-        });
-
-        // Panel inferior con la caja de texto y el botón de envío
-        egui::TopBottomPanel::bottom("barra_entrada").show(ctx, |ui| {
+        // Panel inferior con la caja de texto y el botón Enviar
+        egui::Panel::bottom("panel_entrada").show(ui, |ui| {
             ui.add_space(6.0);
             ui.horizontal(|ui| {
-                let campo = ui.add_sized(
+                let respuesta_input = ui.add_sized(
                     [ui.available_width() - 80.0, 28.0],
                     egui::TextEdit::singleline(&mut self.entrada_usuario)
-                        .hint_text("Escribe tu consulta y pulsa Enter..."),
+                        .hint_text("Escribe tu pregunta..."),
                 );
 
-                // Permitir enviar pulsando la tecla Enter
-                if campo.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
-                    self.enviar_mensaje();
-                }
-
-                if ui
+                let pulsar_enter = respuesta_input.lost_focus()
+                    && ui.input(|i| i.key_pressed(egui::Key::Enter));
+                let pulsar_boton = ui
                     .add_enabled(!self.pensando, egui::Button::new("Enviar"))
-                    .clicked()
+                    .clicked();
+
+                if (pulsar_enter || pulsar_boton)
+                    && !self.pensando
+                    && !self.entrada_usuario.trim().is_empty()
                 {
-                    self.enviar_mensaje();
+                    let pregunta = self.entrada_usuario.trim().to_string();
+                    self.entrada_usuario.clear();
+
+                    self.historial.push(MensajeHistorial {
+                        autor: String::from("Tú"),
+                        texto: pregunta.clone(),
+                    });
+
+                    let _ = self.tx_preguntas.send(pregunta);
+                    self.pensando = true;
                 }
             });
             ui.add_space(6.0);
         });
 
-        // Panel central con el historial desplazable de la conversación
-        egui::CentralPanel::default().show(ctx, |ui| {
+        // Área central con el historial de la conversación
+        egui::CentralPanel::default().show(ui, |ui| {
+            ui.heading("🤖 Asistente IA Local (Rust + Ollama)");
+            ui.separator();
+
             egui::ScrollArea::vertical()
                 .stick_to_bottom(true)
                 .show(ui, |ui| {
                     for msg in &self.historial {
-                        ui.group(|ui| {
-                            ui.strong(&msg.autor);
-                            ui.label(&msg.texto);
+                        ui.strong(format!("{}:", msg.autor));
+                        ui.label(&msg.texto);
+                        ui.add_space(8.0);
+                    }
+
+                    if self.pensando {
+                        ui.horizontal(|ui| {
+                            ui.spinner();
+                            ui.label("Pensando...");
                         });
-                        ui.add_space(4.0);
                     }
                 });
         });
     }
 }
 
-fn main() -> eframe::Result {
+fn main() -> eframe::Result<()> {
     let opciones = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default().with_inner_size([560.0, 480.0]),
+        viewport: egui::ViewportBuilder::default().with_inner_size([520.0, 620.0]),
         ..Default::default()
     };
 
     eframe::run_native(
-        "Asistente IA Rust",
+        "Asistente Local con Rust",
         opciones,
         Box::new(|cc| Ok(Box::new(AsistenteLocalApp::new(cc)))),
     )
 }
+
 ```
 
 ---
@@ -286,6 +277,12 @@ Con el servidor Ollama activo en segundo plano, compila y lanza tu aplicación d
 ```bash
 cargo run
 ```
+
+Si has compilado y ejecutado correctamente el programa debes obtener el siguiente resultado:
+
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="../../../imagenes/asistente_local.png" alt="Ventana egui" width="540" style="mix-blend-mode: lighten;">
+</div>
 
 ### Conceptos importantes que intervienen en este programa
 
@@ -322,213 +319,4 @@ Rust es un lenguaje exigente al principio, pero ahora cuentas con una base sóli
 
 
 
-
-
-
-
-
----  --------------------------------
-
-# Proyecto: Asistente inteligente o clasificador visual en local
-
-Para cerrar el libro con broche de oro, integraremos **todo lo aprendido a lo largo de los tres niveles**:
-* **Interfaz nativa en `eframe` (`egui`):** Una ventana de chat limpia y responsiva.
-* **Red y serialización (`reqwest` + `serde`):** Comunicación HTTP en segundo plano con un modelo local en **Ollama** (`http://127.0.0.1:11434`).
-* **Concurrencia sin bloqueos (`std::thread` + canales `mpsc`):** Mientras la IA piensa y genera la respuesta, la interfaz sigue funcionando a 60 FPS sin congelarse.
-
-## Requisitos previos
-
-1. Tener **Ollama** instalado en tu equipo y haber descargado un modelo ligero ejecutando en tu terminal:
-   ```bash
-   ollama run llama3.2
-   ```
-2. Añadir las dependencias al proyecto Cargo:
-   ```bash
-   cargo add eframe
-   cargo add reqwest --features blocking,json
-   cargo add serde --features derive
-   ```
-
-## Código completo (`src/main.rs`)
-
-```rust,ignore
-use eframe::egui;
-use reqwest::blocking::Client;
-use serde::{Deserialize, Serialize};
-use std::sync::mpsc::{self, Receiver, Sender};
-use std::thread;
-
-#[derive(Serialize)]
-struct SolicitudChat {
-    model: String,
-    prompt: String,
-    stream: bool,
-}
-
-#[derive(Deserialize)]
-struct RespuestaChat {
-    response: String,
-}
-
-struct MensajeHistorial {
-    autor: String,
-    texto: String,
-}
-
-struct AsistenteLocalApp {
-    entrada_usuario: String,
-    historial: Vec<MensajeHistorial>,
-    tx_preguntas: Sender<String>,
-    rx_respuestas: Receiver<String>,
-    pensando: bool,
-}
-
-impl AsistenteLocalApp {
-    fn new(cc: &eframe::CreationContext<'_>) -> Self {
-        let (tx_preguntas, rx_preguntas) = mpsc::channel::<String>();
-        let (tx_respuestas, rx_respuestas) = mpsc::channel::<String>();
-        let ctx = cc.egui_ctx.clone();
-
-        // Hilo trabajador dedicado a consultar el modelo de IA en segundo plano
-        thread::spawn(move || {
-            let cliente = Client::new();
-
-            while let Ok(pregunta) = rx_preguntas.recv() {
-                let cuerpo = SolicitudChat {
-                    model: String::from("llama3.2"),
-                    prompt: pregunta,
-                    stream: false,
-                };
-
-                let respuesta_texto = match cliente
-                    .post("http://127.0.0")
-                    .json(&cuerpo)
-                    .send()
-                {
-                    Ok(resp) => match resp.json::<RespuestaChat>() {
-                        Ok(datos) => datos.response,
-                        Err(e) => format!("Error leyendo JSON del modelo: {}", e),
-                    },
-                    Err(_) => String::from(
-                        "❌ No se pudo conectar con Ollama en http://127.0.0.1:11434. \
-                         Asegúrate de tenerlo arrancado.",
-                    ),
-                };
-
-                if tx_respuestas.send(respuesta_texto).is_err() {
-                    break;
-                }
-                ctx.request_repaint();
-            }
-        });
-
-        Self {
-            entrada_usuario: String::new(),
-            historial: vec![MensajeHistorial {
-                autor: String::from("IA Local"),
-                texto: String::from("¡Hola! Soy tu asistente ejecutándose en local con Rust. ¿En qué te ayudo?"),
-            }],
-            tx_preguntas,
-            rx_respuestas,
-            pensando: false,
-        }
-    }
-
-    fn enviar_mensaje(&mut self) {
-        let texto = self.entrada_usuario.trim().to_string();
-        if texto.is_empty() || self.pensando {
-            return;
-        }
-
-        self.historial.push(MensajeHistorial {
-            autor: String::from("Tú"),
-            texto: texto.clone(),
-        });
-        self.entrada_usuario.clear();
-        self.pensando = true;
-
-        let _ = self.tx_preguntas.send(texto);
-    }
-}
-
-impl eframe::App for AsistenteLocalApp {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        // Comprobamos si llegó alguna respuesta desde el hilo de IA
-        while let Ok(respuesta) = self.rx_respuestas.try_recv() {
-            self.historial.push(MensajeHistorial {
-                autor: String::from("IA Local"),
-                texto: respuesta,
-            });
-            self.pensando = false;
-        }
-
-        egui::TopBottomPanel::top("barra_superior").show(ctx, |ui| {
-            ui.horizontal(|ui| {
-                ui.heading("🧠 Asistente IA Local en Rust");
-                if self.pensando {
-                    ui.spinner();
-                    ui.label("Generando respuesta...");
-                }
-            });
-        });
-
-        egui::TopBottomPanel::bottom("barra_entrada").show(ctx, |ui| {
-            ui.add_space(6.0);
-            ui.horizontal(|ui| {
-                let campo = ui.add_sized(
-                    [ui.available_width() - 80.0, 28.0],
-                    egui::TextEdit::singleline(&mut self.entrada_usuario)
-                        .hint_text("Escribe tu consulta y pulsa Enter..."),
-                );
-
-                // Permitir enviar pulsando la tecla Enter
-                if campo.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
-                    self.enviar_mensaje();
-                }
-
-                if ui
-                    .add_enabled(!self.pensando, egui::Button::new("Enviar"))
-                    .clicked()
-                {
-                    self.enviar_mensaje();
-                }
-            });
-            ui.add_space(6.0);
-        });
-
-        egui::CentralPanel::default().show(ctx, |ui| {
-            egui::ScrollArea::vertical().stick_to_bottom(true).show(ui, |ui| {
-                for msg in &self.historial {
-                    ui.group(|ui| {
-                        ui.strong(&msg.autor);
-                        ui.label(&msg.texto);
-                    });
-                    ui.add_space(4.0);
-                }
-            });
-        });
-    }
-}
-
-fn main() -> eframe::Result {
-    let opciones = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default().with_inner_size([560.0, 480.0]),
-        ..Default::default()
-    };
-
-    eframe::run_native(
-        "Asistente IA Rust",
-        opciones,
-        Box::new(|cc| Ok(Box::new(AsistenteLocalApp::new(cc)))),
-    )
-}
-```
-
----
-
-## ¡Has llegado al final del viaje!
-
-Desde tu primer `println!("Hello, world!")` hasta levantar servidores concurrentes TCP/UDP, controlar hardware en una Raspberry Pi, procesar vídeo con OpenCV y ejecutar modelos de Inteligencia Artificial dentro de interfaces gráficas nativas.
-
-Rust es un lenguaje exigente al principio, pero ahora cuentas con una base sólida y práctica para construir cualquier sistema que imagines con velocidad y seguridad absolutas. ¡Feliz programación!
 
