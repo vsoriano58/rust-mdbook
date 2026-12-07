@@ -91,7 +91,29 @@ El último bloque está dedicado a temas estrechamente relacionados con los ante
 
 ¡Abre tu editor, prepara tu terminal y disfruta del viaje por el ecosistema Rust! 🦀
 
-<p style="margin:100px"; align="center">----------</p>
+---
+
+<p style="max-width: 82ch;margin:100px">----------</p>
+
+Aprender un lenguaje como Rust requiere paciencia, curiosidad y no rendirse cuando el compilador nos corrige una y otra vez. Este libro nace del deseo de acompañarte en ese camino, con calma y paso a paso. Antes de entrar en materia, quiero compartir contigo unas líneas personales a modo de bienvenida:
+
+> *Si algún día no ves en mis ojos la sonrisa,*  
+> *bésame, bésame para que nazca.*  
+> *Las briznas de libertad nunca enmohecen.*  
+>
+> *Si no ves en mis labios la dulzura,*  
+> *bésame, bésame para que nazca,*  
+> *Los sueños no perecen.*  
+>
+> *Si no ves en mi gesto la ternura,*  
+> *bésame, bésame para que nazca.*  
+> *Deja que los deseos caminen.*  
+>
+> *Estoy contigo.*  
+>
+> — **Halcón68**
+
+<p style="max-width: 82ch;margin:100px; text-align:center">----------</p>
 
 ## Estado de la obra y registro de revisiones
 
