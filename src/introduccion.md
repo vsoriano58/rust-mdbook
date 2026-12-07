@@ -40,6 +40,25 @@ Aprender Rust suele tener fama de tener una curva de aprendizaje empinada al pri
 Este libro está diseñado como un cuaderno de ruta estructurado en **tres niveles progresivos**, pensado para llevarte desde tu primera línea de código hasta la creación de sistemas completos en producción con redes, interfaces gráficas, hardware embebido e inteligencia artificial.
 
 ---
+Aprender un lenguaje como Rust requiere paciencia, curiosidad y no rendirse cuando el compilador nos corrige una y otra vez. Este libro nace del deseo de acompañarte en ese camino, con calma y paso a paso. Antes de entrar en materia, quiero compartir contigo unas líneas personales a modo de bienvenida:
+
+> *Si algún día no ves en mis ojos la sonrisa,*  
+> *bésame, bésame para que nazca.*  
+> *Las briznas de libertad nunca enmohecen.*  
+>
+> *Si no ves en mis labios la dulzura,*  
+> *bésame, bésame para que nazca,*  
+> *Los sueños no perecen.*  
+>
+> *Si no ves en mi gesto la ternura,*  
+> *bésame, bésame para que nazca.*  
+> *Deja que los deseos caminen.*  
+>
+> *Estoy contigo.*  
+>
+> — **Halcón68**
+
+---
 
 <div style="margin-top: 100px;">
   <a href="#revisados" style="color: red; text-decoration: none;">👀 Ver temas revisados</a>
@@ -93,62 +112,21 @@ El último bloque está dedicado a temas estrechamente relacionados con los ante
 
 ---
 
-<p style="max-width: 82ch;margin:100px">----------</p>
-
-Aprender un lenguaje como Rust requiere paciencia, curiosidad y no rendirse cuando el compilador nos corrige una y otra vez. Este libro nace del deseo de acompañarte en ese camino, con calma y paso a paso. Antes de entrar en materia, quiero compartir contigo unas líneas personales a modo de bienvenida:
-
-> *Si algún día no ves en mis ojos la sonrisa,*  
-> *bésame, bésame para que nazca.*  
-> *Las briznas de libertad nunca enmohecen.*  
->
-> *Si no ves en mis labios la dulzura,*  
-> *bésame, bésame para que nazca,*  
-> *Los sueños no perecen.*  
->
-> *Si no ves en mi gesto la ternura,*  
-> *bésame, bésame para que nazca.*  
-> *Deja que los deseos caminen.*  
->
-> *Estoy contigo.*  
->
-> — **Halcón68**
-
-<p style="max-width: 82ch;margin:100px; text-align:center">----------</p>
+<div id="revisados">
 
 ## Estado de la obra y registro de revisiones
 
 Este libro es una **obra viva en constante evolución**. Todos los temas cuentan ya con su estructura base, pero cada capítulo se somete a una revisión en profundidad —ampliando explicaciones técnicas y verificando cada ejemplo compilado— antes de darse por cerrado.
 
-<div id="revisados">
-
 * **Primera publicación en GitHub:** Noviembre de 2026
 
 En la siguiente tabla se van incorporando los **temas completos** a medida que todos sus apartados quedan revisados y validados:
 
-### Nivel 1 · Básico
+### Nivel 1 · Básico (`Revisado completo`)
 
-| Tema | Revisado |
-| :--- | :---: |
-| **1. Introducción y Entorno** *(5 apartados)* | 2 de diciembre de 2026 |
-| **2. Primeros pasos: Variables y Tipos** *(6 apartados)* | 2 de diciembre de 2026 |
-| **3. Lógica básica y Control de flujo** *(4 apartados)* | 2 de diciembre de 2026 |
-| **4. La clave de Rust: Memoria, Ownership y Borrowing** *(6 apartados)* | 2 de diciembre de 2026 |
-| **5. Estructuras de datos fundamentales** *(5 apartados)* | 3 de diciembre de 2026 |
-| **6. Modelado de datos y Manejo de Errores** *(6 apartados)* | 3 de diciembre de 2026 |
-| **7. Abstracción e Idiomaticidad** *(5 apartados)* | 4 de diciembre de 2026 |
-| **8. Ecosistema y Primeros pasos prácticos** *(5 apartados)* | 4 de diciembre de 2026 |
+### Nivel 2 · Ampliacióm (`Revisado completo`)
 
-### Nivel 2 · Ampliacióm
-| Tema | Revisado |
-| :--- | :---: |
-| **11. Control de errores profesional** *(5 apartados)* | 5 de diciembre de 2026 |
-| **12. Colecciones avanzadas y Memoria en el Heap** *(5 apartados)* | 5 de diciembre de 2026 |
-| **13. Referencias avanzadas y Lifetimes** *(5 apartados)* | 6 de diciembre de 2026 |
-| **14. Arquitectura de Proyectos y Calidad** *(4 apartados)* | 6 de diciembre de 2026 |
-| **15. Concurrencia y Asincronía** *(4 apartados)* | 6 de diciembre de 2026 |
-| **16. Datos, Red e Interfaces (Toma de contacto)** *(5 apartados)* | 6 de diciembre de 2026 |
-
-### Nivel 3 · Módulos especializado
+### Nivel 3 · Módulos especializados
 | Tema | Revisado |
 | :--- | :---: |
 | **17. Programación de Redes: TCP y UDP** *(4 apartados)* | 6 de diciembre de 2026 |
@@ -165,6 +143,11 @@ En la siguiente tabla se van incorporando los **temas completos** a medida que t
 | Tema | Revisado |
 | :--- | :---: |
 | **24. El binario en ejecución** | 2 de diciembre de 2026 |
+| **25. El Borrow Checker bajo el capó (NLL y Polonius)** | Se ampliará |
+| **26. Despacho Estático vs. Dinámico (Monomorphization y VTables)** | Se ampliará |
+| **27. Anatomía de async / .await (`Máquinas de Estado y Pin<P>`)** | Se ampliará |
+| **28. Alineamiento de Memoria y Padding en Estructuras** | Se ampliará |
+
 
 
 <p style="margin:100px"; align="center">----------</p>
