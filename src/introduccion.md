@@ -40,7 +40,10 @@ Aprender Rust suele tener fama de tener una curva de aprendizaje empinada al pri
 Este libro está diseñado como un cuaderno de ruta estructurado en **tres niveles progresivos**, pensado para llevarte desde tu primera línea de código hasta la creación de sistemas completos en producción con redes, interfaces gráficas, hardware embebido e inteligencia artificial.
 
 ---
+
 Aprender un lenguaje como Rust requiere paciencia, curiosidad y no rendirse cuando el compilador nos corrige una y otra vez. Este libro nace del deseo de acompañarte en ese camino, con calma y paso a paso. Antes de entrar en materia, quiero compartir contigo unas líneas personales a modo de bienvenida:
+
+La sensibilidad lleva consigo la delicadeza, la dulzura y también cierta amargura; convive con la fuerza y la fragilidad a partes iguales. Quien siente así de hondo suele encontrarse con la incomprensión —o con etiquetas injustas— cuando los demás miran desde el prejuicio en lugar de detenerse a escuchar. No cambiaría mi forma de sentir, porque ese equilibrio entre luces y sombras es mi verdadero *yin* y *yang*: algo que solo se descubre con calma, cuando mi autoestima está en su sitio y logro que quien me acompaña se sienta a gusto.
 
 > *Si algún día no ves en mis ojos la sonrisa,*  
 > *bésame, bésame para que nazca.*  
