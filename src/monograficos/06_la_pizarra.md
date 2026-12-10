@@ -16,7 +16,8 @@ Lo vemos a continuación.
 
 ### Pruébalo en vivo:
 
-<iframe src="../../demos/curvas/index.html" width="100%" height="420px" style="border: 1px solid #444; border-radius: 6px;"></iframe>
+<iframe src="../demos/curvas/index.html" width="100%" height="420px" style="border: 1px solid #444; border-radius: 6px;"></iframe>
+
 
 En el rectángulo superior, puedes leer el código y hacer clic en el lienzo para dibujar las rectas a trazos sin salir del navegador.
 
