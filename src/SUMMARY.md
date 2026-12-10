@@ -139,7 +139,7 @@
   - [Proyecto: Panel de control industrial en Slint](modulos/04_slint/04_proyecto_slint.md)
 
 - [Hardware y Sistemas Embebidos con Raspberry Pi](modulos/05_raspberry_pi/README.md)
-  - [Compilación cruzada (Cross-Compilation) hacia ARM](modulos/05_raspberry_pi/01_cross_compilation.md)
+  - [Introducción a los sistemas embebidos](modulos/05_raspberry_pi/01_introduccion.md)
   - [Control de pines GPIO, PWM e interrupciones con rppal](modulos/05_raspberry_pi/02_gpio_rppal.md)
   - [Buses de comunicación I2C y SPI para sensores reales](modulos/05_raspberry_pi/03_buses_i2c_spi.md)
   - [Proyecto: Estación de sensores en Raspberry Pi conectada por UDP](modulos/05_raspberry_pi/04_proyecto_raspberry.md)

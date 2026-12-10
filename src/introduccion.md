@@ -29,7 +29,9 @@
 </p>
 </div>
 
-
+<div style="margin-top: 50px;">
+  Ahora puedes acceder también a este libro desde: <a href="https://halcon68.es" style="color: green; text-decoration: none;">halcon68.es</a>
+</div>
 
 # Introducción al Libro sobre `Rust`
 
@@ -136,7 +138,7 @@ En la siguiente tabla se van incorporando los **temas completos** a medida que t
 | **18. Arquitectura de Servidores y APIs** *(4 apartados)* | 6 de diciembre de 2026 |
 | **19. Interfaces Gráficas Nativas con eframe** *(4 apartados)* | 6 de diciembre de 2026 |
 | **20. Interfaces Declarativas Modernas con Slint** *(4 apartados)* | 6 de diciembre de 2026 |
-| **21. Hardware y Sistemas Embebidos con Raspberry Pi** *(4 apartados)* | Se ampliará |
+| **21. Hardware y Sistemas Embebidos con Raspberry Pi** *(4 apartados)* | En progreso... |
 | **22. Visión Artificial con OpenCV** *(9 apartados)* | 1 de diciembre de 2026 |
 | **23. Inteligencia Artificial Aplicada en Rust** *(4 apartados)* | 6 de diciembre de 2026 |
 
