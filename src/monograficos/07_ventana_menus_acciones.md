@@ -8,7 +8,7 @@ Debes seguir los mismos pasos que en el apartado anterior y cuando tengas tu có
 
 ### Pruébalo en vivo:
 
-<iframe src="../../demos/formas/index.html" width="100%" height="420px" style="border: 1px solid #444; border-radius: 6px;"></iframe>
+<iframe src="../demos/formas/index.html" width="100%" height="420px" style="border: 1px solid #444; border-radius: 6px;"></iframe>
 
 
 
