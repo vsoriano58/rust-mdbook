@@ -214,6 +214,6 @@ Esto creará una carpeta llamada dist/ dentro de demo_curvas con 3 o 4 archivos 
 
 4. Arranca mdbook serve, ve a esa página y ¡a dibujar curvas con el ratón!
 
-<iframe src="../../demos/curvas/index.html" width="100%" height="420px" style="border: 1px solid #444; border-radius: 6px;"></iframe>
+<iframe src="../demos/curvas/index.html" width="100%" height="420px" style="border: 1px solid #444; border-radius: 6px;"></iframe>
 
 
