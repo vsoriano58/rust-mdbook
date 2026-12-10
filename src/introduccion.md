@@ -63,7 +63,7 @@ Aprender un lenguaje como Rust requiere paciencia, curiosidad y no rendirse cuan
 >
 > — **Halcón68**
 
-Visitar <a href="https://vsoriano58.github.io/segal/cuadro3.htm">Galeria Segal</a>
+Visitar <a href="https://vsoriano58.github.io/segal">Galeria Segal</a>
 
 ---
 
