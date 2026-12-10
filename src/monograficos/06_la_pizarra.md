@@ -216,4 +216,6 @@ Esto creará una carpeta llamada dist/ dentro de demo_curvas con 3 o 4 archivos 
 
 <iframe src="../demos/curvas/index.html" width="100%" height="420px" style="border: 1px solid #444; border-radius: 6px;"></iframe>
 
+**Descargate el proyectos Rust desde aqui:**
 
+<a href="https://download-directory.github.io/?url=https://github.com/vsoriano58/codigo-rust/tree/main/tema-23/demo_curvas" style="color: white; text-decoration: none;">⬇️ Descargar proyecto: La Pizarra</a>

@@ -11,5 +11,6 @@ Debes seguir los mismos pasos que en el apartado anterior y cuando tengas tu có
 <iframe src="../demos/formas/index.html" width="100%" height="420px" style="border: 1px solid #444; border-radius: 6px;"></iframe>
 
 
+**Descárgate el proyecto Rust desde aquí:**
 
-
+<a href="https://download-directory.github.io/?url=https://github.com/vsoriano58/codigo-rust/tree/main/tema-23/demo_formas" style="color: white; text-decoration: none;">⬇️ Descargar proyecto: Ventana con menus y acciones</a>
