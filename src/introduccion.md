@@ -155,7 +155,7 @@ En la siguiente tabla se van incorporando los **temas completos** a medida que t
 | **27. Anatomía de async / .await (`Máquinas de Estado y Pin<P>`)** | Se ampliará |
 | **28. Alineamiento de Memoria y Padding en Estructuras** | Se ampliará |
 | **29. Rust-Wasm: Rust-Warm: La Pizara** |  10 de diciembre de 2026  |
-| **30. Rust-Warm: Ventana con menús y acciones** |  10 de diciembre de 2026  |
+| **30. Rust-Wasm: Ventana con menús y acciones** |  10 de diciembre de 2026  |
 
 
 <p style="margin:100px"; align="center">----------</p>
