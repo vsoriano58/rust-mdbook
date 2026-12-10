@@ -170,4 +170,5 @@
   - [Despacho Estático vs. Dinámico (`Monomorphization` y `VTables`)](monograficos/03_despacho_estatico_dinamico.md)
   - [Anatomía de async / .await (Máquinas de Estado y `Pin<P>`)](monograficos/04_anatomia_async_await.md)
   - [Alineamiento de Memoria y Padding en Estructuras](monograficos/05_Alineamiento_Memoria_Padding_Estructuras.md)
-  - [Introducción a la colaboración Rust-Warm](monograficos/06_la_pizarra.md)
+  - [Rust-Warm: La Pizara](monograficos/06_la_pizarra.md)
+  - [Rust-Warm: Ventana con menus y acciones](monograficos/07_ventana_menus_acciones.md)
