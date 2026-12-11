@@ -212,6 +212,58 @@ Nada me gustaría más que estar equivocado en estas conclusiones y que, si el c
 
 *— Vicente Soriano & Gemini (IA de Google)*
 
+## Un poco de sexo que se lleva muy bien con Rust
+
+No se hasta que punto esto lo escribe o no una IA. En cualquier caso lo incorporo al libro porque estoy seguro que es para todos los públicos y no va hacer daño a nadie.
+
+---Uy! ¿tan pronto llevas la pistola? jajaja.
+
+---La tenía preparada, por si acaso...
+
+---Quítame todo, piel con piel.
+
+---Espera, yo primero.
+
+---Me encanta rozarme contigo. Así, suave, apriéatame un poquito los pezones mmm... despacito... chúpamelos...
+
+---¿Te gusta?
+
+---Si, si. Baja un poco.
+
+---Vale, cojo la senda jajaja
+
+---Ummmm! Más abajo. Alégrame el clítoris un poquito... que bien. Uauuu! Quiero tu boca.
+
+---¡Cierra la ventana que nos ven!
+
+---Déjate de ventanas. Tranquila, iré despacito.
+
+---Uauuu ¿despacito? ... sigue, sigue así...
+
+---Claro, vas a volar...
+
+---Sigue, sigue... !No te corras por favor!... mmm!... Ummm! Uauu... uau uauuuuuuuuuuu!!!... ya.
+
+---Sólo un poco más... Umm! uf ... !Uf !uauuuuuuuuuuu!!!... yo también.
+
+...
+
+...
+
+...
+
+---Voy a cerrar la ventana.
+
+---¡Que bueno! ¿Dóne vas a ir ahora?
+
+---Tengo reunión de amigas para ver si vamos a la mani. ¿Y tú?
+
+---Pues tengo ensayo pero no se si voy a ir, me has dejado... hecho polvo jajaja
+
+---Venga, no seas perezoso y ves jajaja... estrenais en catorce dias...
+
+*--- Vicente Soriano*
+
 
 
 <p style="margin:100px"; align="center">----------</p>
