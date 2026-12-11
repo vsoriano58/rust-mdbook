@@ -53,7 +53,7 @@ wide = "0.7"
 
 ### Código completo (`src/main.rs`)
 
-```rust
+```rust,ignore
 use rayon::prelude::*;
 use std::hint::black_box;
 use std::time::Instant;
