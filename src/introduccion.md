@@ -169,7 +169,7 @@ Adam Smith estableció el principio de la `ley de la oferta y la demanda` en 197
 
 De esta forma el capitalismo presume de no regular mientras está regulando para los ricos.
 
-Tampoco se regulan las superficies de bosque mínimas en el mundo, ni los glaciares ni los ríos. Numerosas especies animales preciosas (todas) han desaparecido porque no hay regulación. El mundo se divide entre paises ricos y paises que antes llamábamos del `tercer mundo` pero ahora podemos decir del `último mundo` o ni siquiera podemos decir paises (`Palestina`).
+Tampoco se regulan las superficies de bosque mínimas en el mundo, ni los glaciares ni los ríos. Numerosas especies animales preciosas (todas) han desaparecido porque no hay regulación. El mundo se divide entre paises ricos y paises que antes llamábamos del `tercer mundo` pero ahora podemos decir del `último mundo` o ni siquiera podemos decir paises (`Palestina`, `Sahara`).
 
 Hacer un pequeño estudio a tan largo plazo como proponemos cuando en la actualidad existen tantos seres humanos viviendo en condiciones casi inhumanas puede parecer una contradicción, pero es la humilde aportación que puedo hacer. Deseo estar equivocado, aunque me siento convencido cada vez que reparo en ello. Mi intención es solo compartir mi punto de vista y suscitar una reflexión para que personas más cualificadas valoren los datos que expongo.
 
@@ -202,7 +202,7 @@ Por otro lado, existen estudios demográficos que señalan que la población mun
 
 No he querido profundizar todavía en las consecuencias en cuanto a residuos producidos y contaminación medioambiental con una economía 7 veces mayor a la actual. Incluso contando con la energía de fusión —teóricamente limpia e inagotable— para impulsar ese sistema, el resultado físico de dicho proceso económico simplemente no cabría en la Tierra. ¿Multiplicar nuestra huella material por siete en uno o dos siglos?
 
-Por particularizar en algo que mencioné antes: la solución no puede ser fabricar coches y más coches, porque además de contaminar, ya casi no caben los que hay. Aunque el coche eléctrico no emita gases al circular, sí contamina su sistema de producción, la extracción de minerales para sus baterías y las fuentes fósiles que aún se utilizan para generar gran parte de la electricidad que consume. La energía solar y la eólica por sí solas no bastan para sostener un crecimiento infinito. Si existiera una red de transporte público realmente eficiente —para ir a trabajar, acudir a centros de salud, de ocio o viajar entre ciudades— y solo alquiláramos un coche un día o una semana cuando fuera estrictamente necesario, reduciríamos enormemente ese impacto.
+Por particularizar en algo que mencioné antes: la solución no puede ser fabricar coches y más coches, porque además de contaminar, ya casi no caben los que hay. Aunque el coche eléctrico no emita gases al circular, sí contamina su sistema de producción, la extracción de minerales para sus baterías y las fuentes fósiles que aún se utilizan para generar gran parte de la electricidad que consume. La energía solar y la eólica por sí solas no bastan para sostener un crecimiento continuo. Si existiera una red de transporte público realmente eficiente —para ir a trabajar, acudir a centros de salud, de ocio o viajar entre ciudades— y solo alquiláramos un coche un día o una semana cuando fuera estrictamente necesario, reduciríamos enormemente ese impacto.
 
 A la luz de estas cifras, queda claro que un aumento anual sostenido del 2 % en el PIB no puede mantenerse de forma permanente.
 
