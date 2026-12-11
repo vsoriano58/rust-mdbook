@@ -74,14 +74,11 @@ fn calculo_vectorizado(datos: &[f32], salida: &mut [f32]) {
     let suma = f32x8::splat(1.0);
 
     // Dividimos los slices en bloques exactos de 8 elementos
-    let chunks_in = datos.chunks_exact(8);
-    let chunks_out = salida.chunks_exact_mut(8);
+    let mut chunks_in = datos.chunks_exact(8);
+    let mut chunks_out = salida.chunks_exact_mut(8);
 
-    // Guardamos los restos si TAMANO no fuera múltiplo de 8
-    let resto_in = chunks_in.remainder();
-    let resto_out = chunks_out.into_remainder();
-
-    for (in_chunk, out_chunk) in datos.chunks_exact(8).zip(salida.chunks_exact_mut(8)) {
+    // Iteramos usando referencia mutable (&mut) para no consumir los iteradores
+    for (in_chunk, out_chunk) in (&mut chunks_in).zip(&mut chunks_out) {
         // Cargamos 8 floats de golpe en un registro vectorial (256 bits)
         let v = f32x8::from(in_chunk);
         // Operamos sobre los 8 valores en paralelo dentro del mismo núcleo
@@ -90,7 +87,10 @@ fn calculo_vectorizado(datos: &[f32], salida: &mut [f32]) {
         out_chunk.copy_from_slice(&res.to_array());
     }
 
-    // Procesamos de forma escalar los elementos sobrantes (si los hubiera)
+    // Ahora sí, extraemos los elementos sobrantes (si TAMANO no fuera múltiplo de 8)
+    let resto_in = chunks_in.remainder();
+    let resto_out = chunks_out.into_remainder();
+
     for (x, y) in resto_in.iter().zip(resto_out.iter_mut()) {
         *y = (x * 2.5 + 1.0).sqrt();
     }
@@ -164,3 +164,10 @@ fn main() {
 
 **Regla de oro en Rust:** Escribe primero código iterativo limpio y contiguo en memoria (`Vec`, *slices* y `.chunks_exact()`), dejando que el compilador autovectorice por ti. Cuando el volumen de datos sea grande, añade **Rayon** (`.par_iter()`) para escalar a todos los núcleos. Reserva la vectorización manual explícita (`wide` o intrínsecos `std::arch`) para aquellos cuellos de botella críticos donde hayas comprobado con un *profiler* que el compilador no ha logrado vectorizar el bucle.
 
+## Resultados
+
+1. Escalar (1 núcleo):        1.360936005s
+2. Vectorizado (SIMD 1 core): 3.565334467s
+3. Paralelo (Rayon):          416.240222ms
+
+A la vista de los resultados: ¡**Rayon** es un rayo!

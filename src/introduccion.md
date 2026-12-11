@@ -157,6 +157,7 @@ En la siguiente tabla se van incorporando los **temas completos** a medida que t
 | **29. Rust-Wasm: La Pizara** |  10 de diciembre de 2026  |
 | **30. Rust-Wasm: Ventana con menús y acciones** |  10 de diciembre de 2026  |
 | **31. Rust-Wasm: Intefración con HTML y JvaScript** |  11 de diciembre de 2026  |
+| **32. Paralelización vs Vectorizacción** |  11 de diciembre de 2026  |
 
 
 <p style="margin:100px"; align="center">----------</p>
