@@ -143,6 +143,7 @@
   - [Control de pines GPIO, PWM e interrupciones con rppal](modulos/05_raspberry_pi/02_gpio_rppal.md)
   - [Buses de comunicación I2C y SPI para sensores reales](modulos/05_raspberry_pi/03_buses_i2c_spi.md)
   - [Proyecto: Estación de sensores en Raspberry Pi conectada por UDP](modulos/05_raspberry_pi/04_proyecto_raspberry.md)
+  - [Simulación de un PLC real](modulos/05_raspberry_pi/05_simulacion_plc.md)
 
 - [Visión Artificial con OpenCV](modulos/06_opencv/README.md)
   - [Captura Webcam](modulos/06_opencv/01_captura_webcam.md)
