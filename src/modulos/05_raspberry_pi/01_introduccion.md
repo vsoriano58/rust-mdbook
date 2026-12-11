@@ -186,9 +186,30 @@ En el desarrollo profesional de sistemas embebidos y automatización industrial,
 
 En este primer acercamiento modelamos la estructura clásica de un PLC síncrono. El programa ejecuta un bucle infinito dividido en **cuatro fases deterministas** cada 100 milisegundos (una frecuencia de 10 Hz), utilizando un estado fijo de interruptores y pulsadores.
 
-### Código fuente (`src/bin/proyecto_1_1.rs`)
+### Distribución de carpetas y archivos de los proyectos 1.1 y 1.2
 
-```rust
+```
+simulacion_plc
+    .
+    ├── Cargo.lock
+    ├── Cargo.toml
+    └── src
+        └── bin
+            ├── main1.rs
+            └── main2.rs
+
+```
+
+**Órdenes para ejecutar cada proyecto:**
+
+```bash
+cargo run --bin main1
+cargo run --bin main2
+```
+
+### Código fuente (`src/bin/main1.rs`)
+
+```rust,ignore
 use std::thread;
 use std::time::Duration;
 
@@ -277,6 +298,8 @@ fn main() {
 
 El proyecto anterior es estático. Para convertir nuestra terminal en un verdadero banco de pruebas interactivo, necesitamos leer las pulsaciones del teclado **sin detener el ciclo de scan del PLC**. Si usáramos una lectura estándar (`stdin().read_line()`), el autómata quedaría congelado esperando a que pulsáramos `Enter`.
 
+(Ver configuración de carpetas y archivos en Proyecto 1.2)
+
 Para resolverlo añadimos la dependencia `crossterm` en nuestro `Cargo.toml`:
 
 ```toml
@@ -284,14 +307,20 @@ Para resolverlo añadimos la dependencia `crossterm` en nuestro `Cargo.toml`:
 crossterm = "0.29.0"
 ```
 
-### Código fuente (`src/bin/proyecto_1_2.rs`)
+### Código fuente (`src/bin/main2.rs`)
 
-```rust
+```rust,ignore
 use std::io::Write;
 use std::thread;
 use std::time::Duration;
 // Importamos herramientas para leer el teclado sin bloquear el ciclo del PLC
 use crossterm::event::{self, Event, KeyCode};
+
+/*
+    Es la versión posterior en la que utilizamos la librería 'crossterm'
+    para poder leer el teclado sin afectar al hilo principal en el que corre el
+    bocle infinito loop.
+*/
 
 struct ImagenEntradas {
     pulsadores: [bool; 2],
@@ -392,9 +421,20 @@ Necesitaremos añadir `tokio` en `Cargo.toml`:
 tokio = { version = "1", features = ["full"] }
 ```
 
-### Código fuente (`src/bin/proyecto_2.rs`)
+Distribución de carpetas y ficheros:
 
-```rust
+```
+simulacion_tokio
+    .
+    ├── Cargo.lock
+    ├── Cargo.toml
+    └── src
+        └── main.rs
+
+```
+### Código fuente (`src/main.rs`)
+
+```rust,ignore
 use std::io::{self, BufRead, Write};
 use std::time::Duration;
 use tokio::sync::watch;
