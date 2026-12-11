@@ -160,3 +160,314 @@ De izquierda a derecha y de arriba a abjo tenemos:
 - **Sensor BME 280**. Es un sensor de temperatura, humedad y presión.
 - **Multíemetro digital**. Te permitirá confirmar la continuidad de los ciruitos así como el voltaje en cualquier punto del circuito.
 - **Soldador**. Si deseas incorporar el sensor BME 280 a tu circuito necesitaras primero soldarlo a un soporte con pines.
+
+## Simulación de un PLC en Rust (sin necesidad de hardware)
+
+Vamos a familiarizarnos con los procesos a tiempo real mediante tres ejemplos:
+
+- Proyecto 1.1: El Ciclo de Scan básico (Entradas fijas)
+- Proyecto 1.2: Simulación interactiva con lectura no bloqueante
+- Proyecto 2: Arquitectura asíncrona con `tokio` y canales `watch`
+
+Antes de conectar cables, resistencias o trabajar directamente con los pines GPIO de nuestra **Raspberry Pi**, vamos a construir un **simulador de Autómata Programable (PLC)** directamente en nuestro ordenador de desarrollo.
+
+> **Nota importante:** Para ejecutar y probar todos los proyectos de este apartado **no necesitas tener una Raspberry Pi conectada**. Todo el código corre de forma nativa en tu PC (Linux, Windows o macOS) utilizando la consola como panel de control y el teclado como botonera física.
+
+### ¿Por qué empezar simulando en el PC?
+En el desarrollo profesional de sistemas embebidos y automatización industrial, escribir la lógica de control directamente sobre el hardware real desde el primer minuto suele ser lento y propenso a errores. Simular el comportamiento del sistema en nuestro equipo aporta tres ventajas clave:
+
+1. **Separación de responsabilidades (Arquitectura limpia):** Desacoplamos la *lógica de negocio* (qué debe hacer la máquina) de la *capa de hardware* (cómo se leen o escriben los voltajes en los pines físicos).
+2. **Ciclo de desarrollo ultrarrápido:** Compilar, probar y depurar en nuestro ordenador toma apenas unos segundos, sin necesidad de transferir binarios por red ni montar prototipos electrónicos previos.
+3. **Comprensión del Ciclo de Scan:** Nos permite visualizar paso a paso cómo funciona el corazón de cualquier autómata industrial: leer entradas, ejecutar la lógica, actualizar salidas y esperar al siguiente ciclo.
+
+---
+
+## Proyecto 1.1: El Ciclo de Scan básico (Entradas fijas)
+
+En este primer acercamiento modelamos la estructura clásica de un PLC síncrono. El programa ejecuta un bucle infinito dividido en **cuatro fases deterministas** cada 100 milisegundos (una frecuencia de 10 Hz), utilizando un estado fijo de interruptores y pulsadores.
+
+### Código fuente (`src/bin/proyecto_1_1.rs`)
+
+```rust
+use std::thread;
+use std::time::Duration;
+
+/*
+    Es el proyecto inicial. No permite interacción desde el teclado.
+    Simplemente copia el estado fijo de las entradas en las salidas.
+*/
+
+// 1. Definimos las Imágenes de Proceso (Estructuras de datos)
+struct ImagenEntradas {
+    pulsadores: [bool; 2],
+    interruptores: [bool; 8],
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct ImagenSalidas {
+    leds: [bool; 8],
+}
+
+fn simular_entradas(entradas: &mut ImagenEntradas) {
+    entradas.pulsadores[0] = true;
+    entradas.pulsadores[1] = false;
+
+    entradas.interruptores[0] = true;
+    entradas.interruptores[1] = true;
+    entradas.interruptores[2] = true;
+    entradas.interruptores[3] = true;
+    entradas.interruptores[4] = false;
+    entradas.interruptores[5] = false;
+    entradas.interruptores[6] = false;
+    entradas.interruptores[7] = false;
+}
+
+fn ejecutar_logica(entradas: &ImagenEntradas, salidas: &mut ImagenSalidas) {
+    salidas.leds = entradas.interruptores;
+}
+
+fn actualizar_salidas(salidas: &ImagenSalidas, num_ciclo: u32) {
+    if num_ciclo == 1 {
+        println!("{:?}", salidas.leds);
+    }
+}
+
+fn main() {
+    // Inicialización
+    let mut entradas = ImagenEntradas {
+        pulsadores: [false; 2],
+        interruptores: [false; 8],
+    };
+    let mut salidas = ImagenSalidas { leds: [false; 8] };
+
+    println!("Iniciando ciclo de control...");
+
+    let mut num_ciclo: u32 = 0;
+
+    loop {
+        num_ciclo += 1;
+
+        // --- FASE 1: Leer entradas ---
+        // Aquí, en el Modo Hardware leerías los GPIOs.
+        // En el Modo Simulación, puedes hardcodearlo o leer del teclado/archivo.
+        simular_entradas(&mut entradas);
+
+        // --- FASE 2: Lógica del programa ---
+        // Tu lógica de control que decide qué LEDs se encienden
+        ejecutar_logica(&entradas, &mut salidas);
+
+        // --- FASE 3: Volcar a salidas ---
+        // Aquí escribirías en los GPIOs de los LEDs. En simulación, imprimes por consola.
+        actualizar_salidas(&salidas, num_ciclo);
+
+        // --- FASE 4: Tiempo de ciclo (Ej: 100ms / 10Hz) ---
+        thread::sleep(Duration::from_millis(100));
+    }
+}
+```
+
+### Conceptos clave del Proyecto 1.1
+* **Imágenes de Proceso (`ImagenEntradas` e `ImagenSalidas`):** En un PLC real nunca se leen los pines físicos en mitad de un cálculo lógico, porque una señal podría cambiar a mitad de ejecución y provocar estados incoherentes. En su lugar, se toma una "fotografía" completa de todas las entradas al inicio del ciclo, se opera sobre esa memoria y se vuelcan las salidas al final.
+* **Propiedad y préstamos (`&` vs `&mut`):** Observa cómo `ejecutar_logica` recibe `entradas` como referencia inmutable (`&ImagenEntradas`) —garantizando en tiempo de compilación que la lógica de control nunca alterará por accidente el estado leído de los sensores— y `salidas` como referencia mutable (`&mut ImagenSalidas`).
+* **Temporización síncrona (`thread::sleep`):** El hilo principal se detiene 100 ms al final de cada iteración para evitar consumir el 100 % de un núcleo de la CPU y mantener un ritmo constante de muestreo.
+
+---
+
+## Proyecto 1.2: Simulación interactiva con lectura no bloqueante
+
+El proyecto anterior es estático. Para convertir nuestra terminal en un verdadero banco de pruebas interactivo, necesitamos leer las pulsaciones del teclado **sin detener el ciclo de scan del PLC**. Si usáramos una lectura estándar (`stdin().read_line()`), el autómata quedaría congelado esperando a que pulsáramos `Enter`.
+
+Para resolverlo añadimos la dependencia `crossterm` en nuestro `Cargo.toml`:
+
+```toml
+[dependencies]
+crossterm = "0.29.0"
+```
+
+### Código fuente (`src/bin/proyecto_1_2.rs`)
+
+```rust
+use std::io::Write;
+use std::thread;
+use std::time::Duration;
+// Importamos herramientas para leer el teclado sin bloquear el ciclo del PLC
+use crossterm::event::{self, Event, KeyCode};
+
+struct ImagenEntradas {
+    pulsadores: [bool; 2],
+    interruptores: [bool; 8],
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct ImagenSalidas {
+    leds: [bool; 8],
+}
+
+// Ahora pasamos las entradas para MODIFICARLAS según el teclado, no con valores fijos
+fn simular_entradas_teclado(entradas: &mut ImagenEntradas) {
+    // Comprobamos si hay algún evento de teclado listo en la cola (espera 0 milisegundos, no bloquea)
+    if event::poll(Duration::from_millis(0)).unwrap() {
+        if let Event::Key(key_event) = event::read().unwrap() {
+            // Evaluamos qué tecla se pulsó
+            match key_event.code {
+                // Si pulsas números del 0 al 7, invertimos (Toggle) el interruptor correspondiente
+                KeyCode::Char('0') => entradas.interruptores[0] = !entradas.interruptores[0],
+                KeyCode::Char('1') => entradas.interruptores[1] = !entradas.interruptores[1],
+                KeyCode::Char('2') => entradas.interruptores[2] = !entradas.interruptores[2],
+                KeyCode::Char('3') => entradas.interruptores[3] = !entradas.interruptores[3],
+                KeyCode::Char('4') => entradas.interruptores[4] = !entradas.interruptores[4],
+                KeyCode::Char('5') => entradas.interruptores[5] = !entradas.interruptores[5],
+                KeyCode::Char('6') => entradas.interruptores[6] = !entradas.interruptores[6],
+                KeyCode::Char('7') => entradas.interruptores[7] = !entradas.interruptores[7],
+                KeyCode::Char('q') => {
+                    println!("\nApagando simulador de PLC...");
+                    std::process::exit(0);
+                }
+                _ => {} // Ignorar cualquier otra tecla
+            }
+        }
+    }
+}
+
+fn ejecutar_logica(entradas: &ImagenEntradas, salidas: &mut ImagenSalidas) {
+    // Los LEDs reflejan el estado de los interruptores
+    salidas.leds = entradas.interruptores;
+}
+
+// Eliminamos el filtro de "num_ciclo == 1" para ver los cambios en tiempo real
+fn actualizar_salidas(salidas: &ImagenSalidas, num_ciclo: u32) {
+    // Imprime una línea limpia actualizando el estado de los LEDs en el ciclo actual
+    print!("\r[Ciclo: {:05}] LEDs: {:?}", num_ciclo, salidas.leds);
+    std::io::stdout().flush().unwrap(); // Fuerza a la consola a mostrar la línea inmediatamente
+}
+
+fn main() {
+    // Inicialización (Todos los interruptores empiezan en FALSE)
+    let mut entradas = ImagenEntradas {
+        pulsadores: [false; 2],
+        interruptores: [false; 8],
+    };
+    let mut salidas = ImagenSalidas { leds: [false; 8] };
+
+    println!("Iniciando ciclo de control del PLC...");
+    println!("Instrucciones: Pulsa las teclas del [0 al 7] para conmutar interruptores. Pulsa [q] para salir.\n");
+
+    let mut num_ciclo: u32 = 0;
+
+    loop {
+        num_ciclo += 1;
+
+        // --- FASE 1: Leer teclado sin bloquear ---
+        simular_entradas_teclado(&mut entradas);
+
+        // --- FASE 2: Lógica del programa ---
+        ejecutar_logica(&entradas, &mut salidas);
+
+        // --- FASE 3: Volcar a salidas en la consola ---
+        actualizar_salidas(&salidas, num_ciclo);
+
+        // --- FASE 4: Tiempo de ciclo (100ms) ---
+        thread::sleep(Duration::from_millis(100));
+    }
+}
+```
+
+### Conceptos clave del Proyecto 1.2
+* **Sondeo no bloqueante (*Non-blocking polling*):** La llamada `event::poll(Duration::from_millis(0))` consulta al sistema operativo si hay alguna tecla pulsada en ese instante. Si no hay nada, devuelve `false` inmediatamente y el PLC continúa su ciclo sin perder ni un milisegundo.
+* **Control de flujo con `match`:** La coincidencia de patrones de Rust nos permite mapear de forma limpia y segura las teclas `'0'` a `'7'` para conmutar el estado booleano (`!`) de cada interruptor virtual, además de ofrecer una salida ordenada con la tecla `'q'`.
+* **Refresco de consola en una sola línea (`\r` y `flush()`):** El carácter de retorno de carro `\r` devuelve el cursor al principio de la línea actual sin saltar a la siguiente, creando un panel dinámico. Como Rust almacena en búfer la salida estándar hasta encontrar un salto de línea (`\n`), llamamos explícitamente a `std::io::stdout().flush()` para obligar a que el estado de los LEDs se dibuje en pantalla en cada ciclo.
+
+---
+
+## Proyecto 2: Arquitectura asíncrona con `tokio` y canales `watch`
+
+En los dos ejemplos anteriores todo ocurría dentro de un único hilo secuencial. Sin embargo, en sistemas embebidos modernos suele ser necesario atender tareas con ritmos muy distintos: por un lado, un lazo de control rápido y periódico; por otro, comunicaciones de red, lectura de sensores lentos o interfaces de usuario bloqueantes.
+
+En este proyecto damos el salto a la **programación asíncrona** con `tokio`, separando la captura de eventos y el lazo de control en dos tareas concurrentes comunicadas mediante un canal de estado.
+
+Necesitaremos añadir `tokio` en `Cargo.toml`:
+
+```toml
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+```
+
+### Código fuente (`src/bin/proyecto_2.rs`)
+
+```rust
+use std::io::{self, BufRead, Write};
+use std::time::Duration;
+use tokio::sync::watch;
+use tokio::time::sleep;
+
+#[tokio::main]
+async fn main() {
+    // Creamos un canal para enviar el estado de la Entrada (empieza en false)
+    let (tx, rx) = watch::channel(false);
+
+    // TAREA 1: Escuchar el teclado en segundo plano (Tarea independiente)
+    tokio::spawn(async move {
+        let stdin = io::stdin();
+        let mut lineas = stdin.lock().lines();
+
+        println!("INFO: Presiona ENTER para alternar la Entrada (True/False)");
+
+        while let Some(Ok(_)) = lineas.next() {
+            // Leemos el valor actual y lo invertimos
+            let valor_actual = *tx.borrow();
+            let nuevo_valor = !valor_actual;
+
+            // Enviamos el nuevo valor al bucle principal
+            let _ = tx.send(nuevo_valor);
+            println!("\n[TECLADO] -> Has cambiado la Entrada a: {}", nuevo_valor);
+        }
+    });
+
+    // TAREA 2: El bucle principal (El lazo de control del PLC)
+    let mut receptor_entrada = rx;
+    let mut salida = false;
+
+    loop {
+        // 1. Leer la variable de Entrada desde el canal
+        let entrada = *receptor_entrada.borrow_and_update();
+
+        // 2. Lógica del PLC: "La salida sigue a la entrada"
+        salida = entrada;
+
+        // 3. Mostrar el estado de las variables
+        print!("\r[PLC SIMULADO] Entrada: {} | Salida: {} ", entrada, salida);
+        io::stdout().flush().unwrap();
+
+        // Simulamos el tiempo de ciclo del PLC (ej. 100ms) para no saturar la CPU
+        sleep(Duration::from_millis(100)).await;
+    }
+}
+```
+
+### Conceptos clave del Proyecto 2
+* **Concurrencia cooperativa (`tokio::spawn` y `.await`):** En lugar de bloquear todo el programa esperando a que el usuario pulse `Enter`, lanzamos una tarea independiente en segundo plano. Mientras tanto, el bucle principal ejecuta `sleep(...).await`, cediendo el control al *runtime* de Tokio para que gestione otras tareas sin bloquear hilos del sistema operativo.
+* **Canales de último valor (`tokio::sync::watch`):** A diferencia de una cola tradicional (`mpsc`) donde se acumulan todos los mensajes enviados, un canal `watch` **solo conserva el valor más reciente**. Esto es ideal para sensores o entradas digitales de un PLC: al lazo de control no le interesa cuántas veces rebotó un interruptor hace dos segundos, sino cuál es su estado exacto en el instante en que comienza el ciclo actual (`borrow_and_update()`).
+* **Seguridad sin `Mutex` explícitos:** Gracias al paso de mensajes mediante canales (`tx` transmisor y `rx` receptor), evitamos condiciones de carrera (*data races*) al compartir el estado entre tareas sin tener que gestionar bloqueos manuales.
+
+---
+
+## Conclusión: Preparando el salto a la Raspberry Pi
+
+Con estos tres programas hemos construido los cimientos de nuestra arquitectura de control antes de tocar un solo cable:
+
+1. Hemos implementado el **Ciclo de Scan** clásico mediante imágenes de proceso en memoria (**Proyecto 1.1**).
+2. Hemos logrado interactuar en tiempo real con el autómata sin bloquear su temporización (**Proyecto 1.2**).
+3. Hemos desacoplado la adquisición de señales del lazo de control mediante programación asíncrona y canales de estado (**Proyecto 2**).
+
+### ¿Qué cambiará cuando pasemos a la Raspberry Pi real?
+La gran ventaja del diseño que acabas de escribir es que **el núcleo de tu programa (`ejecutar_logica`) no cambiará ni una sola línea** cuando ejecutes el código en la Raspberry Pi:
+
+* **Sustitución de la capa de entrada/salida:** En lugar de llamar a `simular_entradas_teclado` o imprimir por consola con `println!`, utilizaremos un *crate* de acceso al hardware de Linux/Raspberry Pi como **`rppal`** (*Raspberry Pi Peripheral Access Library*).
+* **De teclas a pines GPIO reales:** Las funciones `simular_entradas` pasarán a leer el nivel lógico (`Level::High` o `Level::Low`) de los pines físicos conectados a tus pulsadores reales, y `actualizar_salidas` activará o desactivará los pines GPIO conectados a tus LEDs o relés.
+* **Compilación nativa o cruzada:** Podremos compilar directamente en la Raspberry Pi con `cargo run` o compilar desde nuestro PC hacia la arquitectura ARM (`aarch64-unknown-linux-gnu`) y transferir el binario listo para funcionar.
+
+En el siguiente apartado conectaremos la protoboard, configuraremos los pines GPIO y veremos cómo este mismo código cobra vida encendiendo LEDs físicos en el mundo real.
+
+## Descargar el proyecto
+
+<a href="https://download-directory.github.io/?url=https://github.com/vsoriano58/codigo-rust/tree/main/tema-21/simulaciones_plc" style="color: white; text-decoration: none;">⬇️ Descargar proyecto: Transformando los colores en grises</a>
