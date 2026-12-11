@@ -214,7 +214,7 @@ Nada me gustaría más que estar equivocado en estas conclusiones y que, si el c
 
 ## Un poco de sexo que se lleva muy bien con Rust
 
-No se hasta que punto esto lo escribe o no una IA. En cualquier caso lo incorporo al libro porque estoy seguro que es para todos los públicos y no va hacer daño a nadie.
+No sé hasta que punto esto lo escribe o no una IA. En cualquier caso lo incorporo al libro porque estoy seguro que es para todos los públicos y no va hacer daño a nadie.
 
 ---Uy! ¿tan pronto llevas la pistola? jajaja.
 
@@ -258,11 +258,11 @@ No se hasta que punto esto lo escribe o no una IA. En cualquier caso lo incorpor
 
 ---Tengo reunión de amigas para ver si vamos a la mani. ¿Y tú?
 
----Pues tengo ensayo pero no se si voy a ir, me has dejado... hecho polvo jajaja
+---Pues tengo ensayo pero no sé si voy a ir, me has dejado... hecho polvo jajaja
 
 ---Venga, no seas perezoso y ves jajaja... estrenais en catorce dias...
 
-*--- Vicente Soriano*
+*Vicente Soriano*
 
 
 
