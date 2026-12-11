@@ -165,7 +165,7 @@ En la siguiente tabla se van incorporando los **temas completos** a medida que t
 
 El capitalismo ha conseguido a lo largo de su historia innumerables avances en todas las ramas, pero también retrocesos, algunos de los cuales —como intentaré demostrar a continuación— lo convierten en un sistema insostenible si aspiramos a que el ser humano sobreviva en el planeta durante un periodo largo, como por ejemplo 100 años, 1.000 años o, espero, muchos más.
 
-Adam Smith estableció el principio de la `ley de la oferta y la demanda` en 1976 y desde entonces se emplea en todos los sitemas económicos del Mundo. Según esta ley se logra establecer un precio equilibrado que no se vea sesgado por las circunstancias. Hay numerosos casos que han demostrado que esta ley no puede ser universal, como por ejemplo del mercado inmobiliario que está expulsando a jóvenes y no tan jóvenes que tienen que alquilar habitaciones casi a precio de piso entero.
+Adam Smith estableció el principio de la `ley de la oferta y la demanda` en 1976 y desde entonces se emplea en todos los sitemas económicos del Mundo. Según esta ley se logra establecer un precio equilibrado que no se vea sesgado por las circunstancias. Hay numerosos casos que han demostrado que esta ley no puede ser universal, como por ejemplo el mercado inmobiliario que está expulsando a jóvenes y no tan jóvenes que tienen que alquilar habitaciones casi a precio de piso entero.
 
 De esta forma el capitalismo presume de no regular mientras está regulando para los ricos.
 
