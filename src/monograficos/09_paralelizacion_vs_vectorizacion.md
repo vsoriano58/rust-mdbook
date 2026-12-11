@@ -171,3 +171,5 @@ fn main() {
 3. Paralelo (Rayon):          416.240222ms
 
 A la vista de los resultados: ¡**Rayon** es un rayo!
+
+<a href="https://download-directory.github.io/?url=https://github.com/vsoriano58/codigo-rust/tree/main/tema-32/paralelismo_vs_simd" style="color: white; text-decoration: none;">⬇️ Descargar proyecto: La Pizarra</a>
