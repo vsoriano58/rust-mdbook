@@ -132,7 +132,7 @@ Con **Visual Studio Code** puedes abrir una carpeta situada dentro de la Raspber
 Si quieres experimentar con algunos programas que verás en los siguientes apartados necesitarás algunos de los componentes de hardware que mostramos a continuación. Se pueden adquirir en multitud de tiendas en Internet.
 
 <div style="max-width: 82ch; text-align: center; margin: 20px 0;">
-  <img src="../../../imagenes/pi/grupo1.png" alt="grupo 1" width="540" style="mix-blend-mode: lighten;">
+  <img src="../imagenes/pi/grupo1.png" alt="grupo 1" width="540" style="mix-blend-mode: lighten;">
 </div>
 
 De izquierda a derecha tenemos:
@@ -142,7 +142,7 @@ De izquierda a derecha tenemos:
 -  **Placas de montaje**. Ahí es donde cablearas todos los componentes hacia la Raspberri PI.
 
 <div style="max-width: 82ch; text-align: center; margin: 20px 0;">
-  <img src="../../../imagenes/pi/grupo2.png" alt="grupo 1" width="540" style="mix-blend-mode: lighten;">
+  <img src="../imagenes/pi/grupo2.png" alt="grupo 2" width="540" style="mix-blend-mode: lighten;">
 </div>
 
 De izquierda a derecha tenemos:
@@ -151,7 +151,7 @@ De izquierda a derecha tenemos:
 - **Interruptores y pulsadores**. Son los actuadores sobre la Raspberry PI. Desde mi punto de vista su funcionamiento es muy precario pero son necesarios.
 
 <div style="max-width: 82ch; text-align: center; margin: 20px 0;">
-  <img src="../../../imagenes/pi/grupo3.png" alt="grupo 1" width="540" style="mix-blend-mode: lighten;">
+  <img src="../imagenes/pi/grupo3.png" alt="grupo 3" width="540" style="mix-blend-mode: lighten;">
 </div>
 
 De izquierda a derecha y de arriba a abjo tenemos:
