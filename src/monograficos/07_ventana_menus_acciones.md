@@ -13,4 +13,4 @@ Debes seguir los mismos pasos que en el apartado anterior y cuando tengas tu có
 
 **Descárgate el proyecto Rust desde aquí:**
 
-<a href="https://download-directory.github.io/?url=https://github.com/vsoriano58/codigo-rust/tree/main/tema-23/demo_formas" style="color: white; text-decoration: none;">⬇️ Descargar proyecto: Ventana con menus y acciones</a>
+<a href="https://download-directory.github.io/?url=https://github.com/vsoriano58/codigo-rust/tree/main/tema-30/demo_formas" style="color: white; text-decoration: none;">⬇️ Descargar proyecto: Ventana con menus y acciones</a>
