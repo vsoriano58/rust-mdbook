@@ -132,7 +132,7 @@ Con **Visual Studio Code** puedes abrir una carpeta situada dentro de la Raspber
 Si quieres experimentar con algunos programas que verás en los siguientes apartados necesitarás algunos de los componentes de hardware que mostramos a continuación. Se pueden adquirir en multitud de tiendas en Internet.
 
 <div style="max-width: 82ch; text-align: center; margin: 20px 0;">
-  <img src="https://vsoriano58.github.io/rust-mdbook/modulos/imagenes/pi/grupo1.png" alt="grupo 1" width="540" style="mix-blend-mode: lighten;">
+  <img src="../../imagenes/pi/grupo1.png" alt="grupo 1" width="540" style="mix-blend-mode: lighten;">
 </div>
 
 De izquierda a derecha tenemos:
