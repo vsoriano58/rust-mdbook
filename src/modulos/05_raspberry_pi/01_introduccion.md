@@ -142,7 +142,7 @@ De izquierda a derecha tenemos:
 -  **Placas de montaje**. Ahí es donde cablearas todos los componentes hacia la Raspberri PI.
 
 <div style="max-width: 82ch; text-align: center; margin: 20px 0;">
-  <img src="https://vsoriano58.github.io/rust-mdbook/modulos/imagenes/pi/grupo2.png" alt="grupo 2" width="540" style="mix-blend-mode: lighten;">
+  <img src="../../imagenes/pi/grupo2.png" alt="grupo 2" width="540" style="mix-blend-mode: lighten;">
 </div>
 
 De izquierda a derecha tenemos:
@@ -151,7 +151,7 @@ De izquierda a derecha tenemos:
 - **Interruptores y pulsadores**. Son los actuadores sobre la Raspberry PI. Desde mi punto de vista su funcionamiento es muy precario pero son necesarios.
 
 <div style="max-width: 82ch; text-align: center; margin: 20px 0;">
-  <img src="https://vsoriano58.github.io/rust-mdbook/modulos/imagenes/pi/grupo3.png" alt="grupo 3" width="540" style="mix-blend-mode: lighten;">
+  <img src="../../imagenes/pi/grupo3.png" alt="grupo 3" width="540" style="mix-blend-mode: lighten;">
 </div>
 
 De izquierda a derecha y de arriba a abjo tenemos:
