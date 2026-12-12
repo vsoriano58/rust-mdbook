@@ -175,3 +175,4 @@
   - [Rust-Wasm: Ventana con menus y acciones](monograficos/07_ventana_menus_acciones.md)
   - [Rust-Wasm: Intefración con HTML y JvaScript](monograficos/08_integración_html.md)
   - [Paralelización vs Vectorizacción](monograficos/09_paralelizacion_vs_vectorizacion.md)
+  - [Cliente Servidor UDP OpenCV](monograficos/10_cliente_servidor_udp_opencv.md)
