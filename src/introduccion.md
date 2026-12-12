@@ -264,6 +264,10 @@ No sé hasta que punto esto lo escribe o no una IA. En cualquier caso lo incorpo
 
 *Vicente Soriano*
 
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="./imagenes/monitores.jpeg" alt="Ventana egui" width="1024" style="mix-blend-mode: lighten;">
+</div>
+
 
 
 <p style="margin:100px"; align="center">----------</p>
