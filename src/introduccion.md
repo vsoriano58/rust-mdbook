@@ -270,6 +270,9 @@ No sé hasta que punto esto lo escribe o no una IA. En cualquier caso lo incorpo
 
 <p><span style="color:white">📌 Deu es amor </span><span style="color:white"> 📌 Dios es amor</span></span><span style="color:white"> 📌 الله محبةr</span><span style="color:white"><span style="color:white"> 📌 Dieu est amour</span><span style="color:white"> 📌 Dieu est amour</span><span style="color:white"> 📌 上帝就是愛</span><span style="color:white"> 📌 Dīvs ir mīlesteiba</span><span style="color:white"> 📌 God is love</span><span style="color:white"> 📌 Dio estas amor</span><span style="color:white"> 📌 Diosqa munakuymi</span><span style="color:white"> . . . 📌Tukuy kay pachapi, tukuy rimaykunapipas Diosqa munakuymi.</span>
 
+<p><span style="color:white">📌 上帝就是爱</span>
+<p><span style="color:white">📌 Бог есть любовь</span>
+
 <p>En tot el món i amb totes les llengües Déu és amor.</p>
 
 
