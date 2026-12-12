@@ -260,7 +260,7 @@ No sé hasta que punto esto lo escribe o no una IA. En cualquier caso lo incorpo
 
 ---Pues tengo ensayo pero no sé si voy a ir, me has dejado... hecho polvo jajaja
 
----Venga, no seas perezoso y ves jajaja... estrenais en catorce dias...
+---Venga, no seas perezoso y ves jajaja... estrenáis en catorce dias...
 
 *Vicente Soriano*
 
