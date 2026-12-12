@@ -158,6 +158,7 @@ En la siguiente tabla se van incorporando los **temas completos** a medida que t
 | **30. Rust-Wasm: Ventana con menús y acciones** |  10 de diciembre de 2026  |
 | **31. Rust-Wasm: Intefración con HTML y JvaScript** |  11 de diciembre de 2026  |
 | **32. Paralelización vs Vectorizacción** |  11 de diciembre de 2026  |
+| **33. Cliente Servidor UDP OpenCV** |  12 de diciembre de 2026  |
 
 ## Reflexión final: Capitalismo y los límites del crecimiento
 
