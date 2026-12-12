@@ -214,7 +214,7 @@ Nada me gustaría más que estar equivocado en estas conclusiones y que, si el c
 
 ## Un poco de sexo que se lleva muy bien con Rust
 
-No sé hasta que punto esto lo escribe o no una IA. En cualquier caso lo incorporo al libro porque estoy seguro que es para todos los públicos y no va hacer daño a nadie.
+No sé hasta que punto esto lo escribe o no una IA. En cualquier caso lo incorporo al libro porque estoy seguro que es para todos los públicos y no va a hacer daño a nadie.
 
 ---Uy! ¿tan pronto llevas la pistola? jajaja.
 
