@@ -1,0 +1,629 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Cliente Servidor UDP OpenCV - Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Descripción general del libro para buscadores -->
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="keywords" content="Rust, libro Rust español, programación Rust, TCP UDP, Tokio, eframe, egui, Slint, Raspberry Pi, OpenCV, IA">
+        <meta name="author" content="Halcón68">
+        
+        <!-- Etiquetas Open Graph (para que al compartir el enlace salga una tarjeta atractiva) -->
+        <meta property="og:title" content="Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos">
+        <meta property="og:description" content="Aprende Rust desde cero hasta proyectos reales con redes, GUI, Raspberry Pi e Inteligencia Artificial.">
+        <meta property="og:type" content="book">
+        <meta property="og:locale" content="es_ES">
+        
+        <!-- Indicar a los robots que indexen todas las páginas y sigan los enlaces -->
+        <meta name="robots" content="index, follow">
+        
+        <!-- Etiqueta de Google Search Console -->
+        <meta name="google-site-verification" content="qsoKpSAZg_8AZFBkp6OBfOFlqd4X7NB1h5ieJ3IbXaY" />
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="shortcut icon" href="../favicon-7d74ff1a.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../custom-73b7553f.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-ec82f5c9.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-3119c5f3.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="cliente-servidor-udp-de-streaming-de-vídeo-con-opencv"><a class="header" href="#cliente-servidor-udp-de-streaming-de-vídeo-con-opencv">Cliente-Servidor UDP de Streaming de Vídeo con OpenCV</a></h1>
+<p>En este apartado damos un salto cualitativo en nuestro aprendizaje de Rust: pasamos del intercambio de mensajes de texto a la <strong>transmisión de vídeo en tiempo real</strong> a través de la red. Para lograrlo, combinamos la velocidad del protocolo <strong>UDP</strong>, la concurrencia asíncrona de <strong><code>tokio</code></strong>, la potencia de visión artificial de <strong>OpenCV</strong> en el servidor y una interfaz gráfica ligera construida con <strong><code>eframe</code> / <code>egui</code></strong> en el cliente.</p>
+<h2 id="por-qué-utilizar-opencv-en-este-proyecto"><a class="header" href="#por-qué-utilizar-opencv-en-este-proyecto">¿Por qué utilizar OpenCV en este proyecto?</a></h2>
+<p>Acceder directamente a las APIs nativas de captura de vídeo de cada sistema operativo (V4L2 en Linux, DirectShow/Media Foundation en Windows o AVFoundation en macOS) suele ser complejo y poco portable. <strong>OpenCV</strong> (<em>Open Source Computer Vision Library</em>) nos resuelve este problema de raíz por tres motivos principales:</p>
+<ol>
+<li><strong>Abstracción multiplataforma:</strong> Con una sola línea (<code>VideoCapture::new(0, CAP_ANY)</code>) abrimos la cámara web independientemente del sistema operativo donde ejecutemos el servidor.</li>
+<li><strong>Codificación rápida en memoria:</strong> Nos permite capturar cada fotograma (<code>Mat</code>) y comprimirlo al vuelo a formato JPEG (<code>imencode</code>) directamente en un búfer de bytes, reduciendo drásticamente el ancho de banda necesario sin tocar el disco duro.</li>
+<li><strong>Puente hacia el procesamiento avanzado:</strong> Aunque aquí enviamos la imagen tal cual, tener el fotograma en una matriz <code>Mat</code> de OpenCV deja la puerta abierta a aplicar filtros, detección de rostros o reconocimiento de objetos antes de emitir el vídeo.</li>
+</ol>
+<h3 id="sobre-la-latencia-y-el-retardo"><a class="header" href="#sobre-la-latencia-y-el-retardo">Sobre la latencia y el retardo</a></h3>
+<p>Al ejecutar el sistema, observarás que existe un <strong>pequeño retardo</strong> (apenas unas décimas de segundo) entre lo que ocurre frente a la cámara y lo que se muestra en la ventana del cliente. Este comportamiento es <strong>completamente normal y esperado</strong>:</p>
+<ul>
+<li>Se debe a la suma del tiempo de exposición del sensor de la cámara, la compresión JPEG, la fragmentación/reensamblado de paquetes en red y la subida de la textura a la GPU para su renderizado.</li>
+<li>Hemos <strong>minimizado al máximo este retardo</strong> utilizando el protocolo <strong>UDP</strong> (evitando las retransmisiones y bloqueos propios de TCP) y descartando fotogramas antiguos si llega uno más reciente, priorizando siempre la fluidez y la inmediatez frente a la recuperación de paquetes perdidos.</li>
+</ul>
+<hr>
+<h2 id="estructura-del-proyecto"><a class="header" href="#estructura-del-proyecto">EStructura del proyecto</a></h2>
+<p>Esta vez hemos elegido la siguiente estructura de directorios y ficheros para el proyecto <code>cliente_servidor_udp</code></p>
+<pre><code>cliente_servidor_udp
+    .
+    ├── cliente_udp
+    │   ├── Cargo.lock
+    │   ├── Cargo.toml
+    │   └── src
+    │       └── main.rs
+    └── servidor_udp
+        ├── Cargo.lock
+        ├── Cargo.toml
+        └── src
+            └── main.rs
+
+</code></pre>
+<h2 id="1-el-servidor-udp-de-streaming-servidor_udp_opencv"><a class="header" href="#1-el-servidor-udp-de-streaming-servidor_udp_opencv">1. El Servidor UDP de Streaming (<code>servidor_udp_opencv</code>)</a></h2>
+<p>El servidor es el encargado de capturar la señal de la cámara web local, comprimir cada fotograma a JPEG, trocearlo en fragmentos que quepan dentro de un datagrama UDP y difundirlo simultáneamente a todos los espectadores conectados. Al mismo tiempo, mantiene un buzón de escucha para registrar nuevos clientes (<code>HOLA</code>) o darlos de baja (<code>ADIOS</code>).</p>
+<h3 id="código-fuente-del-servidor"><a class="header" href="#código-fuente-del-servidor">Código fuente del Servidor</a></h3>
+<pre><code class="language-rust ignore">use tokio::net::UdpSocket;
+use std::sync::Arc;
+use tokio::sync::Mutex;
+use std::collections::HashSet;
+use std::net::SocketAddr;
+use std::time::Duration;
+use opencv::{prelude::*, videoio, imgcodecs, core::Vector};
+
+const CHUNK_SIZE: usize = 60000; // Tamaño máximo por fragmento UDP para evitar desbordar el búfer UDP
+
+#[tokio::main]
+async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    println!("🚀 Inicializando Servidor UDP de Streaming en el puerto 5555...");
+
+    let socket = UdpSocket::bind("127.0.0.1:5555").await?;
+    let socket_receptor = Arc::new(socket);
+    let socket_emisor = Arc::clone(&amp;socket_receptor);
+
+    let clientes: Arc&lt;Mutex&lt;HashSet&lt;SocketAddr&gt;&gt;&gt; = Arc::new(Mutex::new(HashSet::new()));
+    let clientes_emisor = Arc::clone(&amp;clientes);
+
+    // TAREA ASÍNCRONA: Captura de cámara y Emisión de Vídeo
+    tokio::spawn(async move {
+        // Inicializamos la cámara local (índice 0 por defecto)
+        let mut camara = videoio::VideoCapture::new(0, videoio::CAP_ANY)
+            .expect("❌ No se pudo abrir la cámara web");
+        let mut frame = Mat::default();
+        let mut frame_id: u32 = 0;
+
+        loop {
+            // Controlar los FPS del streaming de forma asíncrona (~30 FPS)
+            tokio::time::sleep(Duration::from_millis(33)).await;
+
+            // Leer frame de la cámara
+            if let Ok(true) = camara.read(&amp;mut frame) {
+                if frame.empty() { continue; }
+
+                // Comprimir el frame en formato JPEG
+                let mut buffer_jpeg = Vector::&lt;u8&gt;::new();
+                let params = Vector::&lt;i32&gt;::new(); // Parámetros por defecto
+                if let Ok(true) = imgcodecs::imencode(".jpg", &amp;frame, &amp;mut buffer_jpeg, &amp;params) {
+                    let datos_jpeg = buffer_jpeg.to_vec();
+                    frame_id += 1;
+
+                    // Calcular la fragmentación
+                    let total_bytes = datos_jpeg.len();
+                    let total_chunks = ((total_bytes as f64) / (CHUNK_SIZE as f64)).ceil() as u32;
+
+                    let lista_clientes = clientes_emisor.lock().await;
+                    if !lista_clientes.is_empty() {
+                        // Iterar y enviar cada fragmento
+                        for chunk_idx in 0..total_chunks {
+                            let inicio = (chunk_idx as usize) * CHUNK_SIZE;
+                            let fin = std::cmp::min(inicio + CHUNK_SIZE, total_bytes);
+                            let datos_chunk = &amp;datos_jpeg[inicio..fin];
+
+                            // Construir encabezado de 12 bytes (frame_id, chunk_idx, total_chunks)
+                            let mut paquete = Vec::with_capacity(12 + datos_chunk.len());
+                            paquete.extend_from_slice(&amp;frame_id.to_be_bytes());
+                            paquete.extend_from_slice(&amp;chunk_idx.to_be_bytes());
+                            paquete.extend_from_slice(&amp;total_chunks.to_be_bytes());
+                            paquete.extend_from_slice(datos_chunk);
+
+                            // Enviar a todos los clientes suscritos
+                            for cliente in lista_clientes.iter() {
+                                let _ = socket_emisor.send_to(&amp;paquete, cliente).await;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // BUCLE PRINCIPAL: Escuchar registros "HOLA" / "ADIOS"
+    let mut buffer = [0u8; 1024];
+    loop {
+        let (bytes_leidos, direccion_cliente) = socket_receptor.recv_from(&amp;buffer).await?;
+        let mensaje = String::from_utf8_lossy(&amp;buffer[..bytes_leidos]).trim().to_string();
+
+        if mensaje == "HOLA" {
+            let mut lista_clientes = clientes.lock().await;
+            if lista_clientes.insert(direccion_cliente) {
+                println!("➕ Nuevo espectador registrado: {}", direccion_cliente);
+            }
+        } else if mensaje == "ADIOS" {
+            let mut lista_clientes = clientes.lock().await;
+            if lista_clientes.remove(&amp;direccion_cliente) {
+                println!("➖ Espectador desconectado: {}", direccion_cliente);
+            }
+        }
+    }
+}</code></pre>
+<h3 id="aspectos-clave-del-servidor"><a class="header" href="#aspectos-clave-del-servidor">Aspectos clave del Servidor</a></h3>
+<ul>
+<li><strong>Fragmentación UDP (<code>CHUNK_SIZE = 60000</code>):</strong> El tamaño máximo teórico de un paquete UDP es de 65.507 bytes, pero una imagen JPEG comprimida suele ocupar entre 40 KB y 150 KB. Para evitar que el sistema operativo descarte paquetes demasiado grandes, dividimos cada imagen en trozos seguros de 60.000 bytes.</li>
+<li><strong>Protocolo binario propio (Cabecera de 12 bytes):</strong> Como UDP no garantiza el orden de llegada ni agrupa los mensajes, añadimos una cabecera manual al principio de cada datagrama usando <em>Big Endian</em> (<code>to_be_bytes()</code>):
+<ol>
+<li><code>frame_id</code> (<code>u32</code>, 4 bytes): Identifica a qué fotograma pertenece el fragmento.</li>
+<li><code>chunk_idx</code> (<code>u32</code>, 4 bytes): Indica qué número de trozo es (<code>0, 1, 2...</code>).</li>
+<li><code>total_chunks</code> (<code>u32</code>, 4 bytes): Indica en cuántos trozos totales se dividió ese fotograma.</li>
+</ol>
+</li>
+<li><strong>Control de tasa de refresco (~30 FPS):</strong> Mediante <code>tokio::time::sleep(Duration::from_millis(33)).await</code> limitamos la emisión a unos 30 fotogramas por segundo sin bloquear el hilo del gestor de suscripciones (<code>HOLA</code> / <code>ADIOS</code>).</li>
+<li><strong>Difusión selectiva (<em>Multicast</em> a nivel de aplicación):</strong> Si <code>lista_clientes</code> está vacía, el servidor omite el envío por red, ahorrando ancho de banda mientras nadie esté mirando.</li>
+</ul>
+<hr>
+<h2 id="2-el-cliente-receptor-con-interfaz-gráfica-cliente_udp_opencv"><a class="header" href="#2-el-cliente-receptor-con-interfaz-gráfica-cliente_udp_opencv">2. El Cliente Receptor con Interfaz Gráfica (<code>cliente_udp_opencv</code>)</a></h2>
+<p>A diferencia del servidor, <strong>el cliente no necesita tener instalado OpenCV</strong>. Toda la decodificación de los bytes JPEG recibidos por la red se realiza mediante el <em>crate</em> puro de Rust <code>image</code>, y la visualización en ventana se delega a <code>eframe</code> / <code>egui</code>. Esto hace que el cliente sea sumamente ligero y fácil de compilar en cualquier equipo.</p>
+<h3 id="código-fuente-del-cliente"><a class="header" href="#código-fuente-del-cliente">Código fuente del Cliente</a></h3>
+<pre><code class="language-rust ignore">use tokio::net::UdpSocket;
+use std::sync::{Arc, Mutex};
+use std::time::Duration;
+use std::collections::HashMap;
+use eframe::egui;
+
+struct StreamApp {
+    frame_compartido: Arc&lt;Mutex&lt;Option&lt;image::RgbaImage&gt;&gt;&gt;,
+    textura_video: Option&lt;egui::TextureHandle&gt;,
+    receptor_socket: std::sync::mpsc::Receiver&lt;Arc&lt;UdpSocket&gt;&gt;,
+    socket_emisor_adios: Option&lt;Arc&lt;UdpSocket&gt;&gt;,
+}
+
+impl StreamApp {
+    fn new(cc: &amp;eframe::CreationContext&lt;'_&gt;, frame_compartido: Arc&lt;Mutex&lt;Option&lt;image::RgbaImage&gt;&gt;&gt;) -&gt; Self {
+        let frame_clone = Arc::clone(&amp;frame_compartido);
+        let ctx_clone = cc.egui_ctx.clone();
+        
+        let (transmisor_socket, receptor_socket) = std::sync::mpsc::channel();
+
+        tokio::spawn(async move {
+            if let Err(e) = iniciar_receptor_udp(frame_clone, ctx_clone, transmisor_socket).await {
+                eprintln!("❌ Error en el hilo UDP: {:?}", e);
+            }
+        });
+
+        Self {
+            frame_compartido,
+            textura_video: None,
+            receptor_socket,
+            socket_emisor_adios: None,
+        }
+    }
+}
+
+impl eframe::App for StreamApp {
+    fn update(&amp;mut self, ctx: &amp;egui::Context, _frame: &amp;mut eframe::Frame) {
+        if self.socket_emisor_adios.is_none() {
+            if let Ok(socket_recibido) = self.receptor_socket.try_recv() {
+                self.socket_emisor_adios = Some(socket_recibido);
+            }
+        }
+
+        if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
+            println!("🛑 Tecla ESC detectada. Cerrando aplicación de forma ordenada...");
+            
+            if let Some(ref socket) = self.socket_emisor_adios {
+                let socket_clone = Arc::clone(socket);
+                tokio::spawn(async move {
+                    let _ = socket_clone.send_to(b"ADIOS", "127.0.0.1:5555").await;
+                });
+            }
+
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+            return;
+        }
+
+        if let Ok(mut guard) = self.frame_compartido.lock() {
+            if let Some(nueva_imagen) = guard.take() {
+                let dimensiones = nueva_imagen.dimensions();
+                let color_image = egui::ColorImage::from_rgba_unmultiplied(
+                    [dimensiones.0 as usize, dimensiones.1 as usize],
+                    nueva_imagen.as_raw(),
+                );
+                
+                self.textura_video = Some(ctx.load_texture(
+                    "webcam_frame",
+                    color_image,
+                    Default::default(),
+                ));
+            }
+        }
+
+        egui::CentralPanel::default().show(ctx, |ui| {
+            ui.heading("📡 Streaming UDP - Renderizado con eframe");
+            ui.label("💡 Presiona la tecla 'ESC' en cualquier momento para salir.");
+            
+            if let Some(ref textura) = self.textura_video {
+                ui.image(egui::load::SizedTexture::new(textura.id(), ui.available_size()));
+            } else {
+                ui.centered_and_justified(|ui| {
+                    ui.label("🔄 Esperando señal de vídeo del servidor...");
+                });
+            }
+        });
+    }
+}
+
+async fn iniciar_receptor_udp(
+    frame_destino: Arc&lt;Mutex&lt;Option&lt;image::RgbaImage&gt;&gt;&gt;,
+    ctx_egui: egui::Context,
+    transmisor_socket: std::sync::mpsc::Sender&lt;Arc&lt;UdpSocket&gt;&gt;,
+) -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    // Vinculamos a cualquier puerto local disponible (:0)
+    let socket = Arc::new(UdpSocket::bind("127.0.0.1:0").await?);
+    let _ = transmisor_socket.send(Arc::clone(&amp;socket));
+
+    // Nos suscribimos al servidor enviando "HOLA"
+    socket.send_to(b"HOLA", "127.0.0.1:5555").await?;
+
+    let mut buffer = vec![0u8; 65535];
+    let mut fragmentos: HashMap&lt;u32, Vec&lt;Option&lt;Vec&lt;u8&gt;&gt;&gt;&gt; = HashMap::new();
+    let mut ultimo_frame_mostrado: u32 = 0;
+
+    loop {
+        let (bytes_leidos, _) = socket.recv_from(&amp;mut buffer).await?;
+        if bytes_leidos &lt;= 12 {
+            continue;
+        }
+
+        // Leemos los 12 bytes de cabecera
+        let frame_id = u32::from_be_bytes(buffer[0..4].try_into()?);
+        let chunk_idx = u32::from_be_bytes(buffer[4..8].try_into()?);
+        let total_chunks = u32::from_be_bytes(buffer[8..12].try_into()?);
+        let datos_chunk = buffer[12..bytes_leidos].to_vec();
+
+        // Descartamos paquetes tardíos de fotogramas ya superados
+        if frame_id &lt;= ultimo_frame_mostrado {
+            continue;
+        }
+
+        let entrada = fragmentos
+            .entry(frame_id)
+            .or_insert_with(|| vec![None; total_chunks as usize]);
+
+        if (chunk_idx as usize) &lt; entrada.len() {
+            entrada[chunk_idx as usize] = Some(datos_chunk);
+        }
+
+        // Si ya tenemos todos los fragmentos de este fotograma, lo reconstruimos
+        if entrada.iter().all(|f| f.is_some()) {
+            let mut jpeg_completo = Vec::new();
+            for trozo in entrada.drain(..) {
+                if let Some(bytes) = trozo {
+                    jpeg_completo.extend_from_slice(&amp;bytes);
+                }
+            }
+            fragmentos.remove(&amp;frame_id);
+            fragmentos.retain(|&amp;id, _| id &gt; frame_id);
+            ultimo_frame_mostrado = frame_id;
+
+            // Decodificamos el JPEG y lo pasamos a la interfaz gráfica
+            if let Ok(img) = image::load_from_memory(&amp;jpeg_completo) {
+                let rgba = img.to_rgba8();
+                if let Ok(mut guard) = frame_destino.lock() {
+                    *guard = Some(rgba);
+                }
+                ctx_egui.request_repaint();
+            }
+        }
+    }
+}
+
+#[tokio::main]
+async fn main() -&gt; Result&lt;(), eframe::Error&gt; {
+    let frame_compartido = Arc::new(Mutex::new(None));
+    let opciones = eframe::NativeOptions::default();
+
+    eframe::run_native(
+        "Cliente Streaming UDP",
+        opciones,
+        Box::new(|cc| Ok(Box::new(StreamApp::new(cc, Arc::clone(&amp;frame_compartido))))),
+    )
+}</code></pre>
+<h3 id="aspectos-clave-del-cliente"><a class="header" href="#aspectos-clave-del-cliente">Aspectos clave del Cliente</a></h3>
+<ul>
+<li><strong>Desacoplamiento entre Red e Interfaz Gráfica:</strong> Las interfaces gráficas deben ejecutarse en el hilo principal sin bloqueos, mientras que la escucha de red es asíncrona. Ambos mundos se comunican de forma segura mediante un <code>Arc&lt;Mutex&lt;Option&lt;image::RgbaImage&gt;&gt;&gt;</code> y llamando a <code>ctx_egui.request_repaint()</code> cada vez que hay un fotograma listo para pintar.</li>
+<li><strong>Puerto dinámico (<code>127.0.0.1:0</code>):</strong> Al vincular el socket del cliente al puerto <code>0</code>, el sistema operativo le asigna automáticamente un puerto libre distinto cada vez. Gracias a ello podemos lanzar múltiples instancias del cliente en la misma máquina sin colisiones.</li>
+<li><strong>Cierre ordenado con la tecla <code>ESC</code>:</strong> Al pulsar <code>Escape</code>, la interfaz envía el mensaje <code>"ADIOS"</code> al servidor antes de cerrar la ventana, evitando que el servidor siga enviando datagramas innecesarios a un puerto cerrado.</li>
+<li><strong>Descarte de fotogramas atrasados:</strong> Si un fragmento de un fotograma antiguo llega tarde por la red, el cliente lo ignora (<code>if frame_id &lt;= ultimo_frame_mostrado</code>) en lugar de retroceder en el tiempo, manteniendo la latencia al mínimo.</li>
+</ul>
+<hr>
+<h2 id="3-cómo-realizar-las-pruebas-con-múltiples-clientes"><a class="header" href="#3-cómo-realizar-las-pruebas-con-múltiples-clientes">3. Cómo realizar las pruebas con múltiples clientes</a></h2>
+<p>Para comprobar la capacidad real de difusión concurrente del servidor, te proponemos lanzar <strong>un servidor y dos o tres clientes simultáneos</strong> siguiendo estos pasos:</p>
+<ol>
+<li>
+<p><strong>Terminal 1 — Arrancar el servidor:</strong></p>
+<p>Asegúrate de tener la cámara web conectada y libre (no usada por otra aplicación) y ejecuta el servidor desde su propia carpeta en modo <code>--release</code> para obtener el máximo rendimiento de compresión JPEG:</p>
+<pre><code class="language-bash">cargo run --release
+</code></pre>
+<p>Verás el mensaje: <code>🚀 Inicializando Servidor UDP de Streaming en el puerto 5555...</code></p>
+</li>
+<li>
+<p><strong>Terminal 2 — Lanzar el primer cliente:</strong>
+Abre una nueva pestaña o ventana de terminal desde la carpeta del cliente y ejecuta:</p>
+<pre><code class="language-bash">cargo run --release
+</code></pre>
+<p>En la consola del servidor aparecerá <code>➕ Nuevo espectador registrado: 127.0.0.1:&lt;puerto_1&gt;</code> y se abrirá la primera ventana mostrando el vídeo en directo.</p>
+</li>
+<li>
+<p><strong>Terminales 3 y 4 — Lanzar un segundo y tercer cliente:</strong>
+Repite el comando anterior en dos terminales adicionales:</p>
+<pre><code class="language-bash">cargo run --release
+</code></pre>
+<p>Observarás cómo el servidor registra los nuevos puertos (<code>&lt;puerto_2&gt;</code>, <code>&lt;puerto_3&gt;</code>) y las <strong>tres ventanas reproducen la señal de la cámara al unísono</strong> sin que el servidor tenga que capturar ni comprimir la imagen tres veces (comprime una sola vez y envía los paquetes a todos los suscriptores).</p>
+</li>
+<li>
+<p><strong>Comprobar la desconexión limpia:</strong>
+Selecciona una de las ventanas de cliente y pulsa la tecla <strong><code>ESC</code></strong>. La ventana se cerrará al instante y en la terminal del servidor aparecerá <code>➖ Espectador desconectado: 127.0.0.1:&lt;puerto&gt;</code>, mientras los demás clientes continúan recibiendo el vídeo sin interrupciones.</p>
+</li>
+</ol>
+<hr>
+<h2 id="4-conclusión"><a class="header" href="#4-conclusión">4. Conclusión</a></h2>
+<p>Con este proyecto hemos integrado en una misma arquitectura real de Rust varias piezas clave de la programación moderna de sistemas:</p>
+<ul>
+<li><strong>Visión artificial y multimedia</strong> mediante OpenCV para la captura y codificación eficiente.</li>
+<li><strong>Redes de baja latencia</strong> con UDP y un protocolo binario propio de fragmentación.</li>
+<li><strong>Concurrencia asíncrona</strong> con <code>tokio</code> para atender múltiples clientes sin bloquear la emisión.</li>
+<li><strong>Interfaces gráficas nativas</strong> con <code>eframe</code>/<code>egui</code> totalmente desacopladas de la capa de red.</li>
+</ul>
+<p>Este patrón —<em>capturar una vez, codificar en memoria y difundir por UDP a múltiples suscriptores</em>— es la base sobre la que se construyen sistemas de videovigilancia en tiempo real, telemetría con cámara para drones o robots móviles y transmisiones en directo desde dispositivos embebidos como la <strong>Raspberry Pi</strong>.</p>
+<p><strong>Descargate el proyectos Rust desde aqui:</strong></p>
+<p><a href="https://download-directory.github.io/?url=https://github.com/vsoriano58/codigo-rust/tree/main/tema-33/cliente_servidor_udp_opencv" style="color: white; text-decoration: none;">⬇️ Descargar proyecto: La Pizarra</a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../monograficos/09_paralelizacion_vs_vectorizacion.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../monograficos/11_interacción_ia_eframe.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../monograficos/09_paralelizacion_vs_vectorizacion.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../monograficos/11_interacción_ia_eframe.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../ventana-8dcc92d8.js"></script>
+        <script src="../subir-0c193d4c.js"></script>
+        <script src="../external-links-a41b30ea.js"></script>
+        <script src="../slint-highlight-749cb1f0.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

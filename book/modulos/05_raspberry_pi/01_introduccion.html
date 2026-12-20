@@ -1,0 +1,777 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Introducción a los sistemas embebidos - Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Descripción general del libro para buscadores -->
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="keywords" content="Rust, libro Rust español, programación Rust, TCP UDP, Tokio, eframe, egui, Slint, Raspberry Pi, OpenCV, IA">
+        <meta name="author" content="Halcón68">
+        
+        <!-- Etiquetas Open Graph (para que al compartir el enlace salga una tarjeta atractiva) -->
+        <meta property="og:title" content="Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos">
+        <meta property="og:description" content="Aprende Rust desde cero hasta proyectos reales con redes, GUI, Raspberry Pi e Inteligencia Artificial.">
+        <meta property="og:type" content="book">
+        <meta property="og:locale" content="es_ES">
+        
+        <!-- Indicar a los robots que indexen todas las páginas y sigan los enlaces -->
+        <meta name="robots" content="index, follow">
+        
+        <!-- Etiqueta de Google Search Console -->
+        <meta name="google-site-verification" content="qsoKpSAZg_8AZFBkp6OBfOFlqd4X7NB1h5ieJ3IbXaY" />
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="shortcut icon" href="../../favicon-7d74ff1a.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../custom-73b7553f.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-ec82f5c9.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-3119c5f3.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="desarrollo-remoto-en-raspberry-pi-con-ssh-y-vs-code"><a class="header" href="#desarrollo-remoto-en-raspberry-pi-con-ssh-y-vs-code">Desarrollo remoto en Raspberry Pi con SSH y VS Code</a></h1>
+<ul>
+<li><a href="#requisitos-previos-en-la-raspberry-pi">Requisitos previos en la Raspberry Pi</a>
+<ul>
+<li><a href="#1-instalar-raspberry-pi-os-y-activar-ssh">1. Instalar Raspberry Pi OS y activar SSH</a></li>
+<li><a href="#2-conexión-a-la-red-por-cable-o-por-wi-fi">2. Conexión a la red: por cable o por Wi-Fi</a>
+<ul>
+<li><a href="#opción-a-conectando-por-cable-ethernet">Opción A: Conectando por cable Ethernet</a></li>
+<li><a href="#opción-b-conectando-por-wi-fi">Opción B: Conectando por Wi-Fi</a></li>
+</ul>
+</li>
+<li><a href="#3-comprobar-la-conexión-e-instalar-rust-en-la-raspberry-pi">3. Comprobar la conexión e instalar Rust en la Raspberry Pi</a></li>
+</ul>
+</li>
+<li><a href="#trabajar-con-vs-code-directamente-en-la-raspberry-pi">Trabajar con VS Code directamente en la Raspberry Pi</a>
+<ul>
+<li><a href="#paso-1-instalar-la-extensión-remote---ssh">Paso 1: Instalar la extensión Remote - SSH</a></li>
+<li><a href="#paso-2-conectar-vs-code-a-la-raspberry-pi">Paso 2: Conectar VS Code a la Raspberry Pi</a></li>
+<li><a href="#paso-3-instalar-rust-analyzer-en-el-entorno-remoto-y-compilar">Paso 3: Instalar <code>rust-analyzer</code> en el entorno remoto y compilar</a></li>
+</ul>
+</li>
+<li><a href="#ventajas-y-recomendaciones-para-este-flujo-de-trabajo">Ventajas y recomendaciones para este flujo de trabajo</a></li>
+<li><a href="#detalles-del-hardware">Detalles del hardware</a></li>
+<li><a href="#simulación-de-un-plc-en-rust-sin-necesidad-de-hardware">Simulación de un PLC en Rust (sin necesidad de hardware)</a>
+<ul>
+<li><a href="#por-qué-empezar-simulando-en-el-pc">¿Por qué empezar simulando en el PC?</a></li>
+</ul>
+</li>
+<li><a href="#proyecto-11-el-ciclo-de-scan-básico-entradas-fijas">Proyecto 1.1: El Ciclo de Scan básico (Entradas fijas)</a>
+<ul>
+<li><a href="#distribución-de-carpetas-y-archivos-de-los-proyectos-11-y-12">Distribución de carpetas y archivos de los proyectos 1.1 y 1.2</a></li>
+<li><a href="#código-fuente-srcbinmain1rs">Código fuente (<code>src/bin/main1.rs</code>)</a></li>
+<li><a href="#conceptos-clave-del-proyecto-11">Conceptos clave del Proyecto 1.1</a></li>
+</ul>
+</li>
+<li><a href="#proyecto-12-simulación-interactiva-con-lectura-no-bloqueante">Proyecto 1.2: Simulación interactiva con lectura no bloqueante</a>
+<ul>
+<li><a href="#código-fuente-srcbinmain2rs">Código fuente (<code>src/bin/main2.rs</code>)</a></li>
+<li><a href="#conceptos-clave-del-proyecto-12">Conceptos clave del Proyecto 1.2</a></li>
+</ul>
+</li>
+<li><a href="#proyecto-2-arquitectura-asíncrona-con-tokio-y-canales-watch">Proyecto 2: Arquitectura asíncrona con <code>tokio</code> y canales <code>watch</code></a>
+<ul>
+<li><a href="#código-fuente-srcmainrs">Código fuente (<code>src/main.rs</code>)</a></li>
+<li><a href="#conceptos-clave-del-proyecto-2">Conceptos clave del Proyecto 2</a></li>
+</ul>
+</li>
+<li><a href="#conclusión-preparando-el-salto-a-la-raspberry-pi">Conclusión: Preparando el salto a la Raspberry Pi</a>
+<ul>
+<li><a href="#qué-cambiará-cuando-pasemos-a-la-raspberry-pi-real">¿Qué cambiará cuando pasemos a la Raspberry Pi real?</a></li>
+</ul>
+</li>
+<li><a href="#descargar-el-proyecto">Descargar el proyecto</a></li>
+</ul>
+<p>Cuando nos adentramos en el desarrollo embebido o de sistemas físicos con Rust, nos encontramos con dos grandes familias de dispositivos según su capacidad de cómputo y memoria:</p>
+<ol>
+<li><strong>Microcontroladores sin sistema operativo (<em>bare-metal</em>):</strong> Son placas con recursos muy limitados que no tienen ni admiten un sistema operativo convencional. Para programarlas con Rust se prescinde de la biblioteca estándar (<code>#![no_std]</code>) y se requiere una cadena de herramientas específica (compilación cruzada, <em>HALs</em> o capas de abstracción de hardware y herramientas de flasheo). Ejemplos habituales son los <strong>ESP32</strong>, la familia <strong>STM32</strong>, la <strong>Raspberry Pi Pico (RP2040/RP2350)</strong> o los <strong>Arduino clásicos</strong> (como Arduino Uno).</li>
+<li><strong>Ordenadores de placa única (SBC) con sistema operativo:</strong> Son dispositivos mucho más potentes a los que se les instala un sistema operativo completo, generalmente una distribución de <strong>Linux</strong>. Esto nos permite utilizar toda la potencia de la biblioteca estándar de Rust (<code>std</code>), gestionar dependencias con Cargo de forma habitual y acceder al hardware a través de las interfaces del propio kernel. En este grupo destacan la familia <strong>Raspberry Pi</strong>, <strong>Orange Pi</strong>, <strong>BeagleBone Black</strong> o <strong>NVIDIA Jetson</strong>.</li>
+</ol>
+<p>Para este libro nuestra elección ha sido la <strong>Raspberry Pi 3 Modelo B</strong> por su excelente relación características/precio: cuenta con conectividad Ethernet y Wi-Fi integradas, procesador ARM de cuatro núcleos y potencia suficiente para ejecutar Linux y compilar nuestros proyectos de Rust directamente en la placa.</p>
+<p>Aunque existen técnicas de compilación cruzada (<em>cross-compilation</em>) desde un PC principal, en la práctica cotidiana con esta placa resulta mucho más cómodo y directo <strong>desarrollar directamente sobre la propia Raspberry Pi</strong>. Utilizando <strong>SSH</strong> y la extensión <strong>Remote - SSH de Visual Studio Code</strong>, podrás editar tus archivos <code>.rs</code> desde tu ordenador habitual como si estuvieran en tu disco local, pero compilando y ejecutando con <code>cargo run</code> en el procesador ARM y con acceso inmediato a los pines GPIO reales, sin necesidad de configurar contenedores ni enlazadores cruzados.</p>
+<hr>
+<h2 id="requisitos-previos-en-la-raspberry-pi"><a class="header" href="#requisitos-previos-en-la-raspberry-pi">Requisitos previos en la Raspberry Pi</a></h2>
+<p>Antes de conectarte desde tu ordenador principal, necesitas preparar el sistema operativo y la red de la placa. A continuación detallamos cómo hacerlo desde cero.</p>
+<h3 id="1-instalar-raspberry-pi-os-y-activar-ssh"><a class="header" href="#1-instalar-raspberry-pi-os-y-activar-ssh">1. Instalar Raspberry Pi OS y activar SSH</a></h3>
+<p>Lo más habitual es que partas de una tarjeta microSD (o unidad SSD) vacía y tengas que instalar Linux en ella. La forma más sencilla y recomendada es utilizar la herramienta oficial <strong>Raspberry Pi Imager</strong> desde tu ordenador:</p>
+<ol>
+<li>Descarga e instala <strong>Raspberry Pi Imager</strong> en tu PC e inserta la tarjeta microSD (o conecta el SSD mediante un adaptador USB).</li>
+<li>En <strong>Dispositivo</strong>, selecciona <strong>Raspberry Pi 3</strong>.</li>
+<li>En <strong>Sistema Operativo</strong>, elige <strong>Raspberry Pi OS (64-bit)</strong> (o la versión <em>Lite</em> sin escritorio si vas a trabajar exclusivamente por terminal, lo que ahorrará memoria RAM en la Raspberry Pi 3 B).</li>
+<li>En <strong>Almacenamiento</strong>, selecciona tu tarjeta microSD o SSD.</li>
+<li>Al pulsar <strong>Siguiente</strong>, el programa te preguntará si deseas aplicar ajustes personalizados (<strong>Editar ajustes</strong>). <strong>Este paso es fundamental</strong> si vas a usar la placa sin monitor ni teclado (<em>headless</em>):
+<ul>
+<li><strong>General:</strong> Establece un nombre de host (por ejemplo, <code>raspberrypi.local</code>), un usuario y contraseña (por ejemplo, usuario <code>pi</code>), y si vas a conectarte de forma inalámbrica, introduce el <strong>SSID (nombre) y contraseña de tu red Wi-Fi</strong> junto con el país correspondiente.</li>
+<li><strong>Servicios:</strong> Marca la casilla <strong>Activar SSH</strong> y selecciona <em>Usar autenticación por contraseña</em>.</li>
+</ul>
+</li>
+<li>Guarda los ajustes y confirma la escritura en la tarjeta. Una vez finalizada, insértala en la Raspberry Pi y conéctala a la corriente.</li>
+</ol>
+<p><em>(Nota: Si ya tenías Raspberry Pi OS instalado pero sin SSH activo, puedes habilitarlo conectando un monitor y teclado o desde una terminal ejecutando <code>sudo raspi-config</code> -&gt; <strong>Interface Options</strong> -&gt; <strong>SSH</strong> -&gt; <strong>Yes</strong>).</em></p>
+<hr>
+<h3 id="2-conexión-a-la-red-por-cable-o-por-wi-fi"><a class="header" href="#2-conexión-a-la-red-por-cable-o-por-wi-fi">2. Conexión a la red: por cable o por Wi-Fi</a></h3>
+<p>Para comunicarte por SSH desde tu ordenador con la Raspberry Pi, ambos equipos deben estar en la misma red. Tienes dos formas de lograrlo:</p>
+<h4 id="opción-a-conectando-por-cable-ethernet"><a class="header" href="#opción-a-conectando-por-cable-ethernet">Opción A: Conectando por cable Ethernet</a></h4>
+<p>Es la conexión más estable y rápida, ideal si no configuraste el Wi-Fi previamente:</p>
+<ul>
+<li><strong>Conexión al router (recomendada):</strong> Conecta un cable de red RJ45 desde el puerto Ethernet de la Raspberry Pi 3 B a uno de los puertos LAN libres de tu router doméstico. El router le asignará automáticamente una dirección IP mediante DHCP y la placa tendrá acceso directo a Internet para descargar Rust y los <em>crates</em>.</li>
+<li><strong>Conexión directa al puerto Ethernet del ordenador:</strong> Si no tienes el router cerca, puedes unir con un cable Ethernet la Raspberry Pi directamente al puerto de red de tu PC.
+<ul>
+<li><em>En Windows:</em> Abre el <strong>Panel de control</strong> -&gt; <strong>Redes e Internet</strong> -&gt; <strong>Centro de redes y recursos compartidos</strong> -&gt; <strong>Cambiar configuración del adaptador</strong>. Selecciona tu conexión principal (Wi-Fi), haz clic derecho -&gt; <strong>Propiedades</strong> -&gt; pestaña <strong>Uso compartido</strong> y marca <em>Permitir que los usuarios de otras redes se conecten a través de la conexión a Internet de este equipo</em>, eligiendo el adaptador Ethernet en el desplegable.</li>
+<li><em>En Linux (NetworkManager):</em> Edita las propiedades de la conexión cableada y, en los ajustes de IPv4, cambia el método a <strong>Compartido con otros equipos</strong> (<em>Shared to other computers</em>).</li>
+<li>De este modo, tu PC actuará como pasarela, dará una IP a la Raspberry Pi y le compartirá su conexión a Internet.</li>
+</ul>
+</li>
+</ul>
+<h4 id="opción-b-conectando-por-wi-fi"><a class="header" href="#opción-b-conectando-por-wi-fi">Opción B: Conectando por Wi-Fi</a></h4>
+<p>Si tienes un router Wi-Fi en casa y configuraste el nombre de la red y la contraseña en los ajustes avanzados de <em>Raspberry Pi Imager</em> (paso 1.5), la placa se conectará automáticamente a tu red inalámbrica al arrancar.</p>
+<ul>
+<li><strong>¿Cómo saber la IP de la Raspberry Pi?</strong>
+<ol>
+<li><strong>Por nombre de red (mDNS):</strong> En la mayoría de redes domésticas modernas (Windows 10/11, macOS y Linux), puedes referirte a la placa directamente usando el nombre de host seguido de <code>.local</code> (por ejemplo, <code>raspberrypi.local</code>).</li>
+<li><strong>Desde el router o escáner de red:</strong> Si el nombre <code>.local</code> no resuelve, entra en la página de configuración de tu router (habitualmente <code>192.168.1.1</code> o <code>192.168.0.1</code>) y consulta la lista de dispositivos conectados para localizar la IP asignada a la Raspberry Pi (por ejemplo, <code>192.168.1.45</code>).</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h3 id="3-comprobar-la-conexión-e-instalar-rust-en-la-raspberry-pi"><a class="header" href="#3-comprobar-la-conexión-e-instalar-rust-en-la-raspberry-pi">3. Comprobar la conexión e instalar Rust en la Raspberry Pi</a></h3>
+<p>Con la Raspberry Pi encendida y conectada a la red, abre una terminal en tu ordenador (PowerShell o Terminal en Windows, Terminal en macOS/Linux) y conéctate mediante SSH sustituyendo <code>usuario</code> y la dirección por los tuyos:</p>
+<pre><code class="language-bash">ssh usuario@raspberrypi.local
+# O bien usando su dirección IP:
+# ssh usuario@192.168.1.45
+</code></pre>
+<p>La primera vez te pedirá confirmar la huella digital del servidor (<em>fingerprint</em>); escribe <code>yes</code> y pulsa Enter. Después introduce tu contraseña.</p>
+<p>Una vez dentro de la consola de la Raspberry Pi, actualiza los paquetes del sistema e instala las dependencias básicas de compilación (<code>build-essential</code>, necesarias para el enlazador de Rust) junto con la cadena de herramientas oficial de Rust (<code>rustup</code>):</p>
+<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt install -y build-essential curl
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+</code></pre>
+<p>Durante la instalación de <code>rustup</code>, pulsa <code>1</code> (o simplemente Enter) para aceptar la instalación estándar. Cuando termine, carga las variables de entorno en tu sesión actual (o cierra y abre tu terminal) y verifica que el compilador y Cargo funcionan correctamente:</p>
+<pre><code class="language-bash">source "\$HOME/.cargo/env"
+rustc --version
+cargo --version
+</code></pre>
+<h2 id="trabajar-con-vs-code-directamente-en-la-raspberry-pi"><a class="header" href="#trabajar-con-vs-code-directamente-en-la-raspberry-pi">Trabajar con VS Code directamente en la Raspberry Pi</a></h2>
+<p>Con <strong>Visual Studio Code</strong> puedes abrir una carpeta situada dentro de la Raspberry Pi, disfrutar de autocompletado completo con <strong><code>rust-analyzer</code></strong> y lanzar <code>cargo run</code> en su terminal integrada sin configurar contenedores ni compilación cruzada.</p>
+<h3 id="paso-1-instalar-la-extensión-remote---ssh"><a class="header" href="#paso-1-instalar-la-extensión-remote---ssh">Paso 1: Instalar la extensión Remote - SSH</a></h3>
+<ol>
+<li>Abre <strong>Visual Studio Code</strong> en tu ordenador principal.</li>
+<li>Ve a la pestaña de <strong>Extensiones</strong> (<code>Ctrl+Shift+X</code>).</li>
+<li>Busca e instala la extensión oficial de Microsoft llamada <strong><code>Remote - SSH</code></strong>.</li>
+</ol>
+<h3 id="paso-2-conectar-vs-code-a-la-raspberry-pi"><a class="header" href="#paso-2-conectar-vs-code-a-la-raspberry-pi">Paso 2: Conectar VS Code a la Raspberry Pi</a></h3>
+<ol>
+<li>Haz clic en el <strong>icono azul de conexión remota</strong> situado en la esquina inferior izquierda de la ventana de VS Code (<code>&gt;&lt;</code>), o pulsa <code>F1</code> y escribe <strong><code>Remote-SSH: Connect to Host...</code></strong>.</li>
+<li>Selecciona <strong><code>+ Add New SSH Host...</code></strong> e introduce el comando de conexión:
+<pre><code class="language-text">ssh usuario@raspberrypi.local
+</code></pre>
+</li>
+<li>Elige el archivo de configuración SSH por defecto cuando te lo pregunte y haz clic en <strong>Connect</strong> en la notificación que aparecerá abajo a la derecha.</li>
+<li>Selecciona <strong>Linux</strong> como plataforma del servidor remoto e introduce tu contraseña si te la solicita.</li>
+<li>Cuando la esquina inferior izquierda muestre <strong><code>SSH: raspberrypi.local</code></strong>, ya estás trabajando dentro de la Raspberry Pi.</li>
+</ol>
+<h3 id="paso-3-instalar-rust-analyzer-en-el-entorno-remoto-y-compilar"><a class="header" href="#paso-3-instalar-rust-analyzer-en-el-entorno-remoto-y-compilar">Paso 3: Instalar <code>rust-analyzer</code> en el entorno remoto y compilar</a></h3>
+<ol>
+<li>En VS Code, pulsa <strong><code>File &gt; Open Folder...</code></strong> (<code>Archivo &gt; Abrir carpeta...</code>) y selecciona o crea la carpeta de tu proyecto dentro de la Raspberry Pi (por ejemplo, <code>/home/usuario/proyectos/mi_sensor_gpio</code>).</li>
+<li>Abre la pestaña de <strong>Extensiones</strong> (<code>Ctrl+Shift+X</code>) e instala <strong><code>rust-analyzer</code></strong> (verás un botón que dice <em>“Install in SSH: raspberrypi.local”</em>). Esto ejecutará el analizador de código directamente en la placa para que reconozca las librerías de hardware (como <code>rppal</code>) sin errores falsos.</li>
+<li>Abre la terminal integrada de VS Code (<code>Ctrl+Ñ</code> o <code>Ctrl+`</code>) y trabaja con total normalidad:
+<pre><code class="language-bash">cargo new mi_proyecto_pi
+cd mi_proyecto_pi
+cargo run
+</code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="ventajas-y-recomendaciones-para-este-flujo-de-trabajo"><a class="header" href="#ventajas-y-recomendaciones-para-este-flujo-de-trabajo">Ventajas y recomendaciones para este flujo de trabajo</a></h2>
+<ul>
+<li><strong>Cero fricción con librerías del sistema:</strong> Si tu proyecto utiliza periféricos, cámaras (OpenCV) o buses I2C/SPI de la Raspberry Pi, al compilar nativamente en la placa Cargo enlaza directamente con las librerías reales de Raspberry Pi OS sin problemas de arquitecturas cruzadas.</li>
+<li><strong>Control de memoria en modelos con poca RAM:</strong> Si utilizas una Raspberry Pi con 1 GB o 2 GB de RAM (como una Pi 3 o Zero 2 W) y compilas proyectos grandes con <code>rust-analyzer</code> abierto, limita el número de trabajos paralelos de Cargo añadiendo en <code>~/.cargo/config.toml</code> dentro de la Pi:
+<pre><code class="language-toml">[build]
+jobs = 2
+</code></pre>
+De este modo evitarás que el sistema se quede sin memoria durante la compilación.</li>
+<li><strong>Persistencia:</strong> Todo tu código fuente reside de forma limpia en el directorio de la Raspberry Pi, pero puedes sincronizarlo fácilmente con <strong>Git</strong> desde la propia terminal integrada de VS Code.</li>
+</ul>
+<h2 id="detalles-del-hardware"><a class="header" href="#detalles-del-hardware">Detalles del hardware</a></h2>
+<p>Si quieres experimentar con algunos programas que verás en los siguientes apartados necesitarás algunos de los componentes de hardware que mostramos a continuación. Se pueden adquirir en multitud de tiendas en Internet.</p>
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="../../imagenes/pi/grupo1.png" alt="grupo 1" width="540" style="mix-blend-mode: lighten;">
+</div>
+
+<p>De izquierda a derecha tenemos:</p>
+<ul>
+<li><strong>Raspberry PI 3 B</strong>. Puedes comprarla como producto único pero te aconsejo un pack como el mostrado que incluye una caja de proteción que no es necesaria montar para empezar a experimentar, fuente de alimentación, refrigeradores para los circuitos que más se calientan (tampoco es necesario montarlos si no haces trabajos pesados como vídeo) y una tarjeta de memoria virgen en la que tienes que instalar Linux.</li>
+<li><strong>Conector en T</strong>. Imprescindible para llevar las conexiones de los pines de la Raspberry PI a las placas de montaje.</li>
+<li><strong>Placas de montaje</strong>. Ahí es donde cablearas todos los componentes hacia la Raspberri PI.</li>
+</ul>
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="../../imagenes/pi/grupo2.png" alt="grupo 2" width="540" style="mix-blend-mode: lighten;">
+</div>
+
+<p>De izquierda a derecha tenemos:</p>
+<ul>
+<li><strong>Cables de unión</strong>. Yo solo he utilizado cables macho-macho pero los pacs suelen incorporar varias combinaciones como macho-hembra y hembra-hembra.</li>
+<li><strong>Interruptores y pulsadores</strong>. Son los actuadores sobre la Raspberry PI. Desde mi punto de vista su funcionamiento es muy precario pero son necesarios.</li>
+</ul>
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="../../imagenes/pi/grupo3.png" alt="grupo 3" width="540" style="mix-blend-mode: lighten;">
+</div>
+
+<p>De izquierda a derecha y de arriba a abjo tenemos:</p>
+<ul>
+<li><strong>Leds</strong>. Para la señalización de la activación de los pines de la Raspberry PI.</li>
+<li><strong>Sensor BME 280</strong>. Es un sensor de temperatura, humedad y presión.</li>
+<li><strong>Multíemetro digital</strong>. Te permitirá confirmar la continuidad de los ciruitos así como el voltaje en cualquier punto del circuito.</li>
+<li><strong>Soldador</strong>. Si deseas incorporar el sensor BME 280 a tu circuito necesitaras primero soldarlo a un soporte con pines.</li>
+</ul>
+<h2 id="simulación-de-un-plc-en-rust-sin-necesidad-de-hardware"><a class="header" href="#simulación-de-un-plc-en-rust-sin-necesidad-de-hardware">Simulación de un PLC en Rust (sin necesidad de hardware)</a></h2>
+<p>Vamos a familiarizarnos con los procesos a tiempo real mediante tres ejemplos:</p>
+<ul>
+<li>Proyecto 1.1: El Ciclo de Scan básico (Entradas fijas)</li>
+<li>Proyecto 1.2: Simulación interactiva con lectura no bloqueante</li>
+<li>Proyecto 2: Arquitectura asíncrona con <code>tokio</code> y canales <code>watch</code></li>
+</ul>
+<p>Antes de conectar cables, resistencias o trabajar directamente con los pines GPIO de nuestra <strong>Raspberry Pi</strong>, vamos a construir un <strong>simulador de Autómata Programable (PLC)</strong> directamente en nuestro ordenador de desarrollo.</p>
+<blockquote>
+<p><strong>Nota importante:</strong> Para ejecutar y probar todos los proyectos de este apartado <strong>no necesitas tener una Raspberry Pi conectada</strong>. Todo el código corre de forma nativa en tu PC (Linux, Windows o macOS) utilizando la consola como panel de control y el teclado como botonera física.</p>
+</blockquote>
+<h3 id="por-qué-empezar-simulando-en-el-pc"><a class="header" href="#por-qué-empezar-simulando-en-el-pc">¿Por qué empezar simulando en el PC?</a></h3>
+<p>En el desarrollo profesional de sistemas embebidos y automatización industrial, escribir la lógica de control directamente sobre el hardware real desde el primer minuto suele ser lento y propenso a errores. Simular el comportamiento del sistema en nuestro equipo aporta tres ventajas clave:</p>
+<ol>
+<li><strong>Separación de responsabilidades (Arquitectura limpia):</strong> Desacoplamos la <em>lógica de negocio</em> (qué debe hacer la máquina) de la <em>capa de hardware</em> (cómo se leen o escriben los voltajes en los pines físicos).</li>
+<li><strong>Ciclo de desarrollo ultrarrápido:</strong> Compilar, probar y depurar en nuestro ordenador toma apenas unos segundos, sin necesidad de transferir binarios por red ni montar prototipos electrónicos previos.</li>
+<li><strong>Comprensión del Ciclo de Scan:</strong> Nos permite visualizar paso a paso cómo funciona el corazón de cualquier autómata industrial: leer entradas, ejecutar la lógica, actualizar salidas y esperar al siguiente ciclo.</li>
+</ol>
+<hr>
+<h2 id="proyecto-11-el-ciclo-de-scan-básico-entradas-fijas"><a class="header" href="#proyecto-11-el-ciclo-de-scan-básico-entradas-fijas">Proyecto 1.1: El Ciclo de Scan básico (Entradas fijas)</a></h2>
+<p>En este primer acercamiento modelamos la estructura clásica de un PLC síncrono. El programa ejecuta un bucle infinito dividido en <strong>cuatro fases deterministas</strong> cada 100 milisegundos (una frecuencia de 10 Hz), utilizando un estado fijo de interruptores y pulsadores.</p>
+<h3 id="distribución-de-carpetas-y-archivos-de-los-proyectos-11-y-12"><a class="header" href="#distribución-de-carpetas-y-archivos-de-los-proyectos-11-y-12">Distribución de carpetas y archivos de los proyectos 1.1 y 1.2</a></h3>
+<pre><code>simulacion_plc
+    .
+    ├── Cargo.lock
+    ├── Cargo.toml
+    └── src
+        └── bin
+            ├── main1.rs
+            └── main2.rs
+
+</code></pre>
+<p><strong>Órdenes para ejecutar cada proyecto:</strong></p>
+<pre><code class="language-bash">cargo run --bin main1
+cargo run --bin main2
+</code></pre>
+<h3 id="código-fuente-srcbinmain1rs"><a class="header" href="#código-fuente-srcbinmain1rs">Código fuente (<code>src/bin/main1.rs</code>)</a></h3>
+<pre><code class="language-rust ignore">use std::thread;
+use std::time::Duration;
+
+/*
+    Es el proyecto inicial. No permite interacción desde el teclado.
+    Simplemente copia el estado fijo de las entradas en las salidas.
+*/
+
+// 1. Definimos las Imágenes de Proceso (Estructuras de datos)
+struct ImagenEntradas {
+    pulsadores: [bool; 2],
+    interruptores: [bool; 8],
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct ImagenSalidas {
+    leds: [bool; 8],
+}
+
+fn simular_entradas(entradas: &amp;mut ImagenEntradas) {
+    entradas.pulsadores[0] = true;
+    entradas.pulsadores[1] = false;
+
+    entradas.interruptores[0] = true;
+    entradas.interruptores[1] = true;
+    entradas.interruptores[2] = true;
+    entradas.interruptores[3] = true;
+    entradas.interruptores[4] = false;
+    entradas.interruptores[5] = false;
+    entradas.interruptores[6] = false;
+    entradas.interruptores[7] = false;
+}
+
+fn ejecutar_logica(entradas: &amp;ImagenEntradas, salidas: &amp;mut ImagenSalidas) {
+    salidas.leds = entradas.interruptores;
+}
+
+fn actualizar_salidas(salidas: &amp;ImagenSalidas, num_ciclo: u32) {
+    if num_ciclo == 1 {
+        println!("{:?}", salidas.leds);
+    }
+}
+
+fn main() {
+    // Inicialización
+    let mut entradas = ImagenEntradas {
+        pulsadores: [false; 2],
+        interruptores: [false; 8],
+    };
+    let mut salidas = ImagenSalidas { leds: [false; 8] };
+
+    println!("Iniciando ciclo de control...");
+
+    let mut num_ciclo: u32 = 0;
+
+    loop {
+        num_ciclo += 1;
+
+        // --- FASE 1: Leer entradas ---
+        // Aquí, en el Modo Hardware leerías los GPIOs.
+        // En el Modo Simulación, puedes hardcodearlo o leer del teclado/archivo.
+        simular_entradas(&amp;mut entradas);
+
+        // --- FASE 2: Lógica del programa ---
+        // Tu lógica de control que decide qué LEDs se encienden
+        ejecutar_logica(&amp;entradas, &amp;mut salidas);
+
+        // --- FASE 3: Volcar a salidas ---
+        // Aquí escribirías en los GPIOs de los LEDs. En simulación, imprimes por consola.
+        actualizar_salidas(&amp;salidas, num_ciclo);
+
+        // --- FASE 4: Tiempo de ciclo (Ej: 100ms / 10Hz) ---
+        thread::sleep(Duration::from_millis(100));
+    }
+}</code></pre>
+<h3 id="conceptos-clave-del-proyecto-11"><a class="header" href="#conceptos-clave-del-proyecto-11">Conceptos clave del Proyecto 1.1</a></h3>
+<ul>
+<li><strong>Imágenes de Proceso (<code>ImagenEntradas</code> e <code>ImagenSalidas</code>):</strong> En un PLC real nunca se leen los pines físicos en mitad de un cálculo lógico, porque una señal podría cambiar a mitad de ejecución y provocar estados incoherentes. En su lugar, se toma una “fotografía” completa de todas las entradas al inicio del ciclo, se opera sobre esa memoria y se vuelcan las salidas al final.</li>
+<li><strong>Propiedad y préstamos (<code>&amp;</code> vs <code>&amp;mut</code>):</strong> Observa cómo <code>ejecutar_logica</code> recibe <code>entradas</code> como referencia inmutable (<code>&amp;ImagenEntradas</code>) —garantizando en tiempo de compilación que la lógica de control nunca alterará por accidente el estado leído de los sensores— y <code>salidas</code> como referencia mutable (<code>&amp;mut ImagenSalidas</code>).</li>
+<li><strong>Temporización síncrona (<code>thread::sleep</code>):</strong> El hilo principal se detiene 100 ms al final de cada iteración para evitar consumir el 100 % de un núcleo de la CPU y mantener un ritmo constante de muestreo.</li>
+</ul>
+<hr>
+<h2 id="proyecto-12-simulación-interactiva-con-lectura-no-bloqueante"><a class="header" href="#proyecto-12-simulación-interactiva-con-lectura-no-bloqueante">Proyecto 1.2: Simulación interactiva con lectura no bloqueante</a></h2>
+<p>El proyecto anterior es estático. Para convertir nuestra terminal en un verdadero banco de pruebas interactivo, necesitamos leer las pulsaciones del teclado <strong>sin detener el ciclo de scan del PLC</strong>. Si usáramos una lectura estándar (<code>stdin().read_line()</code>), el autómata quedaría congelado esperando a que pulsáramos <code>Enter</code>.</p>
+<p>(Ver configuración de carpetas y archivos en Proyecto 1.2)</p>
+<p>Para resolverlo añadimos la dependencia <code>crossterm</code> en nuestro <code>Cargo.toml</code>:</p>
+<pre><code class="language-toml">[dependencies]
+crossterm = "0.29.0"
+</code></pre>
+<h3 id="código-fuente-srcbinmain2rs"><a class="header" href="#código-fuente-srcbinmain2rs">Código fuente (<code>src/bin/main2.rs</code>)</a></h3>
+<pre><code class="language-rust ignore">use std::io::Write;
+use std::thread;
+use std::time::Duration;
+// Importamos herramientas para leer el teclado sin bloquear el ciclo del PLC
+use crossterm::event::{self, Event, KeyCode};
+
+/*
+    Es la versión posterior en la que utilizamos la librería 'crossterm'
+    para poder leer el teclado sin afectar al hilo principal en el que corre el
+    bocle infinito loop.
+*/
+
+struct ImagenEntradas {
+    pulsadores: [bool; 2],
+    interruptores: [bool; 8],
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct ImagenSalidas {
+    leds: [bool; 8],
+}
+
+// Ahora pasamos las entradas para MODIFICARLAS según el teclado, no con valores fijos
+fn simular_entradas_teclado(entradas: &amp;mut ImagenEntradas) {
+    // Comprobamos si hay algún evento de teclado listo en la cola (espera 0 milisegundos, no bloquea)
+    if event::poll(Duration::from_millis(0)).unwrap() {
+        if let Event::Key(key_event) = event::read().unwrap() {
+            // Evaluamos qué tecla se pulsó
+            match key_event.code {
+                // Si pulsas números del 0 al 7, invertimos (Toggle) el interruptor correspondiente
+                KeyCode::Char('0') =&gt; entradas.interruptores[0] = !entradas.interruptores[0],
+                KeyCode::Char('1') =&gt; entradas.interruptores[1] = !entradas.interruptores[1],
+                KeyCode::Char('2') =&gt; entradas.interruptores[2] = !entradas.interruptores[2],
+                KeyCode::Char('3') =&gt; entradas.interruptores[3] = !entradas.interruptores[3],
+                KeyCode::Char('4') =&gt; entradas.interruptores[4] = !entradas.interruptores[4],
+                KeyCode::Char('5') =&gt; entradas.interruptores[5] = !entradas.interruptores[5],
+                KeyCode::Char('6') =&gt; entradas.interruptores[6] = !entradas.interruptores[6],
+                KeyCode::Char('7') =&gt; entradas.interruptores[7] = !entradas.interruptores[7],
+                KeyCode::Char('q') =&gt; {
+                    println!("\nApagando simulador de PLC...");
+                    std::process::exit(0);
+                }
+                _ =&gt; {} // Ignorar cualquier otra tecla
+            }
+        }
+    }
+}
+
+fn ejecutar_logica(entradas: &amp;ImagenEntradas, salidas: &amp;mut ImagenSalidas) {
+    // Los LEDs reflejan el estado de los interruptores
+    salidas.leds = entradas.interruptores;
+}
+
+// Eliminamos el filtro de "num_ciclo == 1" para ver los cambios en tiempo real
+fn actualizar_salidas(salidas: &amp;ImagenSalidas, num_ciclo: u32) {
+    // Imprime una línea limpia actualizando el estado de los LEDs en el ciclo actual
+    print!("\r[Ciclo: {:05}] LEDs: {:?}", num_ciclo, salidas.leds);
+    std::io::stdout().flush().unwrap(); // Fuerza a la consola a mostrar la línea inmediatamente
+}
+
+fn main() {
+    // Inicialización (Todos los interruptores empiezan en FALSE)
+    let mut entradas = ImagenEntradas {
+        pulsadores: [false; 2],
+        interruptores: [false; 8],
+    };
+    let mut salidas = ImagenSalidas { leds: [false; 8] };
+
+    println!("Iniciando ciclo de control del PLC...");
+    println!("Instrucciones: Pulsa las teclas del [0 al 7] para conmutar interruptores. Pulsa [q] para salir.\n");
+
+    let mut num_ciclo: u32 = 0;
+
+    loop {
+        num_ciclo += 1;
+
+        // --- FASE 1: Leer teclado sin bloquear ---
+        simular_entradas_teclado(&amp;mut entradas);
+
+        // --- FASE 2: Lógica del programa ---
+        ejecutar_logica(&amp;entradas, &amp;mut salidas);
+
+        // --- FASE 3: Volcar a salidas en la consola ---
+        actualizar_salidas(&amp;salidas, num_ciclo);
+
+        // --- FASE 4: Tiempo de ciclo (100ms) ---
+        thread::sleep(Duration::from_millis(100));
+    }
+}</code></pre>
+<h3 id="conceptos-clave-del-proyecto-12"><a class="header" href="#conceptos-clave-del-proyecto-12">Conceptos clave del Proyecto 1.2</a></h3>
+<ul>
+<li><strong>Sondeo no bloqueante (<em>Non-blocking polling</em>):</strong> La llamada <code>event::poll(Duration::from_millis(0))</code> consulta al sistema operativo si hay alguna tecla pulsada en ese instante. Si no hay nada, devuelve <code>false</code> inmediatamente y el PLC continúa su ciclo sin perder ni un milisegundo.</li>
+<li><strong>Control de flujo con <code>match</code>:</strong> La coincidencia de patrones de Rust nos permite mapear de forma limpia y segura las teclas <code>'0'</code> a <code>'7'</code> para conmutar el estado booleano (<code>!</code>) de cada interruptor virtual, además de ofrecer una salida ordenada con la tecla <code>'q'</code>.</li>
+<li><strong>Refresco de consola en una sola línea (<code>\r</code> y <code>flush()</code>):</strong> El carácter de retorno de carro <code>\r</code> devuelve el cursor al principio de la línea actual sin saltar a la siguiente, creando un panel dinámico. Como Rust almacena en búfer la salida estándar hasta encontrar un salto de línea (<code>\n</code>), llamamos explícitamente a <code>std::io::stdout().flush()</code> para obligar a que el estado de los LEDs se dibuje en pantalla en cada ciclo.</li>
+</ul>
+<hr>
+<h2 id="proyecto-2-arquitectura-asíncrona-con-tokio-y-canales-watch"><a class="header" href="#proyecto-2-arquitectura-asíncrona-con-tokio-y-canales-watch">Proyecto 2: Arquitectura asíncrona con <code>tokio</code> y canales <code>watch</code></a></h2>
+<p>En los dos ejemplos anteriores todo ocurría dentro de un único hilo secuencial. Sin embargo, en sistemas embebidos modernos suele ser necesario atender tareas con ritmos muy distintos: por un lado, un lazo de control rápido y periódico; por otro, comunicaciones de red, lectura de sensores lentos o interfaces de usuario bloqueantes.</p>
+<p>En este proyecto damos el salto a la <strong>programación asíncrona</strong> con <code>tokio</code>, separando la captura de eventos y el lazo de control en dos tareas concurrentes comunicadas mediante un canal de estado.</p>
+<p>Necesitaremos añadir <code>tokio</code> en <code>Cargo.toml</code>:</p>
+<pre><code class="language-toml">[dependencies]
+tokio = { version = "1", features = ["full"] }
+</code></pre>
+<p>Distribución de carpetas y ficheros:</p>
+<pre><code>simulacion_tokio
+    .
+    ├── Cargo.lock
+    ├── Cargo.toml
+    └── src
+        └── main.rs
+
+</code></pre>
+<h3 id="código-fuente-srcmainrs"><a class="header" href="#código-fuente-srcmainrs">Código fuente (<code>src/main.rs</code>)</a></h3>
+<pre><code class="language-rust ignore">use std::io::{self, BufRead, Write};
+use std::time::Duration;
+use tokio::sync::watch;
+use tokio::time::sleep;
+
+#[tokio::main]
+async fn main() {
+    // Creamos un canal para enviar el estado de la Entrada (empieza en false)
+    let (tx, rx) = watch::channel(false);
+
+    // TAREA 1: Escuchar el teclado en segundo plano (Tarea independiente)
+    tokio::spawn(async move {
+        let stdin = io::stdin();
+        let mut lineas = stdin.lock().lines();
+
+        println!("INFO: Presiona ENTER para alternar la Entrada (True/False)");
+
+        while let Some(Ok(_)) = lineas.next() {
+            // Leemos el valor actual y lo invertimos
+            let valor_actual = *tx.borrow();
+            let nuevo_valor = !valor_actual;
+
+            // Enviamos el nuevo valor al bucle principal
+            let _ = tx.send(nuevo_valor);
+            println!("\n[TECLADO] -&gt; Has cambiado la Entrada a: {}", nuevo_valor);
+        }
+    });
+
+    // TAREA 2: El bucle principal (El lazo de control del PLC)
+    let mut receptor_entrada = rx;
+    let mut salida = false;
+
+    loop {
+        // 1. Leer la variable de Entrada desde el canal
+        let entrada = *receptor_entrada.borrow_and_update();
+
+        // 2. Lógica del PLC: "La salida sigue a la entrada"
+        salida = entrada;
+
+        // 3. Mostrar el estado de las variables
+        print!("\r[PLC SIMULADO] Entrada: {} | Salida: {} ", entrada, salida);
+        io::stdout().flush().unwrap();
+
+        // Simulamos el tiempo de ciclo del PLC (ej. 100ms) para no saturar la CPU
+        sleep(Duration::from_millis(100)).await;
+    }
+}</code></pre>
+<h3 id="conceptos-clave-del-proyecto-2"><a class="header" href="#conceptos-clave-del-proyecto-2">Conceptos clave del Proyecto 2</a></h3>
+<ul>
+<li><strong>Concurrencia cooperativa (<code>tokio::spawn</code> y <code>.await</code>):</strong> En lugar de bloquear todo el programa esperando a que el usuario pulse <code>Enter</code>, lanzamos una tarea independiente en segundo plano. Mientras tanto, el bucle principal ejecuta <code>sleep(...).await</code>, cediendo el control al <em>runtime</em> de Tokio para que gestione otras tareas sin bloquear hilos del sistema operativo.</li>
+<li><strong>Canales de último valor (<code>tokio::sync::watch</code>):</strong> A diferencia de una cola tradicional (<code>mpsc</code>) donde se acumulan todos los mensajes enviados, un canal <code>watch</code> <strong>solo conserva el valor más reciente</strong>. Esto es ideal para sensores o entradas digitales de un PLC: al lazo de control no le interesa cuántas veces rebotó un interruptor hace dos segundos, sino cuál es su estado exacto en el instante en que comienza el ciclo actual (<code>borrow_and_update()</code>).</li>
+<li><strong>Seguridad sin <code>Mutex</code> explícitos:</strong> Gracias al paso de mensajes mediante canales (<code>tx</code> transmisor y <code>rx</code> receptor), evitamos condiciones de carrera (<em>data races</em>) al compartir el estado entre tareas sin tener que gestionar bloqueos manuales.</li>
+</ul>
+<hr>
+<h2 id="conclusión-preparando-el-salto-a-la-raspberry-pi"><a class="header" href="#conclusión-preparando-el-salto-a-la-raspberry-pi">Conclusión: Preparando el salto a la Raspberry Pi</a></h2>
+<p>Con estos tres programas hemos construido los cimientos de nuestra arquitectura de control antes de tocar un solo cable:</p>
+<ol>
+<li>Hemos implementado el <strong>Ciclo de Scan</strong> clásico mediante imágenes de proceso en memoria (<strong>Proyecto 1.1</strong>).</li>
+<li>Hemos logrado interactuar en tiempo real con el autómata sin bloquear su temporización (<strong>Proyecto 1.2</strong>).</li>
+<li>Hemos desacoplado la adquisición de señales del lazo de control mediante programación asíncrona y canales de estado (<strong>Proyecto 2</strong>).</li>
+</ol>
+<h3 id="qué-cambiará-cuando-pasemos-a-la-raspberry-pi-real"><a class="header" href="#qué-cambiará-cuando-pasemos-a-la-raspberry-pi-real">¿Qué cambiará cuando pasemos a la Raspberry Pi real?</a></h3>
+<p>La gran ventaja del diseño que acabas de escribir es que <strong>el núcleo de tu programa (<code>ejecutar_logica</code>) no cambiará ni una sola línea</strong> cuando ejecutes el código en la Raspberry Pi:</p>
+<ul>
+<li><strong>Sustitución de la capa de entrada/salida:</strong> En lugar de llamar a <code>simular_entradas_teclado</code> o imprimir por consola con <code>println!</code>, utilizaremos un <em>crate</em> de acceso al hardware de Linux/Raspberry Pi como <strong><code>rppal</code></strong> (<em>Raspberry Pi Peripheral Access Library</em>).</li>
+<li><strong>De teclas a pines GPIO reales:</strong> Las funciones <code>simular_entradas</code> pasarán a leer el nivel lógico (<code>Level::High</code> o <code>Level::Low</code>) de los pines físicos conectados a tus pulsadores reales, y <code>actualizar_salidas</code> activará o desactivará los pines GPIO conectados a tus LEDs o relés.</li>
+<li><strong>Compilación nativa o cruzada:</strong> Podremos compilar directamente en la Raspberry Pi con <code>cargo run</code> o compilar desde nuestro PC hacia la arquitectura ARM (<code>aarch64-unknown-linux-gnu</code>) y transferir el binario listo para funcionar.</li>
+</ul>
+<p>En el siguiente apartado conectaremos la protoboard, configuraremos los pines GPIO y veremos cómo este mismo código cobra vida encendiendo LEDs físicos en el mundo real.</p>
+<h2 id="descargar-el-proyecto"><a class="header" href="#descargar-el-proyecto">Descargar el proyecto</a></h2>
+<p><a href="https://download-directory.github.io/?url=https://github.com/vsoriano58/codigo-rust/tree/main/tema-21/simulaciones_plc" style="color: white; text-decoration: none;">⬇️ Descargar proyecto: Transformando los colores en grises</a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../modulos/05_raspberry_pi/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../modulos/05_raspberry_pi/02_gpio_rppal.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../modulos/05_raspberry_pi/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../modulos/05_raspberry_pi/02_gpio_rppal.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../ventana-8dcc92d8.js"></script>
+        <script src="../../subir-0c193d4c.js"></script>
+        <script src="../../external-links-a41b30ea.js"></script>
+        <script src="../../slint-highlight-749cb1f0.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

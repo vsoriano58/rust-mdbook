@@ -1,0 +1,429 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Box y datos en el Heap - Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Descripción general del libro para buscadores -->
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="keywords" content="Rust, libro Rust español, programación Rust, TCP UDP, Tokio, eframe, egui, Slint, Raspberry Pi, OpenCV, IA">
+        <meta name="author" content="Halcón68">
+        
+        <!-- Etiquetas Open Graph (para que al compartir el enlace salga una tarjeta atractiva) -->
+        <meta property="og:title" content="Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos">
+        <meta property="og:description" content="Aprende Rust desde cero hasta proyectos reales con redes, GUI, Raspberry Pi e Inteligencia Artificial.">
+        <meta property="og:type" content="book">
+        <meta property="og:locale" content="es_ES">
+        
+        <!-- Indicar a los robots que indexen todas las páginas y sigan los enlaces -->
+        <meta name="robots" content="index, follow">
+        
+        <!-- Etiqueta de Google Search Console -->
+        <meta name="google-site-verification" content="qsoKpSAZg_8AZFBkp6OBfOFlqd4X7NB1h5ieJ3IbXaY" />
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="shortcut icon" href="../../favicon-7d74ff1a.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../custom-73b7553f.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-ec82f5c9.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-3119c5f3.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="boxt-y-datos-en-el-heap"><a class="header" href="#boxt-y-datos-en-el-heap"><code>Box&lt;T&gt;</code> y datos en el Heap</a></h1>
+<p>El puntero inteligente más directo y sencillo de Rust es <strong><code>Box&lt;T&gt;</code></strong>. Su función es muy clara: <strong>permite almacenar un valor en el Heap en lugar del Stack</strong>, dejando en el Stack únicamente un pequeño puntero hacia esos datos.</p>
+<p><code>Box&lt;T&gt;</code> no tiene penalización de rendimiento más allá de reservar memoria en el Heap, y cuando sale de su ámbito, libera tanto el puntero del Stack como los datos del Heap.</p>
+<h2 id="los-tres-usos-principales-de-boxt"><a class="header" href="#los-tres-usos-principales-de-boxt">Los tres usos principales de <code>Box&lt;T&gt;</code></a></h2>
+<h3 id="1-datos-grandes-que-quieres-mover-sin-copiar"><a class="header" href="#1-datos-grandes-que-quieres-mover-sin-copiar">1. Datos grandes que quieres mover sin copiar</a></h3>
+<p>Si tienes una estructura gigante en el Stack y la pasas de una función a otra, se copiarían todos sus bytes. Si la envuelves en un <code>Box::new(dato)</code>, al moverla solo se copia la dirección del puntero (8 bytes en sistemas de 64 bits), mientras los datos permanecen quietos en el Heap.</p>
+<h3 id="2-tipos-recursivos-de-tamaño-desconocido"><a class="header" href="#2-tipos-recursivos-de-tamaño-desconocido">2. Tipos recursivos de tamaño desconocido</a></h3>
+<p>El compilador necesita saber exactamente cuánto espacio ocupa cada tipo en el Stack. Si intentas definir una lista enlazada o un árbol donde una <code>struct</code> se contiene a sí misma directamente, el tamaño sería infinito y Rust no compilaría.</p>
+<p>Al envolver la referencia recursiva en un <strong><code>Box&lt;T&gt;</code></strong>, su tamaño pasa a ser el de un puntero fijo y compila sin problemas:</p>
+<pre class="playground"><code class="language-rust">// Una lista enlazada recursiva válida gracias a Box&lt;T&gt;
+enum Lista {
+    Nodo(i32, Box&lt;Lista&gt;),
+    Fin,
+}
+
+use Lista::{Fin, Nodo};
+
+fn main() {
+    let lista = Nodo(10, Box::new(Nodo(20, Box::new(Nodo(30, Box::new(Fin))))));
+
+    // Recorremos la lista siguiendo las cajas
+    let mut actual = &amp;lista;
+    while let Nodo(valor, siguiente) = actual {
+        print!("{} -&gt; ", valor);
+        actual = siguiente;
+    }
+    println!("Fin");
+}</code></pre>
+<blockquote>
+<p><strong>Nota:</strong> La construcción <code>while let</code> significa literalmente: “Mientras <code>actual</code> encaje con el patrón <code>Nodo(valor, siguiente)</code>, saca sus dos piezas y ejecuta el bloque; en cuanto deje de encajar (cuando llegue a <code>Fin</code>), sal del bucle”.</p>
+</blockquote>
+<h3 id="explicación"><a class="header" href="#explicación">Explicación</a></h3>
+<p>Es un buen ejemplo de <code>Box&lt;T&gt;</code> con una lista enlazada recursiva <code>(Cons List)</code>. Este bucle <code>while let</code> es una joya para explicar <code>pattern matching</code> combinado con la coerción <code>Deref</code> que acabamos de ver en el apartado anterior.</p>
+<p>Así funciona el bucle paso a paso:</p>
+<p><strong>Funcionamiento de <code>while let Nodo(valor, siguiente) = actual</code></strong></p>
+<p>La construcción <code>while let</code> significa literalmente como ya apuntamos en la <strong>Nota</strong>: “Mientras <code>actual</code> encaje con el patrón <code>Nodo(valor, siguiente)</code>, saca sus dos piezas y ejecuta el bloque; en cuanto deje de encajar (cuando llegue a <code>Fin</code>), sal del bucle”.</p>
+<ol>
+<li>El punto de partida (antes del bucle)</li>
+</ol>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let mut actual = &amp;lista;
+<span class="boring">}</span></code></pre>
+<ul>
+<li>lista es dueño de toda la cadena en memoria (10 -&gt; 20 -&gt; 30 -&gt; Fin).</li>
+<li>Creamos una variable mutable actual que no roba ni destruye la <code>lista</code>, sino que actúa como un “dedo señalador” (una referencia <code>&amp;Lista</code>) apuntando al primer eslabón (Nodo(10, …)).</li>
+</ul>
+<ol start="2">
+<li>Qué ocurre en cada vuelta del bucle</li>
+</ol>
+<p>En cada iteración pasan tres cosas:</p>
+<ol>
+<li>Comprobación y extracción (<code>while let Nodo(valor, siguiente) = actual</code>):</li>
+</ol>
+<ul>
+<li>Rust mira a qué está apuntando <code>actual</code> en ese momento.</li>
+<li>Si es un <code>Nodo</code>, abre la variante y extrae dos referencias:
+<ul>
+<li><code>valor</code> (<code>&amp;i32</code>): apunta al número guardado en ese eslabón (por ejemplo, <code>&amp;10</code>).</li>
+<li><code>siguiente</code> (<code>&amp;Box&lt;Lista&gt;</code>): apunta a la caja que contiene el resto de la lista.</li>
+</ul>
+</li>
+<li>Si es <code>Fin</code>, el patrón <code>Nodo(...)</code> no coincide, así que el bucle termina limpiamente y salta a <code>println!("Fin");</code>.</li>
+</ul>
+<ol start="2">
+<li>Imprime el dato (<code>print!("{} -&gt; ", valor);</code>):</li>
+</ol>
+<ul>
+<li>Muestra en pantalla el número al que apunta valor seguido de una flecha.</li>
+</ul>
+<ol start="3">
+<li>Avanza el puntero (<code>actual = siguiente;</code>):</li>
+</ol>
+<ul>
+<li>Aquí ocurre algo muy elegante gracias a lo que vimos antes:
+<ul>
+<li><code>actual</code> es de tipo <code>&amp;Lista</code>.</li>
+<li>siguiente es de tipo <code>&amp;Box&lt;Lista&gt;</code>.</li>
+</ul>
+</li>
+<li>Como <code>Box&lt;T&gt;</code> implementa el trait <code>Deref</code>, Rust convierte automáticamente <code>&amp;Box&lt;Lista&gt;</code> en <code>&amp;Lista</code> (Coerción Deref) y actualiza <code>actual</code> para que ahora apunte al siguiente eslabón de la cadena.</li>
+</ul>
+<p><strong>Seguimiento del bucle vuelta a vuelta</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Vuelta</th><th style="text-align: left">A qué apunta actual</th><th style="text-align: left">¿Encaja con Nodo(valor, siguiente)?</th><th style="text-align: left">Qué imprime</th><th style="text-align: left">Nuevo valor de actual</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">1ª</td><td style="text-align: left">Nodo(10, Box(…))</td><td style="text-align: left">Sí (valor = &amp;10)</td><td style="text-align: left">10 -&gt;</td><td style="text-align: left">Apunta al Nodo(20, …)</td></tr>
+<tr><td style="text-align: left">2ª</td><td style="text-align: left">Nodo(20, Box(…))</td><td style="text-align: left">Sí (valor = &amp;20)</td><td style="text-align: left">20 -&gt;</td><td style="text-align: left">Apunta al Nodo(30, …)</td></tr>
+<tr><td style="text-align: left">3ª</td><td style="text-align: left">Nodo(30, Box(…))</td><td style="text-align: left">Sí (valor = &amp;30)</td><td style="text-align: left">30 -&gt;</td><td style="text-align: left">Apunta a Fin</td></tr>
+<tr><td style="text-align: left">4ª</td><td style="text-align: left">Fin</td><td style="text-align: left">No (rompe el bucle)</td><td style="text-align: left">(sale del while)</td><td style="text-align: left">—</td></tr>
+</tbody>
+</table>
+</div>
+<p>Al salir del bucle, se ejecuta <code>println!("Fin");</code>, dejando en pantalla:</p>
+<p>10 -&gt; 20 -&gt; 30 -&gt; Fin</p>
+<p>Dos detalles clave para destacar:</p>
+<ul>
+<li>Por qué <code>let mut actual = &amp;lista</code> y no simplemente <code>let mut actual = lista</code>: La lista en sí no se modifica nunca; lo que es mutable (mut) es la referencia actual para poder ir moviéndola de un nodo al siguiente sin destruir los datos.</li>
+<li>Conexión directa con <code>Deref</code>: El hecho de que <code>actual = siguiente;</code> funcione sin tener que escribir <code>actual = &amp;**siguiente;</code> es una demostración real de la <strong>Coerción Deref</strong> de <code>Box&lt;Lista&gt;</code> a <code>Lista</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Nota cultural: ¿Qué es una <em>Cons List</em>?</strong></p>
+<p>La estructura que acabamos de definir se conoce en programación como una <em><strong>Cons List</strong></em> (abreviatura del inglés <em>construct list</em>, “lista de construcción”), un patrón clásico nacido en el lenguaje <strong>Lisp</strong> en los años 50.</p>
+<p>Su idea consiste en construir una lista encadenando pares de dos elementos: <strong>un dato actual</strong> y <strong>el resto de la lista</strong>, cerrando la cadena con un marcador vacío al final.</p>
+<p>En la documentación oficial de Rust suele escribirse en inglés usando las variantes <code>Cons</code> y <code>Nil</code>. En nuestro ejemplo lo hemos traducido para hacerlo más intuitivo, pero la estructura es exactamente la misma:</p>
+<ul>
+<li><strong><code>Nodo(i32, Box&lt;Lista&gt;)</code></strong> equivale a <code>Cons</code>: guarda el número actual (<code>i32</code>) y apunta al siguiente eslabón mediante <code>Box&lt;Lista&gt;</code>.</li>
+<li><strong><code>Fin</code></strong> equivale a <code>Nil</code>: marca el final de la cadena (no contiene ningún dato).</li>
+</ul>
+<p><strong>¿Por qué es imprescindible <code>Box&lt;Lista&gt;</code> aquí?</strong><br>El compilador de Rust necesita conocer en tiempo de compilación cuánta memoria exacta ocupa cada tipo. Si escribiéramos <code>Nodo(i32, Lista)</code> directamente, Rust calcularía un tamaño infinito (una lista dentro de otra, dentro de otra…) y rechazaría el código. Al envolver la siguiente <code>Lista</code> dentro de un <code>Box</code>, cada <code>Nodo</code> pasa a tener un tamaño fijo y conocido en el <em>stack</em> (4 bytes del <code>i32</code> + el tamaño fijo de un puntero hacia el <em>heap</em>).</p>
+</blockquote>
+<h3 id="3-polimorfismo-dinámico-trait-objects-boxdyn-trait"><a class="header" href="#3-polimorfismo-dinámico-trait-objects-boxdyn-trait">3. Polimorfismo dinámico (<em>Trait Objects</em>: <code>Box&lt;dyn Trait&gt;</code>)</a></h3>
+<p>Cuando quieres guardar en un mismo vector distintos tipos que comparten un mismo <code>Trait</code> (por ejemplo, distintos tipos de botones o componentes visuales), los envuelves en <strong><code>Box&lt;dyn MiTrait&gt;</code></strong>:</p>
+<pre class="playground"><code class="language-rust">trait Dibujable {
+    fn dibujar(&amp;self);
+}
+
+struct Boton;
+impl Dibujable for Boton {
+    fn dibujar(&amp;self) {
+        println!("Dibujando un [Botón]");
+    }
+}
+
+struct Etiqueta;
+impl Dibujable for Etiqueta {
+    fn dibujar(&amp;self) {
+        println!("Dibujando una 'Etiqueta'");
+    }
+}
+
+fn main() {
+    // Un vector heterogéneo que contiene distintos tipos que implementan Dibujable
+    let interfaz: Vec&lt;Box&lt;dyn Dibujable&gt;&gt; = vec![
+        Box::new(Boton),
+        Box::new(Etiqueta),
+    ];
+
+    for componente in &amp;interfaz {
+        componente.dibujar();
+    }
+}</code></pre>
+<h3 id="explicación-1"><a class="header" href="#explicación-1">Explicación</a></h3>
+<p><strong>El truco de las cajas uniformes</strong></p>
+<p>A primera vista parece un programa sencillo: dibujamos un botón y una etiqueta. Pero si te fijas bien, <strong>acabas de lograr algo que en Rust normalmente está prohibido</strong>: meter tipos de datos completamente distintos (<code>Boton</code> y <code>Etiqueta</code>) dentro del mismo <code>Vec</code>.</p>
+<p>En Rust, un <code>Vec&lt;T&gt;</code> exige que todos sus elementos ocupen exactamente el mismo espacio en memoria. Un <code>Boton</code> puede tener ancho, alto y color, mientras que una <code>Etiqueta</code> solo guarda un texto: tienen tamaños diferentes, así que <code>Vec&lt;Dibujable&gt;</code> daría error de compilación.</p>
+<p><strong>¿Cómo lo resolvemos con <code>Box&lt;dyn Dibujable&gt;</code>?</strong></p>
+<ol>
+<li><strong>La caja uniforme (<code>Box&lt;...&gt;</code>):</strong> Aunque los objetos por dentro tengan tamaños distintos, <strong>todos los punteros <code>Box</code> ocupan exactamente lo mismo</strong> en el <em>stack</em> (el tamaño de una dirección de memoria). Al meter cada componente en su propia caja en el <em>heap</em>, el vector ya tiene elementos del mismo tamaño.</li>
+<li><strong>La etiqueta de capacidad (<code>dyn Dibujable</code>):</strong> La palabra clave <code>dyn</code> (<em>dynamic dispatch</em>) le dice a Rust: <em>“No me importa qué tipo concreto hay dentro de esta caja, solo me importa que sabe ejecutar el método <code>.dibujar()</code>”</em>.</li>
+<li><strong>El bucle ciego (<code>componente.dibujar()</code>):</strong> Cuando el <code>for</code> recorre la interfaz, no sabe ni le importa si toca un botón, una etiqueta o un futuro menú desplegable. Simplemente llama a <code>.dibujar()</code> y cada componente responde a su manera en tiempo de ejecución.</li>
+</ol>
+<blockquote>
+<p><strong>En resumen:</strong> <code>Box&lt;dyn Trait&gt;</code> es la puerta de entrada de Rust a la <strong>programación orientada a objetos clásica (polimorfismo)</strong>. Te permite crear listas abiertas y extensibles (como los elementos de una interfaz gráfica o los enemigos de un videojuego) sin perder la seguridad de memoria de Rust.</p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../ampliacion/02_colecciones_heap/03_punteros_inteligentes_deref.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../ampliacion/02_colecciones_heap/05_rc_propiedad_compartida.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../ampliacion/02_colecciones_heap/03_punteros_inteligentes_deref.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../ampliacion/02_colecciones_heap/05_rc_propiedad_compartida.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../ventana-8dcc92d8.js"></script>
+        <script src="../../subir-0c193d4c.js"></script>
+        <script src="../../external-links-a41b30ea.js"></script>
+        <script src="../../slint-highlight-749cb1f0.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,14 @@
+[book]
+title = "Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos"
+description = "Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA."
+authors = ["Halcon68"]
+language = "es"
+
+[output.html]
+additional-css = ["custom.css"]
+additional-js = ["ventana.js", "subir.js", "external-links.js", "slint-highlight.js"]
+mathjax-support = true
+
+[preprocessor.toc]
+command = "mdbook-toc"
+renderer = ["html"]

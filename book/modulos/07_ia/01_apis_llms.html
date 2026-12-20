@@ -1,0 +1,523 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Consumo de APIs de LLMs y generación estructurada - Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Descripción general del libro para buscadores -->
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="keywords" content="Rust, libro Rust español, programación Rust, TCP UDP, Tokio, eframe, egui, Slint, Raspberry Pi, OpenCV, IA">
+        <meta name="author" content="Halcón68">
+        
+        <!-- Etiquetas Open Graph (para que al compartir el enlace salga una tarjeta atractiva) -->
+        <meta property="og:title" content="Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos">
+        <meta property="og:description" content="Aprende Rust desde cero hasta proyectos reales con redes, GUI, Raspberry Pi e Inteligencia Artificial.">
+        <meta property="og:type" content="book">
+        <meta property="og:locale" content="es_ES">
+        
+        <!-- Indicar a los robots que indexen todas las páginas y sigan los enlaces -->
+        <meta name="robots" content="index, follow">
+        
+        <!-- Etiqueta de Google Search Console -->
+        <meta name="google-site-verification" content="qsoKpSAZg_8AZFBkp6OBfOFlqd4X7NB1h5ieJ3IbXaY" />
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="shortcut icon" href="../../favicon-7d74ff1a.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../custom-73b7553f.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-ec82f5c9.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-3119c5f3.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="consumo-de-apis-de-llms-y-generación-estructurada"><a class="header" href="#consumo-de-apis-de-llms-y-generación-estructurada">Consumo de APIs de LLMs y generación estructurada</a></h1>
+<ul>
+<li><a href="#dónde-nos-situamos-el-mapa-de-la-ia">¿Dónde nos situamos? El mapa de la IA</a></li>
+<li><a href="#cómo-funciona-y-qué-sabe-un-llm">¿Cómo funciona y qué “sabe” un LLM?</a></li>
+<li><a href="#el-dúo-dinámico-ollama-y-llama-32-en-tu-máquina">El dúo dinámico: Ollama y Llama 3.2 en tu máquina</a></li>
+<li><a href="#es-una-conversación-real-el-envío-del-estado">¿Es una conversación real? El envío del estado</a></li>
+<li><a href="#el-reto-de-este-capítulo-de-texto-libre-a-datos-estructurados">El reto de este capítulo: de texto libre a datos estructurados</a></li>
+<li><a href="#requisitos-previos-servidor-llm-local">Requisitos previos (Servidor LLM local)</a></li>
+<li><a href="#creación-del-proyecto-y-estructura-de-directorios">Creación del proyecto y estructura de directorios</a>
+<ul>
+<li><a href="#código-completo-srcmainrs">Código completo (<code>src/main.rs</code>)</a></li>
+</ul>
+</li>
+<li><a href="#claves-técnicas-a-destacar">Claves técnicas a destacar</a></li>
+<li><a href="#cómo-ejecutarlo-y-probarlo">Cómo ejecutarlo y probarlo</a></li>
+<li><a href="#interpretación-de-los-resultados-y-comportamiento-del-modelo">Interpretación de los resultados y comportamiento del modelo</a>
+<ul>
+<li><a href="#qué-le-hemos-pedido-a-ollama">¿Qué le hemos pedido a Ollama?</a></li>
+<li><a href="#por-qué-ha-respondido-eso">¿Por qué ha respondido eso?</a></li>
+<li><a href="#qué-otros-resultados-puede-dar-si-cambias-los-datos-de-entrada">¿Qué otros resultados puede dar si cambias los datos de entrada?</a></li>
+</ul>
+</li>
+</ul>
+<p>Bienvenido al punto de encuentro entre el rendimiento de <strong>Rust</strong> y el potencial de la <strong>Inteligencia Artificial moderna</strong>. Si ya has dado tus primeros pasos programando con IA (quizás entrenando algún pequeño modelo de clasificación en Python o usando librerías clásicas), en este capítulo vamos a cambiar las reglas del juego: dejaremos de entrenar modelos desde cero para aprender a <strong>consumir modelos preentrenados</strong> mediante APIs y obligarlos a devolver datos estructurados que nuestro código en Rust pueda procesar con total seguridad.</p>
+<h2 id="dónde-nos-situamos-el-mapa-de-la-ia"><a class="header" href="#dónde-nos-situamos-el-mapa-de-la-ia">¿Dónde nos situamos? El mapa de la IA</a></h2>
+<p>Para ubicarnos rápidamente, podemos dividir la Inteligencia Artificial práctica actual en dos grandes familias según su propósito:</p>
+<ul>
+<li><strong>IA Analítica o Predictiva:</strong> Es la IA tradicional que clasifica, predice números o detecta patrones (por ejemplo, predecir el precio de una vivienda, detectar spam o reconocer dígitos escritos a mano).</li>
+<li><strong>IA Generativa (GenAI):</strong> Es la rama en la que nos centraremos aquí. En lugar de limitarse a etiquetar o predecir un dato existente, estos sistemas son capaces de <strong>crear contenido nuevo</strong> (texto, código, imágenes o audio) que no estaba explícitamente en sus datos de entrenamiento, siguiendo patrones aprendidos.</li>
+</ul>
+<p>Dentro de la IA Generativa, nosotros trabajaremos específicamente con <strong>LLMs (<em>Large Language Models</em> o Grandes Modelos de Lenguaje)</strong>, redes neuronales gigantescas especializadas en comprender y generar lenguaje humano (y código de programación).</p>
+<h2 id="cómo-funciona-y-qué-sabe-un-llm"><a class="header" href="#cómo-funciona-y-qué-sabe-un-llm">¿Cómo funciona y qué “sabe” un LLM?</a></h2>
+<p>Un LLM es, en esencia, un motor estadístico avanzado entrenado para predecir la siguiente palabra (o fragmento de palabra, llamado <em>token</em>) más probable dada una secuencia de texto previa.</p>
+<p>A diferencia de los modelos pequeños que se entrenan para una tarea única, modelos modernos como <strong>Llama 3.2</strong> son <strong>modelos fundacionales de propósito general</strong>. Han sido entrenados previamente con cantidades masivas de texto extraído de internet, libros, artículos científicos y repositorios de código. Por eso, el modelo “conoce” prácticamente cualquier tema general: sabe historia, cocina, matemáticas y cómo escribir código en Rust. No necesitamos enseñarle qué es un <em>struct</em> o un <em>JSON</em>; ya lo sabe porque formó parte de su entrenamiento base.</p>
+<h2 id="el-dúo-dinámico-ollama-y-llama-32-en-tu-máquina"><a class="header" href="#el-dúo-dinámico-ollama-y-llama-32-en-tu-máquina">El dúo dinámico: Ollama y Llama 3.2 en tu máquina</a></h2>
+<p>Habitualmente, cuando usamos herramientas como ChatGPT, nuestro programa envía una petición por internet a servidores gigantescos en la nube. Sin embargo, en este capítulo ejecutaremos todo en <strong>local</strong> (en tu propio ordenador) por tres razones clave: <strong>privacidad total</strong> (tus datos nunca salen de tu equipo), <strong>coste cero</strong> (sin pagar suscripciones ni <em>tokens</em>) y <strong>control absoluto</strong> sobre el entorno.</p>
+<p>Para lograr esto sin complicarnos con configuraciones de hardware complejas, usamos dos piezas que trabajan juntas:</p>
+<ol>
+<li><strong>El modelo (<code>llama3.2</code>):</strong> Es el “cerebro”. Es un archivo pesado que contiene millones de parámetros matemáticos (pesos) congelados tras su entrenamiento. Por sí solo, este archivo no sabe recibir peticiones de red ni hablar HTTP.</li>
+<li><strong>El servidor (<code>Ollama</code>):</strong> Es el “envoltorio” o motor de ejecución. Ollama carga el modelo <code>llama3.2</code> en la memoria de tu ordenador (RAM o GPU), gestiona los recursos de hardware y levanta un servidor web local (normalmente en <code>http://localhost:11434</code>) con una <strong>API REST</strong>.</li>
+</ol>
+<p>El flujo de comunicación completo en nuestra máquina sigue este esquema:</p>
+<pre><code class="language-text">+--------------------+     HTTP POST (JSON)      +-------------------------+
+
+|                    | ------------------------&gt; |                         |
+|  Tu App en Rust    |   (Prompt + Historial)    |     Servidor Ollama     |
+|    (reqwest)       |                           |  (localhost:11434/api)  |
+|                    | &lt;------------------------ |                         |
++--------------------+     HTTP Response (JSON)  +-------------------------+
+                                                            |   ^
+                                              Inferencia    |   | Tokens
+                                             (RAM / GPU)    v   | generados
+                                                 +-------------------------+
+
+                                                 |     Modelo llama3.2     |
+                                                 |  (Pesos preentrenados)  |
+                                                 +-------------------------+
+</code></pre>
+<p>Gracias a Ollama, nuestro programa en Rust no necesita saber nada sobre tensores ni tarjetas gráficas; simplemente usa un cliente HTTP como <strong><code>reqwest</code></strong> para enviar texto, y Ollama se encarga de pasárselo al modelo y devolvernos la respuesta.</p>
+<h2 id="es-una-conversación-real-el-envío-del-estado"><a class="header" href="#es-una-conversación-real-el-envío-del-estado">¿Es una conversación real? El envío del estado</a></h2>
+<p>Cuando interactúas con un chat de IA, da la sensación de que el modelo recuerda lo que dijiste hace cinco minutos. Sin embargo, <strong>los LLMs no tienen memoria propia (son <em>stateless</em> o sin estado)</strong>. Cada vez que le envías una petición a Ollama, el modelo parte completamente de cero.</p>
+<p>Entonces, ¿cómo mantiene el hilo? El truco está en el <strong>registro de estado (historial de mensajes)</strong> que envía nuestro programa en Rust. En cada nueva interacción, Rust le manda al servidor una lista ordenada con <strong>toda la conversación acumulada hasta ese momento</strong>, etiquetando quién dijo cada cosa mediante roles:</p>
+<ul>
+<li><strong><code>system</code> (Sistema):</strong> Instrucciones ocultas que definen el comportamiento del modelo (ej. <em>“Eres un asistente experto en Rust que solo responde en formato JSON”</em>).</li>
+<li><strong><code>user</code> (Usuario):</strong> Lo que nosotros o nuestra aplicación preguntamos.</li>
+<li><strong><code>assistant</code> (Asistente):</strong> Las respuestas que el propio modelo dio en turnos anteriores.</li>
+</ul>
+<p>El modelo lee todo ese bloque de golpe, genera la siguiente respuesta coherente con el historial y vuelve a “olvidarlo” todo hasta que Rust le envíe la lista actualizada en la siguiente petición.</p>
+<h2 id="el-reto-de-este-capítulo-de-texto-libre-a-datos-estructurados"><a class="header" href="#el-reto-de-este-capítulo-de-texto-libre-a-datos-estructurados">El reto de este capítulo: de texto libre a datos estructurados</a></h2>
+<p>Por naturaleza, un LLM es “charlatán”: si le pides los datos de un cliente, te responderá con frases amables como <em>“¡Claro! Aquí tienes los datos que pediste…”</em>. Eso es genial para un humano, pero terrible para un lenguaje fuertemente tipado como Rust.</p>
+<p>En las siguientes secciones veremos cómo construir las peticiones HTTP desde Rust utilizando <strong><code>reqwest</code></strong>, gestionar este historial de estado y, lo más importante, <strong>forzar al modelo a responder siguiendo un esquema rígido (JSON)</strong> para deserializar su respuesta directamente en nuestros propios <code>struct</code> de Rust.</p>
+<p>La forma más rápida de dotar de capacidades de razonamiento, diagnóstico o procesamiento de lenguaje natural a una aplicación en Rust es conectarla mediante HTTP con un servidor de modelos (ya sea una API en la nube o un motor local como <strong>Ollama</strong> o <strong>llama.cpp</strong>).</p>
+<p>En este capítulo construiremos un <strong>analizador inteligente de telemetría</strong> en Rust que envía un registro de estado de un servidor a un modelo de lenguaje local ejecutándose en <strong>Ollama</strong>, y obliga al modelo a responder estrictamente con un <strong>objeto JSON tipado</strong> que deserializamos directamente en una <code>struct</code> nativa de Rust mediante <strong><code>reqwest</code></strong> y <strong><code>serde_json</code></strong>.</p>
+<hr>
+<h2 id="requisitos-previos-servidor-llm-local"><a class="header" href="#requisitos-previos-servidor-llm-local">Requisitos previos (Servidor LLM local)</a></h2>
+<p>Para ejecutar este ejemplo en tu propia máquina sin depender de claves de API externas ni conexión a Internet, instala <strong>Ollama</strong> y descarga un modelo ligero como <code>llama3.2</code>:</p>
+<pre><code class="language-bash"># 1. Instalar Ollama
+sudo snap install ollama
+
+# 2. Descargar el modelo y dejar el servicio listo (escucha en el puerto 11434)
+ollama pull llama3.2
+</code></pre>
+<p><em>(Nota: Al instalar Ollama en Linux, el demonio suele quedar activo en segundo plano en <code>http://127.0.0.1:11434</code>. Si no lo estuviera, puedes arrancarlo en otra terminal con <code>ollama serve</code>).</em></p>
+<hr>
+<h2 id="creación-del-proyecto-y-estructura-de-directorios"><a class="header" href="#creación-del-proyecto-y-estructura-de-directorios">Creación del proyecto y estructura de directorios</a></h2>
+<p>Crea un nuevo proyecto binario con Cargo y añade las cuatro dependencias necesarias (<code>reqwest</code> con soporte JSON, <code>tokio</code> como <em>runtime</em> asíncrono, <code>serde</code> y <code>serde_json</code>):</p>
+<pre><code class="language-bash">cargo new analizador_llm_rust
+cd analizador_llm_rust
+
+cargo add reqwest --features json
+cargo add tokio --features full
+cargo add serde --features derive
+cargo add serde_json
+</code></pre>
+<p>La estructura de ficheros y directorios del proyecto es limpia y minimalista:</p>
+<pre><code class="language-text">analizador_llm_rust/
+├── Cargo.toml      &lt;-- Dependencias (reqwest, tokio, serde, serde_json)
+└── src/
+    └── main.rs     &lt;-- Cliente HTTP asíncrono y deserialización estructurada
+</code></pre>
+<hr>
+<h3 id="código-completo-srcmainrs"><a class="header" href="#código-completo-srcmainrs">Código completo (<code>src/main.rs</code>)</a></h3>
+<p>Sustituye el contenido de <code>src/main.rs</code> por el siguiente programa ejecutable:</p>
+<pre class="playground"><code class="language-rust">use reqwest::Client;
+use serde::{Deserialize, Serialize};
+
+// Estructura que serializamos para enviar a la API de Ollama
+#[derive(Serialize)]
+struct PeticionOllama {
+    model: String,
+    prompt: String,
+    stream: bool,
+    format: String, // Obliga al modelo a generar una salida JSON sintácticamente válida
+}
+
+// Estructura intermedia que envuelve la respuesta de Ollama
+#[derive(Deserialize)]
+struct RespuestaOllama {
+    response: String,
+}
+
+// Estructura de dominio que queremos que rellene la IA
+#[derive(Deserialize, Debug)]
+struct AnalisisTelemetria {
+    estado_general: String,
+    requiere_accion: bool,
+    recomendacion: String,
+}
+
+#[tokio::main]
+async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let cliente = Client::new();
+
+    let log_sensor = "CPU 94%, Temp 86C, 3 paquetes perdidos en interfaz eth0";
+
+    let prompt = format!(
+        "Analiza este log de servidor: '{}'. \
+         Responde SOLO con un objeto JSON válido que contenga exactamente estas tres claves: \
+         'estado_general' (string: 'NORMAL', 'ADVERTENCIA' o 'CRITICO'), \
+         'requiere_accion' (booleano: true o false), \
+         'recomendacion' (string breve en español con la acción a tomar).",
+        log_sensor
+    );
+
+    let cuerpo = PeticionOllama {
+        model: String::from("llama3.2"),
+        prompt,
+        stream: false,
+        format: String::from("json"),
+    };
+
+    println!("⏳ Enviando telemetría a Ollama para su análisis...");
+
+    // Enviamos la petición POST al endpoint local de Ollama
+    let res: RespuestaOllama = cliente
+        .post("http://127.0.0.1:11434/api/generate")
+        .json(&amp;cuerpo)
+        .send()
+        .await?
+        .error_for_status()? // Convierte errores HTTP (404, 500) en Err de Rust
+        .json()
+        .await?;
+
+    // Deserializamos el texto JSON devuelto por el modelo a nuestra struct tipada
+    let analisis: AnalisisTelemetria = serde_json::from_str(&amp;res.response)?;
+
+    println!("\n🤖 Diagnóstico estructurado de la IA:");
+    println!("   • Estado general  : {}", analisis.estado_general);
+    println!("   • Requiere acción : {}", analisis.requiere_accion);
+    println!("   • Recomendación   : {}", analisis.recomendacion);
+
+    Ok(())
+}</code></pre>
+<hr>
+<h2 id="claves-técnicas-a-destacar"><a class="header" href="#claves-técnicas-a-destacar">Claves técnicas a destacar</a></h2>
+<ul>
+<li><strong>Doble capa de deserialización:</strong> Observa que realizamos dos parseos JSON encadenados:
+<ol>
+<li>Primero, <code>.json::&lt;RespuestaOllama&gt;().await?</code> parsea la respuesta HTTP del servidor Ollama, cuyo campo <code>response</code> contiene el texto generado por el modelo como un <code>String</code> escapado.</li>
+<li>Segundo, <code>serde_json::from_str::&lt;AnalisisTelemetria&gt;(&amp;res.response)?</code> transforma ese texto interno en nuestra estructura fuerte <code>AnalisisTelemetria</code>. Si el modelo se equivocara de tipo (por ejemplo, devolviendo texto en lugar de un <code>bool</code> para <code>requiere_accion</code>), Rust lo detectará de inmediato con un error controlado en lugar de fallar silenciosamente más adelante.</li>
+</ol>
+</li>
+<li><strong>Garantía de formato (<code>format: "json"</code>):</strong> Al activar el modo JSON en Ollama (conocido como <em>constrained sampling</em>), el motor de inferencia restringe los <em>tokens</em> que el modelo puede elegir para garantizar que el resultado siempre tenga llaves, comillas y comas válidas. No obstante, sigue siendo imprescindible describir los nombres y tipos exactos de las claves dentro del <code>prompt</code>.</li>
+<li><strong>Control de errores HTTP (<code>.error_for_status()?</code>):</strong> Por defecto, <code>reqwest</code> considera exitosa una respuesta aunque el servidor devuelva un <code>404 Not Found</code> (por ejemplo, si olvidaste descargar el modelo <code>llama3.2</code>). Encadenar <code>.error_for_status()?</code> hace que cualquier código HTTP de error se propague automáticamente mediante el operador <code>?</code>.</li>
+<li><strong>Conexión con el resto de tu arquitectura:</strong> Esta misma función puede integrarse dentro del servidor <strong>Axum</strong> o el panel <strong>Slint</strong> que construiste en módulos anteriores para generar diagnósticos automáticos cada vez que un sensor supere su umbral de temperatura.</li>
+</ul>
+<hr>
+<h2 id="cómo-ejecutarlo-y-probarlo"><a class="header" href="#cómo-ejecutarlo-y-probarlo">Cómo ejecutarlo y probarlo</a></h2>
+<ol>
+<li>Asegúrate de que el servicio de Ollama está activo y tienes el modelo descargado (<code>ollama list</code> debería mostrar <code>llama3.2</code>).</li>
+<li>Ejecuta el programa desde la carpeta del proyecto:
+<pre><code class="language-bash">cargo run
+</code></pre>
+</li>
+<li>Tras unos instantes de inferencia, verás en tu terminal una salida estructurada similar a esta:
+<pre><code class="language-text">⏳ Enviando telemetría a Ollama para su análisis...
+
+🤖 Diagnóstico estructurado de la IA:
+   • Estado general  : CRITICO
+   • Requiere acción : true
+   • Recomendación   : Revisar procesos con alto consumo de CPU, verificar el sistema de refrigeración y comprobar el cableado o saturación de eth0.
+</code></pre>
+</li>
+<li><strong>Prueba adicional:</strong> Modifica la variable <code>log_sensor</code> en <code>src/main.rs</code> por <code>"CPU 12%, Temp 38C, 0 paquetes perdidos"</code> y vuelve a ejecutar <code>cargo run</code> para comprobar cómo <code>requiere_accion</code> cambia automáticamente a <code>false</code> y <code>estado_general</code> pasa a <code>"NORMAL"</code>.</li>
+</ol>
+<h2 id="interpretación-de-los-resultados-y-comportamiento-del-modelo"><a class="header" href="#interpretación-de-los-resultados-y-comportamiento-del-modelo">Interpretación de los resultados y comportamiento del modelo</a></h2>
+<p>Para entender la salida que acaba de generar nuestro programa, conviene repasar primero <strong>qué le hemos preguntado exactamente</strong> a <code>llama3.2</code> y bajo qué reglas le hemos obligado a responder.</p>
+<h3 id="qué-le-hemos-pedido-a-ollama"><a class="header" href="#qué-le-hemos-pedido-a-ollama">¿Qué le hemos pedido a Ollama?</a></h3>
+<p>En nuestro <code>prompt</code>, le entregamos un registro simulado de telemetría con tres métricas preocupantes:</p>
+<ul>
+<li><strong>CPU al 94 %</strong> (muy cerca de la saturación total).</li>
+<li><strong>Temperatura a 86 °C</strong> (umbral térmico elevado).</li>
+<li><strong>3 paquetes perdidos en <code>eth0</code></strong> (fallo intermitente en la tarjeta de red).</li>
+</ul>
+<p>Al mismo tiempo, le impusimos una restricción estricta: <strong>no responder con texto libre</strong>, sino rellenar tres campos concretos (<code>estado_general</code>, <code>requiere_accion</code> y <code>recomendacion</code>) siguiendo nuestro esquema JSON.</p>
+<h3 id="por-qué-ha-respondido-eso"><a class="header" href="#por-qué-ha-respondido-eso">¿Por qué ha respondido eso?</a></h3>
+<p>El modelo ha evaluado las tres métricas en conjunto y ha devuelto:</p>
+<pre><code class="language-text">🤖 Diagnóstico estructurado de la IA:
+   • Estado general  : ADVERTENCIA
+   • Requiere acción : true
+   • Recomendación   : Verificar la interfaz eth0 y intentar restablecer la conexión
+</code></pre>
+<ol>
+<li><strong>Clasificación (<code>ADVERTENCIA</code>):</strong> De las tres opciones que le dimos (<code>NORMAL</code>, <code>ADVERTENCIA</code> o <code>CRITICO</code>), <code>llama3.2</code> interpretó que, aunque la CPU y la temperatura son altas y hay pérdida de paquetes, el servidor sigue respondiendo y no ha colapsado por completo. <em>(Nota: Al ser modelos probabilísticos, si ejecutas el programa varias veces con los mismos datos, en alguna ocasión puede clasificarlo como <code>CRITICO</code> en lugar de <code>ADVERTENCIA</code>).</em></li>
+<li><strong>Decisión booleana (<code>true</code>):</strong> Detecta que la situación no se resolverá sola y marca <code>requiere_accion = true</code>. En una aplicación real, tu código Rust usaría este <code>bool</code> dentro de un <code>if analisis.requiere_accion</code> para disparar una alerta por Telegram, encender un ventilador o registrar una incidencia.</li>
+<li><strong>Consejo accionable:</strong> Genera una recomendación en lenguaje natural centrada en el síntoma más concreto del log (la pérdida de paquetes en <code>eth0</code>). <em>(Observa incluso el pequeño desliz gramatical “y intentar”: es una prueba clara de que el texto ha sido generado en tiempo real por el modelo local en tu CPU/GPU y no proviene de una plantilla fija).</em></li>
+</ol>
+<h3 id="qué-otros-resultados-puede-dar-si-cambias-los-datos-de-entrada"><a class="header" href="#qué-otros-resultados-puede-dar-si-cambias-los-datos-de-entrada">¿Qué otros resultados puede dar si cambias los datos de entrada?</a></h3>
+<p>La gran ventaja de este enfoque frente a las reglas tradicionales (<code>if temp &gt; 80</code>) es que <strong>el modelo entiende el contexto de cualquier texto de log</strong> sin que tengas que programar cientos de condiciones a mano:</p>
+<ul>
+<li><strong>Escenario 1: Sistema sano</strong>
+<ul>
+<li><em>Entrada:</em> <code>"CPU 14%, Temp 39C, 0 paquetes perdidos en interfaz eth0"</code></li>
+<li><em>Salida esperada:</em> <code>estado_general: "NORMAL"</code>, <code>requiere_accion: false</code>, <code>recomendacion: "El sistema opera dentro de los parámetros normales; no se requieren acciones."</code></li>
+</ul>
+</li>
+<li><strong>Escenario 2: Fallo crítico de almacenamiento o caída total</strong>
+<ul>
+<li><em>Entrada:</em> <code>"Disco /var/log al 100%, servicio PostgreSQL caído (exit code 1), Temp 98C"</code></li>
+<li><em>Salida esperada:</em> <code>estado_general: "CRITICO"</code>, <code>requiere_accion: true</code>, <code>recomendacion: "Liberar espacio urgente en /var/log, revisar refrigeración y reiniciar el servicio PostgreSQL."</code></li>
+</ul>
+</li>
+<li><strong>Escenario 3: Información ambigua o incompleta</strong>
+<ul>
+<li><em>Entrada:</em> <code>"Reinicio programado completado hace 2 minutos. Sin errores en dmesg."</code></li>
+<li><em>Salida esperada:</em> <code>estado_general: "NORMAL"</code>, <code>requiere_accion: false</code>, <code>recomendacion: "Monitorizar la estabilidad tras el reinicio; todo funciona correctamente."</code></li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Conclusión clave:</strong> Combinar <strong>Rust + <code>serde</code> + LLMs</strong> te permite tratar a una inteligencia artificial como si fuera una función tipada más de tu programa: le pasas texto desestructurado (logs, correos, alertas de sensores) y recibes a cambio una <code>struct</code> segura sobre la que tu código puede tomar decisiones deterministas.</p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../modulos/07_ia/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../modulos/07_ia/02_inferencia_onnx.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../modulos/07_ia/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../modulos/07_ia/02_inferencia_onnx.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../ventana-8dcc92d8.js"></script>
+        <script src="../../subir-0c193d4c.js"></script>
+        <script src="../../external-links-a41b30ea.js"></script>
+        <script src="../../slint-highlight-749cb1f0.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

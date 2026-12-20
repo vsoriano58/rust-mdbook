@@ -1,0 +1,882 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Interacción con la IA para dibujar con eframe - Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Descripción general del libro para buscadores -->
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="keywords" content="Rust, libro Rust español, programación Rust, TCP UDP, Tokio, eframe, egui, Slint, Raspberry Pi, OpenCV, IA">
+        <meta name="author" content="Halcón68">
+        
+        <!-- Etiquetas Open Graph (para que al compartir el enlace salga una tarjeta atractiva) -->
+        <meta property="og:title" content="Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos">
+        <meta property="og:description" content="Aprende Rust desde cero hasta proyectos reales con redes, GUI, Raspberry Pi e Inteligencia Artificial.">
+        <meta property="og:type" content="book">
+        <meta property="og:locale" content="es_ES">
+        
+        <!-- Indicar a los robots que indexen todas las páginas y sigan los enlaces -->
+        <meta name="robots" content="index, follow">
+        
+        <!-- Etiqueta de Google Search Console -->
+        <meta name="google-site-verification" content="qsoKpSAZg_8AZFBkp6OBfOFlqd4X7NB1h5ieJ3IbXaY" />
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="shortcut icon" href="../favicon-7d74ff1a.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../custom-73b7553f.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-ec82f5c9.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-3119c5f3.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="interacción-con-la-ia-para-dibujar-con-eframe"><a class="header" href="#interacción-con-la-ia-para-dibujar-con-eframe">Interacción con la IA para dibujar con eframe</a></h1>
+<ul>
+<li><a href="#dibujar-figuras-con-eframe-y-egui">Dibujar Figuras con eframe y egui</a>
+<ul>
+<li><a href="#dibujar-una-línea-segmento">Dibujar una Línea (Segmento)</a></li>
+<li><a href="#dibujar-un-rectángulo-o-cuadrado">Dibujar un Rectángulo o Cuadrado</a></li>
+<li><a href="#dibujar-un-círculo">Dibujar un Círculo</a></li>
+<li><a href="#-un-consejo-crucial-sobre-las-coordenadas-en-egui">💡 Un consejo crucial sobre las coordenadas en egui</a></li>
+<li><a href="#ejemplo-con-líneas">Ejemplo con líneas</a></li>
+</ul>
+</li>
+<li><a href="#programa-completo-por-fases">Programa completo por fases</a>
+<ul>
+<li><a href="#dibujar-círculo-recta-y-controles">Dibujar Círculo, recta y controles</a></li>
+<li><a href="#paso-2-leer-metadatos-de-un-archivo-sin-dibujar-la-imagen">Paso 2: Leer metadatos de un archivo (Sin dibujar la imagen)</a></li>
+<li><a href="#paso-3-qué-es-una-textura-y-cómo-viaja-a-la-gpu">Paso 3: ¿Qué es una textura y cómo viaja a la GPU?</a></li>
+<li><a href="#paso-4-cargar-el-jpeg-en-la-gpu">Paso 4: Cargar el JPEG en la GPU</a></li>
+<li><a href="#paso-5-el-gif-animado">Paso 5: El GIF Animado</a></li>
+</ul>
+</li>
+</ul>
+<p>Este documento es un reflejo de diversas interacciones con la IA para aprender a dibujar formas gométricas en efrae (egui). Es muy probable que encuentres cierta entropía entre los distintos apartados. La idea final es que puedas sacar factor común de las partes importantes y puedas dibujar tus figuras semejantes o diferentes a éstas.</p>
+<p>Empecemos pues.</p>
+<h2 id="dibujar-figuras-con-eframe-y-egui"><a class="header" href="#dibujar-figuras-con-eframe-y-egui">Dibujar Figuras con eframe y egui</a></h2>
+<p>Sí, con eframe y egui es sumamente fácil dibujar formas geométricas. <code>egui</code> proporciona una API muy intuitiva y directa llamada <code>Painter</code>.</p>
+<p>A diferencia de otras librerías donde tienes que configurar capas complejas, en <code>egui</code> simplemente obtienes el “pintor” desde el contexto de la interfaz <code>ui.painter()</code> y llamas al método de la forma que quieras dibujar pasando sus coordenadas.</p>
+<p>Aquí tienes porciones de código listas para usar dentro de tu función <code>update</code>:</p>
+<h3 id="dibujar-una-línea-segmento"><a class="header" href="#dibujar-una-línea-segmento">Dibujar una Línea (Segmento)</a></h3>
+<p>Para dibujar una recta necesitas dos puntos (pos2) y un trazo (Stroke) que define el grosor y el color:</p>
+<pre><code class="language-rust ignore">let painter = ui.painter();
+
+let punto_a = egui::pos2(50.0, 50.0);
+let punto_b = egui::pos2(200.0, 150.0);
+let trazo = egui::Stroke::new(2.0, egui::Color32::RED); // 2.0 píxeles de grosor, color rojo
+
+painter.line_segment([punto_a, punto_b], trazo);</code></pre>
+<h3 id="dibujar-un-rectángulo-o-cuadrado"><a class="header" href="#dibujar-un-rectángulo-o-cuadrado">Dibujar un Rectángulo o Cuadrado</a></h3>
+<p>Puedes dibujarlo relleno (<code>rect_filled</code>) o solo el borde (<code>rect_stroke</code>). Necesitas definir un rectángulo (Rect) mediante sus esquinas superior-izquierda e inferior-derecha:</p>
+<pre><code class="language-rust ignore">let painter = ui.painter();
+// Definir la caja (X_min, Y_min) hasta (X_max, Y_max)
+let caja = egui::Rect::from_min_max(
+    egui::pos2(100.0, 100.0), 
+    egui::pos2(300.0, 250.0)
+);
+
+// Rectángulo relleno (con esquinas redondeadas opcionales)
+let redondeado = 5.0; // Radio de las esquinas
+painter.rect_filled(caja, redondeado, egui::Color32::from_rgb(0, 128, 255));
+
+// Si solo quieres el contorno:
+painter.rect_stroke(caja, redondeado, egui::Stroke::new(1.5, egui::Color32::WHITE));</code></pre>
+<h3 id="dibujar-un-círculo"><a class="header" href="#dibujar-un-círculo">Dibujar un Círculo</a></h3>
+<p>Solo necesitas la posición del centro, el radio y el color/borde:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let painter = ui.painter();
+
+let centro = egui::pos2(400.0, 200.0);
+let radio = 50.0;
+
+// Círculo relleno
+painter.circle_filled(centro, radio, egui::Color32::GREEN);
+<span class="boring">}</span></code></pre>
+<h3 id="-un-consejo-crucial-sobre-las-coordenadas-en-egui"><a class="header" href="#-un-consejo-crucial-sobre-las-coordenadas-en-egui">💡 Un consejo crucial sobre las coordenadas en egui</a></h3>
+<p>Si utilizas coordenadas fijas como pos2(50.0, 50.0), estas se calcularán respecto a la esquina superior izquierda de toda la pantalla (coordenadas globales).</p>
+<p>Si lo que buscas es crear un lienzo o área de dibujo (canvas) donde dibujar formas relativas a un espacio reservado dentro de tu interfaz (por ejemplo, debajo de unos botones), la forma correcta y limpia de hacerlo es asignar un espacio primero:</p>
+<h3 id="ejemplo-con-líneas"><a class="header" href="#ejemplo-con-líneas">Ejemplo con líneas</a></h3>
+<pre><code class="language-rust ignore">ui.heading("Mi zona de dibujo");
+// 1. Reservamos un espacio en la UI de 400x300 píxeles
+let (response, painter) = ui.allocate_painter(
+    egui::vec2(400.0, 300.0), 
+    egui::Sense::hover()
+);
+
+// 2. Obtenemos el punto exacto donde empieza nuestro lienzo en la pantalla
+let origen = response.rect.min;
+
+// 3. Dibujamos de forma RELATIVA a nuestro lienzo usando 'origen'
+// ten en cuenta que pos2 + vec2 = pos2
+let punto_inicio = origen + egui::vec2(10.0, 10.0);
+let punto_fin = origen + egui::vec2(100.0, 100.0);
+
+painter.line_segment([punto_inicio, punto_fin], egui::Stroke::new(3.0, egui::Color32::LIGHT_BLUE));</code></pre>
+<h2 id="programa-completo-por-fases"><a class="header" href="#programa-completo-por-fases">Programa completo por fases</a></h2>
+<p>Es completamente normal encontrar dificultad para alguien que venga del mundo de Qt (C++) o Java (como Swing o JavaFX) que significa venir del Modo Retenido (Retained Mode). En <code>Qt</code> creas un botón (QPushButton), el sistema lo guarda en memoria, mantiene su estado, y tú respondes a “eventos” mediante slots y signals.</p>
+<p><code>egui</code> funciona en Modo Inmediato (Immediate Mode). Aquí no existen objetos persistentes para los botones o imágenes. No hay un “objeto botón” guardado en memoria. En su lugar, el código de la interfaz se ejecuta entero de arriba a abajo en cada fotograma (60 veces por segundo). La UI no “es” algo guardada, la UI se “dibuja y procesa” en tiempo real en cada ciclo de CPU/GPU.</p>
+<p>Descomponer el problema en pasos es la mejor estrategia posible. Vamos a trazar una ruta de aprendizaje paso a paso, yendo desde pintar un píxel hasta entender cómo una imagen llega a la tarjeta gráfica.</p>
+<p><strong>Paso 1</strong>: Entender el bucle del Modo Inmediato y el Pintor (Painter)</p>
+<p>El primer paso es entender cómo dibujar formas sin cargar imágenes. Olvídate de la tarjeta gráfica por ahora; piensa en <code>ui.painter()</code> como un lienzo donde das órdenes de dibujo que se ejecutan y destruyen en cada fotograma.</p>
+<p>Aquí tienes una plantilla base estructurada. Mira cómo el estado de tu aplicación (los datos) vive en tu estructura <code>MyApp</code>, pero las órdenes de dibujo ocurren inmediatamente dentro de <code>update</code>.</p>
+<h3 id="dibujar-círculo-recta-y-controles"><a class="header" href="#dibujar-círculo-recta-y-controles">Dibujar Círculo, recta y controles</a></h3>
+<p><strong>Cargo.toml</strong></p>
+<pre><code class="language-toml">[package]
+name = "eframe_circulo_recta"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.28" # Manejo nativo de ventanas Wayland y UI
+</code></pre>
+<p><strong>main.rs</strong></p>
+<pre><code class="language-rust ignore">use eframe::egui;
+
+fn main() -&gt; eframe::Result&lt;()&gt; {
+    let options = eframe::NativeOptions::default();
+    eframe::run_native(
+        "Paso 1: El Lienzo Inmediato",
+        options,
+        Box::new(|_cc| Ok(Box::new(MyApp::default()))),
+    )
+}
+
+struct MyApp {
+    // Aquí solo guardamos DATOS puros, no objetos visuales
+    color_circulo: egui::Color32,
+    grosor_linea: f32,
+}
+
+impl Default for MyApp {
+    fn default() -&gt; Self {
+        Self {
+            color_circulo: egui::Color32::GREEN,
+            grosor_linea: 2.0,
+        }
+    }
+}
+
+impl eframe::App for MyApp {
+    // Este método se ejecuta ~60 veces por segundo
+    fn update(&amp;mut self, ctx: &amp;egui::Context, _frame: &amp;mut eframe::Frame) {
+        egui::CentralPanel::default().show(ctx, |ui| {
+            ui.heading("Control de Formas Geométricas");
+
+            // 1. INTERFAZ: Cambiamos los datos puros usando deslizadores y botones
+            ui.horizontal(|ui| {
+                ui.label("Grosor de la línea:");
+                ui.add(egui::Slider::new(&amp;mut self.grosor_linea, 1.0..=10.0));
+            });
+
+            if ui.button("Cambiar Círculo a Rojo").clicked() {
+                self.color_circulo = egui::Color32::RED;
+            }
+            if ui.button("Cambiar Círculo a Verde").clicked() {
+                self.color_circulo = egui::Color32::GREEN;
+            }
+
+            ui.separator();
+
+            // 2. LIENZO: Reservamos espacio y pintamos usando los datos actuales
+            let (rectangulo_ui, painter) = ui.allocate_painter(
+                egui::vec2(400.0, 300.0),
+                egui::Sense::hover(),
+            );
+
+            // Dibujamos un fondo para nuestro lienzo
+            painter.rect_filled(rectangulo_ui.rect, 0.0, egui::Color32::from_gray(30));
+
+            // El origen de nuestras coordenadas locales
+            let origen = rectangulo_ui.rect.min;
+
+            // Dibujamos una línea usando el grosor modificado por el slider
+            let p1 = origen + egui::vec2(50.0, 50.0);
+            let p2 = origen + egui::vec2(350.0, 250.0);
+            painter.line_segment([p1, p2], egui::Stroke::new(self.grosor_linea, egui::Color32::WHITE));
+
+            // Dibujamos el círculo usando el color modificado por los botones
+            let centro = origen + egui::vec2(200.0, 150.0);
+            painter.circle_filled(centro, 40.0, self.color_circulo);
+        });
+    }
+}</code></pre>
+<p><strong>Explicación</strong></p>
+<p><strong>Mentalidad Inmediata</strong>: Si el botón “Cambiar Círculo a Rojo” es pulsado, <code>self.color_circulo</code> cambia. En el siguiente microsegundo, el método <code>update</code> vuelve a ejecutarse, llega a <code>painter.circle_filled</code> y lo dibuja rojo. No has modificado un objeto círculo; has modificado un dato y el flujo de dibujo reaccionó.</p>
+<h3 id="paso-2-leer-metadatos-de-un-archivo-sin-dibujar-la-imagen"><a class="header" href="#paso-2-leer-metadatos-de-un-archivo-sin-dibujar-la-imagen">Paso 2: Leer metadatos de un archivo (Sin dibujar la imagen)</a></h3>
+<p>Vamos a hacer lo siguiente: abrir un archivo de imagen real en el disco, decodificar sus bytes a nivel puramente lógico (CPU), extraer sus datos ocultos (dimensiones, formato) y mostrarlos en texto.</p>
+<p>Para este paso usaremos la crate estándar <code>image</code> en el Cargo.toml:</p>
+<p><strong>Cargo.toml</strong></p>
+<pre><code class="language-toml">[package]
+name = "leer_metadatos"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.28" # o la versión que uses
+image = "0.25"
+</code></pre>
+<p><strong>main.rs</strong></p>
+<pre class="playground"><code class="language-rust">use eframe::egui;
+use std::path::Path;
+
+fn main() -&gt; eframe::Result&lt;()&gt; {
+    let options = eframe::NativeOptions::default();
+    eframe::run_native(
+        "Paso 1: El Lienzo Inmediato",
+        options,
+        Box::new(|_cc| Ok(Box::new(MetadataApp::default()))),
+    )
+}
+struct MetadataApp {
+    ruta_archivo: String,
+    info_resultado: String,
+}
+
+impl Default for MetadataApp {
+    fn default() -&gt; Self {
+        Self {
+            ruta_archivo: "lena.jpeg".to_string(),
+            info_resultado: "Haz clic en 'Analizar' para leer los metadatos".to_string(),
+        }
+    }
+}
+
+impl eframe::App for MetadataApp {
+    fn update(&amp;mut self, ctx: &amp;egui::Context, _frame: &amp;mut eframe::Frame) {
+        egui::CentralPanel::default().show(ctx, |ui| {
+            ui.heading("Paso 2: Extractor de Metadatos de Imagen (Solo CPU)");
+
+            ui.horizontal(|ui| {
+                ui.label("Ruta:");
+                ui.text_edit_singleline(&amp;mut self.ruta_archivo);
+            });
+
+            if ui.button("Analizar Imagen").clicked() {
+                // Abrimos el archivo de forma segura usando la crate 'image'
+                match image::ImageReader::open(Path::new(&amp;self.ruta_archivo)) {
+                    Ok(lector) =&gt; {
+                        // Intentamos obtener solo los límites (dimensiones y formato) sin decodificar los píxeles aún
+                        match lector.into_dimensions() {
+                            Ok((ancho, alto)) =&gt; {
+                                self.info_resultado = format!(
+                                    "¡Éxito!\nAncho: {} px\nAlto: {} px\nTotal píxeles: {} MP",
+                                    ancho, alto, (ancho * alto) as f32 / 1_000_000.0
+                                );
+                            }
+                            Err(e) =&gt; self.info_resultado = format!("Error al leer dimensiones: {}", e),
+                        }
+                    }
+                    Err(e) =&gt; self.info_resultado = format!("No se pudo abrir el archivo: {}", e),
+                }
+            }
+
+            ui.separator();
+            // Mostramos los datos obtenidos
+            ui.label(&amp;self.info_resultado);
+        });
+    }
+}</code></pre>
+<p>Mentalidad Inmediata: Aquí abrimos el archivo solo cuando se hace clicked(). Los datos se guardan en un string de tu estructura y la interfaz se limita a pintar ese string fotograma tras fotograma.</p>
+<h3 id="paso-3-qué-es-una-textura-y-cómo-viaja-a-la-gpu"><a class="header" href="#paso-3-qué-es-una-textura-y-cómo-viaja-a-la-gpu">Paso 3: ¿Qué es una textura y cómo viaja a la GPU?</a></h3>
+<p>Aquí está el verdadero “salto” conceptual. Una imagen (.jpeg, .png) está comprimida. La tarjeta gráfica (GPU) no sabe qué es un JPEG. La GPU solo entiende de arrays gigantes de colores primarios (Rojo, Verde, Azul, Alfa) puestos en su propia memoria de video (VRAM).</p>
+<p>El viaje completo consta de 3 fases:</p>
+<ol>
+<li>En el disco (Archivo comprimido): lena.jpeg (ocupa poco, codificado en binario complejo).</li>
+<li>En la RAM (CPU): Decodificamos el JPEG usando la crate image. Obtenemos un array plano de bytes: [R, G, B, A, R, G, B, A…]. Esto es un mapa de bits (ColorImage en egui).</li>
+<li>En la VRAM (GPU): Le pedimos a egui que suba ese mapa de bits a la tarjeta gráfica. La GPU nos devuelve una <code>TextureHandle</code>.</li>
+</ol>
+<p>Una <code>TextureHandle</code> no es la imagen; es simplemente un recibo o un ID numérico que apunta a dónde guardó la GPU esos píxeles. ¿Mientras mantengas? vivo ese “recibo” en tu estructura MyApp, la imagen residirá en la tarjeta gráfica lista para ser pintada instantáneamente.</p>
+<p>En el próximo paso entraremos en el código de cómo gestionar esa textura (TextureHandle) y cómo acoplar el renderizado del JPEG.</p>
+<h3 id="paso-4-cargar-el-jpeg-en-la-gpu"><a class="header" href="#paso-4-cargar-el-jpeg-en-la-gpu">Paso 4: Cargar el JPEG en la GPU</a></h3>
+<p>En frameworks retenidos como <code>Qt</code>, tú creas un <code>QPixmap</code> o <code>QImage</code>, lo asignas a un <code>QLabel</code> y el framework se encarga por detrás de mantenerlo vivo. En el modo <strong>inmediato</strong> de <code>egui</code>, nosotros tenemos que encargarnos de crear la <strong>textura</strong> una sola vez (para no colapsar la tarjeta gráfica creando 60 texturas por segundo) y luego usarla en el bucle.</p>
+<p>Para lograr esto de forma limpia y entender <code>ctx.load_texture</code>, dividiremos el proceso en tres fases dentro del código.</p>
+<p><strong>Cargo.toml</strong></p>
+<pre><code class="language-toml">[package]
+name = "cargar_jpeg_cpu"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.28" # o la versión que uses
+image = "0.25"
+</code></pre>
+<p><strong>main.rs</strong></p>
+<pre class="playground"><code class="language-rust">use eframe::egui;
+use std::path::Path;
+
+fn main() -&gt; eframe::Result&lt;()&gt; {
+    let options = eframe::NativeOptions::default();
+    eframe::run_native(
+        "Paso 4: Cargar JPEG en la GPU",
+        options,
+        Box::new(|_cc| Ok(Box::new(JpegLoaderApp::default()))),
+    )
+}
+
+struct JpegLoaderApp {
+    ruta_archivo: String,
+    // El "recibo" de la GPU. Es 'Option' porque al arrancar el programa 
+    // aún no hemos cargado ninguna imagen.
+    textura_gpu: Option&lt;egui::TextureHandle&gt;,
+    mensaje_error: Option&lt;String&gt;,
+}
+
+impl Default for JpegLoaderApp {
+    fn default() -&gt; Self {
+        Self {
+            ruta_archivo: "lena.jpeg".to_string(),
+            textura_gpu: None,
+            mensaje_error: None,
+        }
+    }
+}
+
+impl eframe::App for JpegLoaderApp {
+    fn update(&amp;mut self, ctx: &amp;egui::Context, _frame: &amp;mut eframe::Frame) {
+        egui::CentralPanel::default().show(ctx, |ui| {
+            ui.heading("Paso 4: Control del Contexto de Texturas (GPU)");
+
+            // Controles de la interfaz
+            ui.horizontal(|ui| {
+                ui.label("Ruta del JPEG:");
+                ui.text_edit_singleline(&amp;mut self.ruta_archivo);
+            });
+
+            // FASE 1: El botón desencadena la decodificación y la subida a la GPU
+            if ui.button("Cargar JPEG en la Tarjeta Gráfica").clicked() {
+                match cargar_jpeg_a_color_image(&amp;self.ruta_archivo) {
+                    Ok(imagen_de_color) =&gt; {
+                        // Aquí ocurre la magia de `ctx.load_texture`
+                        // Le pasamos un nombre identificativo (para depuración),
+                        // los píxeles puros extraídos (ColorImage) y las opciones de filtrado.
+                        let recibo = ctx.load_texture(
+                            "imagen_usuario",
+                            imagen_de_color,
+                            egui::TextureOptions::LINEAR // Suaviza la imagen si cambia de tamaño
+                        );
+                        
+                        // Guardamos el recibo en nuestro estado para que la GPU no borre la textura
+                        self.textura_gpu = Some(recibo);
+                        self.mensaje_error = None;
+                    }
+                    Err(e) =&gt; {
+                        self.mensaje_error = Some(e);
+                        self.textura_gpu = None; // Si falla, limpiamos la textura anterior
+                    }
+                }
+            }
+
+            ui.separator();
+
+            // FASE 2: Mostrar errores si los hay
+            if let Some(error) = &amp;self.mensaje_error {
+                ui.colored_label(egui::Color32::RED, format!("Error: {}", error));
+            }
+
+            // FASE 3: Si el "recibo" existe en este fotograma, le ordenamos a la GPU pintarlo
+            if let Some(recibo_textura) = &amp;self.textura_gpu {
+                ui.label(format!("Textura cargada correctamente. ID: {:?}", recibo_textura.id()));
+                
+                // Pintamos la imagen usando el widget nativo de egui pasando el recibo
+                // `recibo_textura.size_vec2()` nos da el tamaño original de forma automática
+                ui.add(egui::Image::from_texture(recibo_textura));
+            } else {
+                ui.label("Ninguna textura cargada en la VRAM actualmente.");
+            }
+        });
+    }
+}
+
+// --- FUNCIÓN AUXILIAR DE CPU ---
+// Esta función hace el trabajo sucio en la RAM y la CPU: abre y decodifica el archivo.
+fn cargar_jpeg_a_color_image(ruta: &amp;str) -&gt; Result&lt;egui::ColorImage, String&gt; {
+    // 1. Abrimos el archivo
+    let lector = image::ImageReader::open(Path::new(ruta))
+        .map_err(|e| format!("No se encontró el archivo: {}", e))?;
+        
+    // 2. Decodificamos el JPEG a un mapa de bits en memoria RAM (formato RGBA estático)
+    let imagen_dinamica = lector.decode()
+        .map_err(|e| format!("Error al decodificar formato JPEG: {}", e))?;
+        
+    let buffer_rgba = imagen_dinamica.to_rgba8();
+    let dimensiones = buffer_rgba.dimensions();
+    
+    // 3. Convertimos los bytes planos de la crate 'image' al formato estructurado que pide egui
+    let pixeles_puros = buffer_rgba.as_flat_samples();
+    
+    let imagen_de_color = egui::ColorImage::from_rgba_unmultiplied(
+        [dimensiones.0 as usize, dimensiones.1 as usize],
+        pixeles_puros.as_slice(),
+    );
+    
+    Ok(imagen_de_color)
+}</code></pre>
+<p><strong>Análisis Detallado del proceso y de <code>ctx.load_texture</code></strong></p>
+<p>Intentemos desmenuzar conceptualmente lo que acaba de pasar aquí comparándolo con tu experiencia previa:</p>
+<ol>
+<li>¿Qué hace <code>cargar_jpeg_a_color_image</code>?</li>
+</ol>
+<p>Hace el trabajo clásico de CPU. Pasa el archivo <code>.jpeg</code> del disco a un <code>vector plano de bytes</code> en la memoria RAM [R,G,B,A, R,G,B,A…]. Al terminar, empaqueta esos píxeles en un objeto transitorio llamado egui::ColorImage.</p>
+<ol start="2">
+<li>¿Qué hace exactamente <code>ctx.load_texture</code>?</li>
+</ol>
+<p>Toma ese paquete ColorImage de la RAM de tu ordenador, abre un canal de comunicación directo con la tarjeta gráfica y copia todos esos píxeles en la VRAM. A partir de ese nanosegundo, los píxeles ya están físicamente dentro de la GPU.</p>
+<ol start="3">
+<li>¿Por qué devolvemos un TextureHandle?</li>
+</ol>
+<p>La GPU es un sistema independiente. <code>ctx.load_texture</code> nos devuelve un “manejador” (<code>TextureHandle</code>). Es un objeto de Rust muy inteligente que implementa un patrón llamado RAII (igual que los punteros inteligentes de C++).</p>
+<ul>
+<li>Mientras lo tengas guardado en <code>self.textura_gpu</code>, la textura se mantiene viva en la tarjeta gráfica.</li>
+<li>En el momento en que lo destruyas o lo hagas <code>None</code>, el destino de ese objeto en Rust notificará automáticamente a la GPU que libere ese espacio de memoria de video para que no haya fugas de memoria (memory leaks).</li>
+</ul>
+<ol start="4">
+<li>El Renderizado Inmediato (ui.add):</li>
+</ol>
+<p>Mira la Fase 3 en el update. El comando <code>ui.add(egui::Image::from_texture(recibo_textura))</code> no está cargando el archivo ni subiéndolo a la GPU en cada fotograma. Solo le está enviando un comando ultra-rápido a la GPU que dice: “Oye, en esta posición de la pantalla, dibuja lo que tengas guardado en el ID de textura que tengo aquí”. Esto tarda prácticamente cero microsegundos en ejecutarse, garantizando los 60 fps sin esfuerzo.</p>
+<p>Con esto ya dominas cómo enviar datos estáticos a la tarjeta gráfica. El siguiente gran reto mental es el GIF Animado (Paso 5). En un GIF no hay una textura, sino múltiples texturas (fotogramas) que tienen que alternarse en base al tiempo real.</p>
+<h3 id="paso-5-el-gif-animado"><a class="header" href="#paso-5-el-gif-animado">Paso 5: El GIF Animado</a></h3>
+<p>Aquí es donde el paradigma del Modo Inmediato te va a romper la cabeza al principio, pero luego verás que es mucho más limpio que el sistema de temporizadores (QTimer) y slots de Qt.</p>
+<p>El reto del GIF en Modo Inmediato</p>
+<p>En <code>Qt</code> <code>(Modo Retenido</code>), tú usas un <code>QMovie</code>, le das a <code>start()</code> y te olvidas. El objeto QMovie se encarga internamente de crear un hilo o un temporizador y va actualizando el componente visual de forma asíncrona.</p>
+<p>En egui (<code>Modo Inmediato</code>), el componente visual no existe de forma persistente. La interfaz se redibuja desde cero unas 60 veces por segundo. Por lo tanto, para animar un GIF tenemos que resolver dos problemas:</p>
+<ol>
+<li>
+<p><strong>La estructura de datos (CPU/GPU)</strong>: En lugar de una textura, necesitamos un listado de todas las texturas (los fotogramas) y saber cuánto tiempo debe durar cada uno en pantalla.</p>
+</li>
+<li>
+<p><strong>El Reloj del Bucle</strong>: Como update se ejecuta constantemente, necesitamos mirar el reloj del sistema en cada fotograma, calcular qué fotograma del GIF corresponde mostrar en ese preciso milisegundo y forzar a la interfaz a mantenerse despierta (solicitando un redibujo continuo) para que la animación no se congele.</p>
+</li>
+</ol>
+<p><strong>Código Completo:</strong> (El motor del GIF Animado)</p>
+<p>Para este paso, asegúrate de activar el soporte de GIFs en tu <code>Cargo.tom</code>l dentro de la dependencia de image:</p>
+<p><strong>Cargo.toml</strong></p>
+<pre><code class="language-toml">[dependencies]
+eframe = "0.28"
+image = { version = "0.25", features = ["gif"] }
+</code></pre>
+<p><strong>main.rs</strong></p>
+<pre class="playground"><code class="language-rust">use eframe::egui;
+use std::path::Path;
+use std::time::{Duration, Instant};
+
+fn main() -&gt; eframe::Result&lt;()&gt; {
+    let options = eframe::NativeOptions::default();
+    eframe::run_native(
+        "Paso 5: Motor de GIF Animado en GPU",
+        options,
+        Box::new(|_cc| Ok(Box::new(GifLoaderApp::default()))),
+    )
+}
+
+// Representa un único fotograma ya subido a la tarjeta gráfica
+struct FotogramaGif {
+    textura: egui::TextureHandle,
+    duracion: Duration,
+}
+
+struct GifLoaderApp {
+    ruta_archivo: String,
+    // La lista de todos los fotogramas cargados en la GPU
+    fotogramas: Vec&lt;FotogramaGif&gt;,
+    // Cuándo empezó a reproducirse el GIF para poder calcular el tiempo transcurrido
+    tiempo_inicio: Option&lt;Instant&gt;,
+    mensaje_error: Option&lt;String&gt;,
+}
+
+impl Default for GifLoaderApp {
+    fn default() -&gt; Self {
+        Self {
+            ruta_archivo: "animado.gif".to_string(), // Cambia por tu ruta de pruebas
+            fotogramas: Vec::new(),
+            tiempo_inicio: None,
+            mensaje_error: None,
+        }
+    }
+}
+
+impl eframe::App for GifLoaderApp {
+    fn update(&amp;mut self, ctx: &amp;egui::Context, _frame: &amp;mut eframe::Frame) {
+        egui::CentralPanel::default().show(ctx, |ui| {
+            ui.heading("Paso 5: Gestión de Tiempos y Animación (Modo Inmediato)");
+
+            // Controles de UI
+            ui.horizontal(|ui| {
+                ui.label("Ruta del GIF:");
+                ui.text_edit_singleline(&amp;mut self.ruta_archivo);
+            });
+
+            // CONTROL DE CARGA (CPU -&gt; GPU)
+            if ui.button("Cargar y Descomponer GIF").clicked() {
+                match cargar_gif_a_texturas(ctx, &amp;self.ruta_archivo) {
+                    Ok(lista_fotogramas) =&gt; {
+                        self.fotogramas = lista_fotogramas;
+                        self.tiempo_inicio = Some(Instant::now()); // Inicializamos el reloj
+                        self.mensaje_error = None;
+                    }
+                    Err(e) =&gt; {
+                        self.mensaje_error = Some(e);
+                        self.fotogramas.clear();
+                        self.tiempo_inicio = None;
+                    }
+                }
+            }
+
+            ui.separator();
+
+            if let Some(error) = &amp;self.mensaje_error {
+                ui.colored_label(egui::Color32::RED, format!("Error: {}", error));
+            }
+
+            // LÓGICA DE REPRODUCCIÓN INMEDIATA
+            if !self.fotogramas.is_empty() &amp;&amp; self.tiempo_inicio.is_some() {
+                // 1. Calcular cuánto tiempo total ha pasado desde que arrancó el GIF
+                let tiempo_transcurrido = self.tiempo_inicio.unwrap().elapsed();
+
+                // 2. Calcular la duración total de todo el bucle del GIF
+                let duracion_total: Duration = self.fotogramas.iter().map(|f| f.duracion).sum();
+
+                // 3. Aplicar el operador módulo (%) al tiempo para que el GIF vuelva a empezar (bucle infinito)
+                let tiempo_en_bucle = Duration::from_nanos(
+                    (tiempo_transcurrido.as_nanos() % duracion_total.as_nanos()) as u64
+                );
+
+                // 4. Averiguar qué fotograma corresponde al milisegundo actual
+                let mut tiempo_acumulado = Duration::ZERO;
+                let mut indice_fotograma_actual = 0;
+
+                for (i, fotograma) in self.fotogramas.iter().enumerate() {
+                    tiempo_acumulado += fotograma.duracion;
+                    if tiempo_en_bucle &lt; tiempo_acumulado {
+                        indice_fotograma_actual = i;
+                        break;
+                    }
+                }
+
+                // 5. PINTAR el fotograma seleccionado en este instante de la GPU
+                let fotograma_actual = &amp;self.fotogramas[indice_fotograma_actual];
+                ui.label(format!("Fotograma activo: {} / {}", indice_fotograma_actual + 1, self.fotogramas.len()));
+                ui.add(egui::Image::from_texture(&amp;fotograma_actual.textura));
+
+                // 6. ¡CRUCIAL PARA EL MODO INMEDIATO!
+                // Si la interfaz no recibe eventos (movimiento del ratón, clics), egui se duerme para ahorrar CPU.
+                // Con `ctx.request_repaint()`, le obligamos a ejecutar `update` inmediatamente de nuevo en el próximo fotograma.
+                ctx.request_repaint();
+
+            } else {
+                ui.label("Ningún GIF en reproducción.");
+            }
+        });
+    }
+}
+
+// --- FUNCIÓN AUXILIAR DE DECODIFICACIÓN ---
+// --- FUNCIÓN AUXILIAR DE DECODIFICACIÓN ---
+fn cargar_gif_a_texturas(ctx: &amp;egui::Context, ruta: &amp;str) -&gt; Result&lt;Vec&lt;FotogramaGif&gt;, String&gt; {
+    use image::AnimationDecoder;
+    use std::fs::File;
+    use std::io::BufReader;
+
+    let archivo = File::open(Path::new(ruta))
+        .map_err(|e| format!("No se pudo abrir el archivo: {}", e))?;
+
+    // Envolvemos el File en un BufReader para satisfacer el trait `BufRead`
+    let lector_con_buffer = BufReader::new(archivo);
+
+    // Creamos el decodificador específico para GIFs de la crate 'image'
+    let decodificador = image::codecs::gif::GifDecoder::new(lector_con_buffer)
+        .map_err(|e| format!("Error en el formato del GIF: {}", e))?;
+
+    // Extraemos todos los fotogramas lógicos (marcos)
+    let marcos = decodificador
+        .into_frames()
+        .collect_frames()
+        .map_err(|e| format!("Error al procesar los fotogramas del GIF: {}", e))?;
+
+    let mut fotogramas_gpu = Vec::new();
+
+    // Recorremos cada marco devuelto por la CPU, lo convertimos a textura y lo subimos a la GPU
+    for (indice, marco) in marcos.into_iter().enumerate() {
+        // Obtener el retraso (delay) del fotograma. Si no viene definido, ponemos 100ms por defecto.
+        let (numerador, denominador) = marco.delay().numer_denom_ms();
+        let milisegundos = (numerador as f32 / denominador as f32) as u64;
+        let duracion = Duration::from_millis(if milisegundos == 0 { 100 } else { milisegundos });
+
+        // Convertir la imagen de CPU a la estructura ColorImage de egui
+        let buffer_rgba = marco.into_buffer();
+        let dimensiones = buffer_rgba.dimensions();
+        let pixeles_puros = buffer_rgba.as_flat_samples();
+
+        let imagen_de_color = egui::ColorImage::from_rgba_unmultiplied(
+            [dimensiones.0 as usize, dimensiones.1 as usize],
+            pixeles_puros.as_slice(),
+        );
+
+        // Subida individual a la GPU utilizando el contexto
+        let nombre_textura = format!("gif_frame_{}", indice);
+        let textura = ctx.load_texture(
+            nombre_textura,
+            imagen_de_color,
+            egui::TextureOptions::LINEAR,
+        );
+
+        fotogramas_gpu.push(FotogramaGif { textura, duracion });
+    }
+
+    if fotogramas_gpu.is_empty() {
+        return Err("El archivo GIF no contiene fotogramas válidos.".to_string());
+    }
+
+    Ok(fotogramas_gpu)
+}</code></pre>
+<p><strong>Análisis de la mentalidad de este paso</strong></p>
+<ol>
+<li>¿Dónde están los eventos de tiempo?</li>
+</ol>
+<p>En Qt tendrías un temporizador disparando un evento cada equis milisegundos para cambiar de índice. En egui, calculamos el índice matemáticamente basándonos en la hora actual del sistema (<code>Instant::now()</code>). No hay variables de estado como <code>self.indice_actual</code> que se incrementen manualmente; en su lugar, el tiempo manda de forma absoluta.</p>
+<ol start="2">
+<li>El papel de ctx.request_repaint():</li>
+</ol>
+<p>Este método es la clave de las animaciones y videojuegos en egui. Si lo quitas, verás que el GIF se queda congelado en el fotograma 1. En cuanto muevas el ratón por encima de la ventana, el GIF empezará a avanzar. ¿Por qué? Porque mover el ratón genera eventos que obligan a egui a redibujar. Al llamar a <code>request_repaint()</code>, le dices al motor: “Sé que el usuario no está tocando nada, pero redibuja la pantalla de inmediato porque tengo cosas moviéndose”.</p>
+<p>Con este quinto paso hemos completado la transición conceptual: desde dibujar líneas hasta coordinar múltiples texturas en la GPU basándonos en el tiempo físico del sistema.</p>
+<p><strong>Descargate los proyectos eframe (egui) desde aqui:</strong></p>
+<p><a href="https://download-directory.github.io/?url=https://github.com/vsoriano58/codigo-rust/tree/main/tema-34" style="color: white; text-decoration: none;">⬇️ Descargar proyectos eframe</a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../monograficos/10_cliente_servidor_udp_opencv.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../bibliografia/bibliografia.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../monograficos/10_cliente_servidor_udp_opencv.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../bibliografia/bibliografia.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../ventana-8dcc92d8.js"></script>
+        <script src="../subir-0c193d4c.js"></script>
+        <script src="../external-links-a41b30ea.js"></script>
+        <script src="../slint-highlight-749cb1f0.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

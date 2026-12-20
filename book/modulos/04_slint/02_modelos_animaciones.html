@@ -1,0 +1,661 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Modelos de datos (ListView), animaciones y temas - Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Descripción general del libro para buscadores -->
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="keywords" content="Rust, libro Rust español, programación Rust, TCP UDP, Tokio, eframe, egui, Slint, Raspberry Pi, OpenCV, IA">
+        <meta name="author" content="Halcón68">
+        
+        <!-- Etiquetas Open Graph (para que al compartir el enlace salga una tarjeta atractiva) -->
+        <meta property="og:title" content="Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos">
+        <meta property="og:description" content="Aprende Rust desde cero hasta proyectos reales con redes, GUI, Raspberry Pi e Inteligencia Artificial.">
+        <meta property="og:type" content="book">
+        <meta property="og:locale" content="es_ES">
+        
+        <!-- Indicar a los robots que indexen todas las páginas y sigan los enlaces -->
+        <meta name="robots" content="index, follow">
+        
+        <!-- Etiqueta de Google Search Console -->
+        <meta name="google-site-verification" content="qsoKpSAZg_8AZFBkp6OBfOFlqd4X7NB1h5ieJ3IbXaY" />
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="shortcut icon" href="../../favicon-7d74ff1a.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../custom-73b7553f.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-ec82f5c9.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-3119c5f3.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="modelos-de-datos-listview-animaciones-y-temas-en-slint"><a class="header" href="#modelos-de-datos-listview-animaciones-y-temas-en-slint">Modelos de datos (<code>ListView</code>), animaciones y temas en Slint</a></h1>
+<p>Cuando construyes aplicaciones reales de monitorización o control en Rust, necesitas ir más allá de las etiquetas estáticas: las listas de eventos crecen dinámicamente, las barras de estado deben transicionar con suavidad y el usuario espera poder alternar entre modo claro y oscuro.</p>
+<p>En este capítulo profundizaremos en estas tres capacidades clave de Slint a través de tres proyectos completos y ejecutables.</p>
+<hr>
+<h2 id="modelos-de-datos-dinámicos-listview-y-vecmodel"><a class="header" href="#modelos-de-datos-dinámicos-listview-y-vecmodel">Modelos de datos dinámicos (<code>ListView</code> y <code>VecModel</code>)</a></h2>
+<p>Cuando trabajas con registros de eventos o listas de dispositivos conectados que cambian dinámicamente desde Rust, no puedes escribir cada fila a mano en el archivo <code>.slint</code>. Para eso existen los <strong>Modelos de Datos</strong> combinados con <strong><code>ListView</code></strong>.</p>
+<p>A diferencia de un bucle convencional, <code>ListView</code> es una <strong>lista virtualizada</strong>: aunque tu vector en Rust tenga 10.000 eventos, Slint solo crea y renderiza los elementos visuales que caben en la zona visible de la ventana, manteniendo un consumo mínimo de memoria y máxima fluidez al hacer <em>scroll</em>.</p>
+<h3 id="estructura-del-proyecto"><a class="header" href="#estructura-del-proyecto">Estructura del proyecto</a></h3>
+<pre><code class="language-bash">cargo new slint_modelos
+cd slint_modelos
+
+cargo add slint
+cargo add --build slint-build
+</code></pre>
+<p>Organiza los archivos con la siguiente estructura:</p>
+<pre><code class="language-text">slint_modelos/
+├── Cargo.toml
+├── build.rs
+├── src/
+│   └── main.rs
+└── ui/
+    └── visor_logs.slint
+</code></pre>
+<h3 id="archivo-buildrs"><a class="header" href="#archivo-buildrs">Archivo <code>build.rs</code></a></h3>
+<pre><code class="language-rust ignore">fn main() {
+    slint_build::compile("ui/visor_logs.slint").expect("Error al compilar visor_logs.slint");
+}</code></pre>
+<h3 id="archivo-de-diseño-uivisor_logsslint"><a class="header" href="#archivo-de-diseño-uivisor_logsslint">Archivo de diseño (<code>ui/visor_logs.slint</code>)</a></h3>
+<p>En el archivo <code>.slint</code>, exportamos una estructura (<code>export struct</code>) para que Rust pueda instanciarla directamente, declaramos una propiedad de tipo array <code>[RegistroEvento]</code> y añadimos un botón para probar la inserción dinámica de filas:</p>
+<pre><code class="language-slint">import { ListView, VerticalBox, Button } from "std-widgets.slint";
+
+export struct RegistroEvento {
+    hora: string,
+    mensaje: string,
+    critico: bool,
+}
+
+export component VisorLogs inherits Window {
+    title: "Visor de Logs Dinámico";
+    width: 440px;
+    height: 340px;
+    background: #161b22;
+
+    in property &lt;[RegistroEvento]&gt; eventos;
+    callback agregar-evento();
+
+    VerticalBox {
+        padding: 12px;
+        spacing: 10px;
+
+        Text {
+            text: "Historial de Eventos";
+            color: #f0f6fc;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        ListView {
+            for ev in root.eventos : Rectangle {
+                height: 32px;
+                background: ev.critico ? #4a1c1c : #22272e;
+                border-radius: 4px;
+
+                HorizontalLayout {
+                    padding-left: 8px;
+                    spacing: 10px;
+                    Text {
+                        text: "[" + ev.hora + "]";
+                        color: #8b949e;
+                        vertical-alignment: center;
+                    }
+                    Text {
+                        text: ev.mensaje;
+                        color: ev.critico ? #ff7b72 : #c9d1d9;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+        }
+
+        Button {
+            text: "➕ Simular nuevo evento";
+            clicked =&gt; {
+                root.agregar-evento();
+            }
+        }
+    }
+}
+</code></pre>
+<h3 id="código-rust-srcmainrs"><a class="header" href="#código-rust-srcmainrs">Código Rust (<code>src/main.rs</code>)</a></h3>
+<p>Desde Rust, utilizamos <strong><code>slint::VecModel</code></strong> envuelto en un <code>std::rc::Rc</code> para añadir, modificar o eliminar elementos en tiempo de ejecución; la interfaz detecta la mutación y se actualiza automáticamente:</p>
+<pre><code class="language-rust ignore">use slint::{Model, ModelRc, SharedString, VecModel};
+use std::rc::Rc;
+
+slint::include_modules!();
+
+fn main() -&gt; Result&lt;(), slint::PlatformError&gt; {
+    let ui = VisorLogs::new()?;
+
+    // 1. Creamos el modelo dinámico en Rust
+    let modelo = Rc::new(VecModel::from(vec![
+        RegistroEvento {
+            hora: SharedString::from("10:00:01"),
+            mensaje: SharedString::from("Servidor TCP iniciado"),
+            critico: false,
+        },
+        RegistroEvento {
+            hora: SharedString::from("10:02:15"),
+            mensaje: SharedString::from("Temperatura alta detectada"),
+            critico: true,
+        },
+    ]));
+
+    // 2. Conectamos el modelo con la propiedad `eventos` de Slint
+    ui.set_eventos(ModelRc::from(modelo.clone()));
+
+    // 3. Podemos añadir elementos en el arranque...
+    modelo.push(RegistroEvento {
+        hora: SharedString::from("10:05:00"),
+        mensaje: SharedString::from("Refrigeración activada"),
+        critico: false,
+    });
+
+    // 4. ...o de forma reactiva cuando el usuario pulsa un botón
+    let modelo_clonado = modelo.clone();
+    ui.on_agregar_evento(move || {
+        let total = modelo_clonado.row_count() + 1;
+        let es_critico = total % 3 == 0; // Cada tercer evento será crítico
+
+        modelo_clonado.push(RegistroEvento {
+            hora: SharedString::from(format!("10:0{}:30", total)),
+            mensaje: SharedString::from(if es_critico {
+                format!("Alerta de umbral en nodo #{}", total)
+            } else {
+                format!("Telemetría recibida #{}", total)
+            }),
+            critico: es_critico,
+        });
+    });
+
+    ui.run()
+}</code></pre>
+<h3 id="claves-técnicas-y-cómo-probarlo"><a class="header" href="#claves-técnicas-y-cómo-probarlo">Claves técnicas y cómo probarlo</a></h3>
+<ul>
+<li><strong><code>SharedString</code>:</strong> Slint utiliza su propio tipo de cadena optimizado con conteo de referencias (<code>SharedString</code>) para evitar copias innecesarias al cruzar la frontera entre Rust y la interfaz gráfica.</li>
+<li><strong><code>Rc&lt;VecModel&lt;T&gt;&gt;</code> y <code>ModelRc&lt;T&gt;</code>:</strong> Al conservar una copia de <code>Rc&lt;VecModel&gt;</code> en Rust (<code>modelo_clonado</code>) y entregar un <code>ModelRc</code> a Slint, ambos comparten el acceso al mismo vector en el hilo principal. Cada llamada a <code>modelo.push(...)</code> notifica internamente al <code>ListView</code> para que dibuje la nueva fila.</li>
+<li><strong>Prueba:</strong> Ejecuta <code>cargo run</code>. Verás los 3 eventos iniciales y, cada vez que pulses el botón <strong>“➕ Simular nuevo evento”</strong>, aparecerá una nueva fila al instante (alternando filas normales y críticas en rojo).</li>
+</ul>
+<p>La imagen del visor de logs dinámico que debes obtener al ejecutar el programa es la siguiente:</p>
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="../../imagenes/slint_02.png" alt="Ventana egui" width="480" style="mix-blend-mode: lighten;">
+</div>
+
+<hr>
+<h2 id="animaciones-suaves-con-animate"><a class="header" href="#animaciones-suaves-con-animate">Animaciones suaves con <code>animate</code></a></h2>
+<p>En Slint no necesitas calcular fotogramas ni interpolaciones matemáticas a mano como en <code>egui</code>. Animar cualquier propiedad visual (ancho, alto, posición <code>x</code>/<code>y</code>, opacidad o colores) requiere una sola declaración mediante la palabra clave <strong><code>animate</code></strong>.</p>
+<p>Cada vez que el valor de una propiedad animada cambia (ya sea por interacción del usuario o desde Rust), Slint calcula automáticamente la transición suave durante el tiempo indicado.</p>
+<h3 id="estructura-del-proyecto-1"><a class="header" href="#estructura-del-proyecto-1">Estructura del proyecto</a></h3>
+<pre><code class="language-bash">cargo new slint_animaciones
+cd slint_animaciones
+
+cargo add slint
+cargo add --build slint-build
+</code></pre>
+<pre><code class="language-text">slint_animaciones/
+├── Cargo.toml
+├── build.rs
+├── src/
+│   └── main.rs
+└── ui/
+    └── animacion.slint
+</code></pre>
+<h3 id="archivo-buildrs-1"><a class="header" href="#archivo-buildrs-1">Archivo <code>build.rs</code></a></h3>
+<pre><code class="language-rust ignore">fn main() {
+    slint_build::compile("ui/animacion.slint").expect("Error al compilar animacion.slint");
+}</code></pre>
+<h3 id="archivo-de-diseño-uianimacionslint"><a class="header" href="#archivo-de-diseño-uianimacionslint">Archivo de diseño (<code>ui/animacion.slint</code>)</a></h3>
+<p>Construiremos un medidor de carga de CPU con botones para variar el porcentaje y observar cómo tanto el ancho de la barra como su color transicionan suavemente:</p>
+<pre><code class="language-slint">import { VerticalBox, HorizontalBox, Button } from "std-widgets.slint";
+
+export component MedidorCarga inherits Window {
+    title: "Animaciones en Slint";
+    width: 380px;
+    height: 180px;
+    background: #12161b;
+
+    in-out property &lt;float&gt; nivel-carga: 0.35;
+
+    VerticalBox {
+        padding: 20px;
+        spacing: 16px;
+
+        Text {
+            text: "Carga del Sistema: " + Math.round(root.nivel-carga * 100) + "%";
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        // Contenedor fondo de la barra (300px fijos)
+        Rectangle {
+            width: 300px;
+            height: 24px;
+            background: #263238;
+            border-radius: 6px;
+
+            // Barra interior animada
+            Rectangle {
+                x: 0px;
+                width: root.nivel-carga * 300px;
+                height: 24px;
+                background: root.nivel-carga &gt; 0.8 ? #ef5350 : #66bb6a;
+                border-radius: 6px;
+
+                // Interpolación automática en 250ms al cambiar ancho o color
+                animate width, background {
+                    duration: 250ms;
+                    easing: ease-in-out;
+                }
+            }
+        }
+
+        HorizontalBox {
+            spacing: 10px;
+            Button {
+                text: "Reposo (20%)";
+                clicked =&gt; { root.nivel-carga = 0.20; }
+            }
+            Button {
+                text: "Normal (55%)";
+                clicked =&gt; { root.nivel-carga = 0.55; }
+            }
+            Button {
+                text: "Sobrecarga (95%)";
+                clicked =&gt; { root.nivel-carga = 0.95; }
+            }
+        }
+    }
+}
+</code></pre>
+<h3 id="código-rust-srcmainrs-1"><a class="header" href="#código-rust-srcmainrs-1">Código Rust (<code>src/main.rs</code>)</a></h3>
+<p>Como toda la lógica de animación reside declarativamente en <code>.slint</code>, el código de arranque en Rust es mínimo:</p>
+<pre><code class="language-rust ignore">slint::include_modules!();
+
+fn main() -&gt; Result&lt;(), slint::PlatformError&gt; {
+    let ui = MedidorCarga::new()?;
+    ui.run()
+}</code></pre>
+<h3 id="claves-técnicas-y-cómo-probarlo-1"><a class="header" href="#claves-técnicas-y-cómo-probarlo-1">Claves técnicas y cómo probarlo</a></h3>
+<ul>
+<li><strong>Curvas de aceleración (<code>easing</code>):</strong> Slint soporta curvas estándar como <code>linear</code>, <code>ease-in</code>, <code>ease-out</code> y <code>ease-in-out</code> (que acelera suavemente al principio y frena al llegar al destino, dando un aspecto natural).</li>
+<li><strong>Interpolación de colores:</strong> Al incluir <code>background</code> dentro del bloque <code>animate</code>, Slint no cambia el color de golpe al cruzar el umbral de <code>0.8</code>, sino que realiza un fundido gradual de verde (<code>#66bb6a</code>) a rojo (<code>#ef5350</code>).</li>
+<li><strong>Prueba:</strong> Ejecuta <code>cargo run</code> y alterna entre los botones <strong>“Reposo (20%)”</strong> y <strong>“Sobrecarga (95%)”</strong>. Observarás cómo la barra se estira y cambia de color progresivamente en un cuarto de segundo.</li>
+</ul>
+<p>La animación que debes obtener al ejecutar el programa tiene la siguiente base:</p>
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="../../imagenes/slint_03.png" alt="Ventana egui" width="480" style="mix-blend-mode: lighten;">
+</div>
+
+<hr>
+<h2 id="temas-y-paletas-dinámicas-global-y-palette"><a class="header" href="#temas-y-paletas-dinámicas-global-y-palette">Temas y paletas dinámicas (<code>global</code> y <code>Palette</code>)</a></h2>
+<p>Para evitar repetir códigos hexadecimales por toda la interfaz y permitir que tu aplicación cambie entre <strong>modo oscuro</strong> y <strong>modo claro</strong> con un solo clic, Slint ofrece dos herramientas fundamentales:</p>
+<ol>
+<li><strong>Los <em>Singletons</em> globales (<code>export global Tema</code>):</strong> Un bloque accesible desde cualquier archivo o componente de la aplicación que centraliza colores, tamaños de fuente y márgenes.</li>
+<li><strong>El objeto integrado <code>Palette</code>:</strong> Importado desde <code>"std-widgets.slint"</code>, permite leer o forzar el esquema de color nativo (<code>ColorScheme.dark</code> / <code>ColorScheme.light</code>) para que incluso los controles estándar (<code>Button</code>, <code>Switch</code>, <code>LineEdit</code>) cambien su aspecto automáticamente.</li>
+</ol>
+<h3 id="estructura-del-proyecto-2"><a class="header" href="#estructura-del-proyecto-2">Estructura del proyecto</a></h3>
+<pre><code class="language-bash">cargo new slint_temas
+cd slint_temas
+
+cargo add slint
+cargo add --build slint-build
+</code></pre>
+<pre><code class="language-text">slint_temas/
+├── Cargo.toml
+├── build.rs
+├── src/
+│   └── main.rs
+└── ui/
+    └── temas.slint
+</code></pre>
+<h3 id="archivo-buildrs-2"><a class="header" href="#archivo-buildrs-2">Archivo <code>build.rs</code></a></h3>
+<pre><code class="language-rust ignore">fn main() {
+    slint_build::compile("ui/temas.slint").expect("Error al compilar temas.slint");
+}</code></pre>
+<h3 id="archivo-de-diseño-uitemasslint"><a class="header" href="#archivo-de-diseño-uitemasslint">Archivo de diseño (<code>ui/temas.slint</code>)</a></h3>
+<p>Definimos un objeto global <code>Tema</code> con propiedades reactivas que dependen de <code>modo-oscuro</code>, junto con una animación suave en los colores de fondo:</p>
+<pre><code class="language-slint">import { VerticalBox, HorizontalBox, Switch, Button, Palette } from "std-widgets.slint";
+
+// 1. Singleton global con la paleta de nuestra aplicación
+export global Tema {
+    in-out property &lt;bool&gt; modo-oscuro: true;
+
+    out property &lt;color&gt; fondo-ventana: modo-oscuro ? #0d1117 : #f6f8fa;
+    out property &lt;color&gt; fondo-tarjeta: modo-oscuro ? #161b22 : #ffffff;
+    out property &lt;color&gt; borde-tarjeta: modo-oscuro ? #30363d : #d0d7de;
+    out property &lt;color&gt; texto-principal: modo-oscuro ? #f0f6fc : #1f2328;
+    out property &lt;color&gt; texto-secundario: modo-oscuro ? #8b949e : #656d76;
+    out property &lt;color&gt; acento: modo-oscuro ? #58a6ff : #0969da;
+}
+
+export component PanelTemas inherits Window {
+    title: "Gestión de Temas en Slint";
+    width: 420px;
+    height: 240px;
+    background: Tema.fondo-ventana;
+
+    // Sincronizamos el tema de los widgets estándar con nuestro global
+    init =&gt; {
+        Palette.color-scheme = Tema.modo-oscuro ? ColorScheme.dark : ColorScheme.light;
+    }
+
+    animate background { duration: 200ms; }
+
+    VerticalBox {
+        padding: 20px;
+        spacing: 16px;
+
+        HorizontalBox {
+            Text {
+                text: "Panel de Control";
+                color: Tema.texto-principal;
+                font-size: 20px;
+                font-weight: 700;
+                vertical-alignment: center;
+            }
+
+            Switch {
+                text: Tema.modo-oscuro ? "🌙 Oscuro" : "☀️ Claro";
+                checked: Tema.modo-oscuro;
+                toggled =&gt; {
+                    Tema.modo-oscuro = self.checked;
+                    Palette.color-scheme = self.checked ? ColorScheme.dark : ColorScheme.light;
+                }
+            }
+        }
+
+        // Tarjeta que consume los colores del global `Tema`
+        Rectangle {
+            background: Tema.fondo-tarjeta;
+            border-color: Tema.borde-tarjeta;
+            border-width: 1px;
+            border-radius: 8px;
+            height: 110px;
+
+            animate background, border-color { duration: 200ms; }
+
+            VerticalBox {
+                padding: 14px;
+                spacing: 6px;
+                Text {
+                    text: "Estado de la conexión";
+                    color: Tema.texto-secundario;
+                    font-size: 13px;
+                }
+                Text {
+                    text: "Enlazado al servidor central";
+                    color: Tema.acento;
+                    font-size: 16px;
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+}
+</code></pre>
+<h3 id="código-rust-srcmainrs-2"><a class="header" href="#código-rust-srcmainrs-2">Código Rust (<code>src/main.rs</code>)</a></h3>
+<p>Además de permitir cambiar el tema desde el interruptor visual, también podemos leer o modificar el estado del <em>singleton</em> <code>Tema</code> directamente desde Rust usando <code>ui.global::&lt;Tema&gt;()</code>:</p>
+<pre><code class="language-rust ignore">slint::include_modules!();
+
+fn main() -&gt; Result&lt;(), slint::PlatformError&gt; {
+    let ui = PanelTemas::new()?;
+
+    // Ejemplo: podemos consultar el estado inicial del global `Tema` desde Rust
+    let es_oscuro = ui.global::&lt;Tema&gt;().get_modo_oscuro();
+    println!("🎨 Tema inicial cargado -&gt; Modo oscuro: {}", es_oscuro);
+
+    ui.run()
+}</code></pre>
+<h3 id="claves-técnicas-y-cómo-probarlo-2"><a class="header" href="#claves-técnicas-y-cómo-probarlo-2">Claves técnicas y cómo probarlo</a></h3>
+<ul>
+<li><strong>Acceso a globales desde Rust (<code>ui.global::&lt;Tema&gt;()</code>):</strong> Al marcar el bloque como <code>export global Tema</code>, Slint genera un <em>trait</em> en Rust que te permite leer o cambiar el tema programáticamente en cualquier momento mediante <code>ui.global::&lt;Tema&gt;().set_modo_oscuro(false)</code>.</li>
+<li><strong>Sinergia entre <code>Tema</code> y <code>animate</code>:</strong> Al animar <code>background</code> y <code>border-color</code> en la ventana y en la tarjeta, el cambio entre modo claro y modo oscuro produce una transición elegante y suave en lugar de un parpadeo brusco.</li>
+<li><strong>Prueba:</strong> Ejecuta <code>cargo run</code> y pulsa el interruptor superior derecho (<strong>“🌙 Oscuro”</strong> / <strong>“☀️ Claro”</strong>). Verás cómo toda la ventana, la tarjeta, los textos y los controles nativos cambian de paleta simultáneamente y con un fundido suave de 200 milisegundos.</li>
+</ul>
+<p>La imagen de paletas dinámicas que debes obtener al ejecutar el programa es la siguiente:</p>
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="../../imagenes/slint_04.png" alt="Ventana egui" width="480" style="mix-blend-mode: lighten;">
+</div>
+
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../modulos/04_slint/01_componentes_propiedades.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../modulos/04_slint/03_integracion_tokio.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../modulos/04_slint/01_componentes_propiedades.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../modulos/04_slint/03_integracion_tokio.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../ventana-8dcc92d8.js"></script>
+        <script src="../../subir-0c193d4c.js"></script>
+        <script src="../../external-links-a41b30ea.js"></script>
+        <script src="../../slint-highlight-749cb1f0.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

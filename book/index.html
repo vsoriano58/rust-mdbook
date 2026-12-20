@@ -1,0 +1,513 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>INTRODUCCIÓN 🚀 - Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Descripción general del libro para buscadores -->
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="keywords" content="Rust, libro Rust español, programación Rust, TCP UDP, Tokio, eframe, egui, Slint, Raspberry Pi, OpenCV, IA">
+        <meta name="author" content="Halcón68">
+        
+        <!-- Etiquetas Open Graph (para que al compartir el enlace salga una tarjeta atractiva) -->
+        <meta property="og:title" content="Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos">
+        <meta property="og:description" content="Aprende Rust desde cero hasta proyectos reales con redes, GUI, Raspberry Pi e Inteligencia Artificial.">
+        <meta property="og:type" content="book">
+        <meta property="og:locale" content="es_ES">
+        
+        <!-- Indicar a los robots que indexen todas las páginas y sigan los enlaces -->
+        <meta name="robots" content="index, follow">
+        
+        <!-- Etiqueta de Google Search Console -->
+        <meta name="google-site-verification" content="qsoKpSAZg_8AZFBkp6OBfOFlqd4X7NB1h5ieJ3IbXaY" />
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="shortcut icon" href="favicon-7d74ff1a.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="custom-73b7553f.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-ec82f5c9.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-3119c5f3.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <!--
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="imagenes/logo2.png" alt="Logo IA abrazando Ubuntu y Rust - Halcón68" width="280" style="mix-blend-mode: lighten;">
+</div>
+-->
+<div class="ascii-collab-box">
+<pre class="ascii-collab">
+                 <span class="asc-w">G</span>
+                <span class="asc-c">()</span>
+               <span class="asc-c">o</span>
+         <span class="asc-r">.----</span><span class="asc-g">[ IA ]</span><span class="asc-r">----.</span>
+        <span class="asc-r">/  (  </span><span class="asc-c">o     o</span>  <span class="asc-r">)  \</span>
+       <span class="asc-r">|       ====       |</span>
+  <span class="asc-w">.----</span><span class="asc-m">+</span><span class="asc-w">-----</span><span class="asc-r">'------'</span><span class="asc-w">-----</span><span class="asc-m">+</span><span class="asc-w">---.</span>
+ <span class="asc-w">/         </span><span class="asc-g">¯\_(^_^)_/¯</span>         <span class="asc-w">\</span>
+<span class="asc-w">|       </span><span class="asc-r">_</span>                       <span class="asc-w">|</span>
+<span class="asc-w">|     </span><span class="asc-r">/   \        .------.</span>     <span class="asc-w">|</span>
+<span class="asc-w">|    </span><span class="asc-r">/  </span><span class="asc-w">*</span>  <span class="asc-r">\      /  </span><span class="asc-c">o  o</span>  <span class="asc-r">\</span>    <span class="asc-w">|</span>
+<span class="asc-w">|   </span><span class="asc-r">(   </span><span class="asc-c">o</span>   <span class="asc-r">)    |  (____)  |</span>   <span class="asc-w">|</span>
+<span class="asc-w">|    </span><span class="asc-r">\ </span><span class="asc-w">*  *</span> <span class="asc-r">/     / / \/ \ \</span>    <span class="asc-w">|</span>
+<span class="asc-w">|     </span><span class="asc-r">'---'</span>                     <span class="asc-w">|</span>
+ <span class="asc-w">\    </span><span class="asc-g">Ubuntu</span>         <span class="asc-g">Rust</span>      <span class="asc-w">/</span>
+  <span class="asc-w">'---------------------------'</span>
+</pre>
+
+<p class="ascii-caption">
+<b>Sinergia en código abierto:</b> el criterio humano y la asistencia de la IA trabajando juntos sobre el ecosistema libre de Ubuntu y Rust.
+</p>
+
+</div>
+
+<div style="margin-top: 50px;">
+  Ahora puedes acceder también a este libro desde: <a href="https://halcon68.es" style="color: green; text-decoration: none;">halcon68.es</a>
+</div>
+
+<h1 id="introducción-al-libro-sobre-rust"><a class="header" href="#introducción-al-libro-sobre-rust">Introducción al Libro sobre <code>Rust</code></a></h1>
+<p>Bienvenido a este manual práctico y progresivo sobre <strong>Rust</strong>.</p>
+<p>Aprender Rust suele tener fama de tener una curva de aprendizaje empinada al principio. Sin embargo, cuando se aborda con el orden adecuado —entendiendo el <em>porqué</em> de cada regla antes de pasar a la siguiente—, se convierte en uno de los lenguajes más gratificantes, seguros y divertidos de programar.</p>
+<p>Este libro está diseñado como un cuaderno de ruta estructurado en <strong>tres niveles progresivos</strong>, pensado para llevarte desde tu primera línea de código hasta la creación de sistemas completos en producción con redes, interfaces gráficas, hardware embebido e inteligencia artificial.</p>
+<hr>
+<p>Aprender un lenguaje como Rust requiere paciencia, curiosidad y no rendirse cuando el compilador nos corrige una y otra vez. Este libro nace del deseo de acompañarte en ese camino, con calma y paso a paso. Antes de entrar en materia, quiero compartir contigo unas líneas personales a modo de bienvenida:</p>
+<blockquote>
+<p>Las mariposas viajan en silencio cuando las dejan volar.
+Este poema lo escribí hace unos cuarenta y cinco años.</p>
+<p><em>Si algún día no ves en mis ojos la sonrisa,</em><br><em>bésame, bésame para que nazca.</em><br><em>Las briznas de libertad nunca enmohecen.</em></p>
+<p><em>Si no ves en mis labios la dulzura,</em><br><em>bésame, bésame para que nazca,</em><br><em>Los sueños no perecen.</em></p>
+<p><em>Si no ves en mi gesto la ternura,</em><br><em>bésame, bésame para que nazca.</em><br><em>Deja que los deseos caminen.</em></p>
+<p><em>Estoy contigo.</em></p>
+<p>— <em>Vicente Soriano</em></p>
+</blockquote>
+<p>Visitar <a href="https://vsoriano58.github.io/segal">Galeria Segal</a></p>
+<hr>
+<div style="margin-top: 100px;">
+  <a href="#revisados" style="color: red; text-decoration: none;">👀 Ver temas revisados</a>
+</div>
+
+<h2 id="estructura-del-libro"><a class="header" href="#estructura-del-libro">Estructura del Libro</a></h2>
+<h3 id="-nivel-1-básico"><a class="header" href="#-nivel-1-básico">🟢 Nivel 1: Básico</a></h3>
+<p>El objetivo de este bloque es que comprendas las reglas fundamentales del lenguaje y seas capaz de escribir programas que compilen sin pelearte con el compilador:</p>
+<ul>
+<li>Configuración del entorno con <strong>Rustup</strong>, <strong>Cargo</strong> y <strong>VS Code</strong>.</li>
+<li>Variables, inmutabilidad por defecto, tipos escalares y control de flujo basado en expresiones.</li>
+<li>El corazón de Rust: gestión de memoria entre <strong>Stack y Heap</strong>, <strong>Ownership</strong> y <strong>Borrowing</strong>.</li>
+<li>Estructuras de datos (<code>Vec</code>, slices, <code>String</code> vs. <code>&amp;str</code>), modelado con <code>struct</code> y <code>enum</code>, manejo seguro de errores (<code>Option</code> y <code>Result</code>), genéricos, traits e iteradores.</li>
+</ul>
+<h3 id="-nivel-2-ampliación"><a class="header" href="#-nivel-2-ampliación">🟡 Nivel 2: Ampliación</a></h3>
+<p>Una vez que dominas las bases, este nivel te prepara para escribir código <strong>idiomático, concurrente y de calidad profesional</strong>:</p>
+<ul>
+<li>Control avanzado de errores con el operador <code>?</code>, combinadores funcionales, <code>thiserror</code> y <code>anyhow</code>.</li>
+<li>Colecciones avanzadas y punteros inteligentes (<code>Box&lt;T&gt;</code>, <code>Rc&lt;T&gt;</code> y <code>RefCell&lt;T&gt;</code>).</li>
+<li>Comprensión sin estrés de los <strong>Lifetimes (<code>'a</code>)</strong> en funciones y estructuras.</li>
+<li>Arquitectura modular a escala, documentación con <code>cargo doc</code> y pruebas automatizadas.</li>
+<li><strong>Concurrencia y Asincronía:</strong> hilos nativos, canales <code>mpsc</code>, estado compartido con <code>Arc&lt;Mutex&lt;T&gt;&gt;</code> y el ecosistema <strong>Tokio</strong>.</li>
+<li>Primera toma de contacto práctica con <strong>Serde</strong>, <strong>SQLite</strong>, redes (<code>std::net</code>), <strong><code>eframe</code></strong> y <strong><code>Slint</code></strong>.</li>
+</ul>
+<h3 id="-nivel-3-módulos-especializados"><a class="header" href="#-nivel-3-módulos-especializados">🔴 Nivel 3: Módulos Especializados</a></h3>
+<p>Este bloque está dedicado íntegramente a aplicar Rust en proyectos reales de ingeniería:</p>
+<ol>
+<li><strong>Programación de Redes (TCP y UDP):</strong> Sockets asíncronos, protocolos binarios (<em>framing</em>) y telemetría de baja latencia.</li>
+<li><strong>Arquitectura de Servidores y APIs:</strong> Desarrollo de servicios web modernos y <strong>WebSockets</strong> con <strong>Axum</strong>.</li>
+<li><strong>Interfaces Gráficas Nativas con <code>eframe</code> (<code>egui</code>):</strong> Paneles, gráficas vectoriales en tiempo real y comunicación multihilo sin congelar la pantalla.</li>
+<li><strong>Interfaces Declarativas con <code>Slint</code>:</strong> Diseño moderno separado de la lógica, animaciones e integración con Tokio.</li>
+<li><strong>Hardware y Sistemas Embebidos con Raspberry Pi:</strong> Compilación cruzada hacia ARM, control de pines GPIO/PWM y buses <strong>I2C/SPI</strong> con <code>rppal</code>.</li>
+<li><strong>Visión Artificial con OpenCV:</strong> Captura de cámara, filtros, detección de objetos y <em>streaming</em> hacia interfaces gráficas.</li>
+<li><strong>Inteligencia Artificial Aplicada en Rust:</strong> Consumo de APIs de LLMs, inferencia local con <strong>ONNX Runtime (<code>ort</code>)</strong> y tensores nativos con <strong>Candle</strong>.</li>
+</ol>
+<h3 id="-nivel-4-monográficos"><a class="header" href="#-nivel-4-monográficos">🟣 Nivel 4: Monográficos</a></h3>
+<p>El último bloque está dedicado a temas estrechamente relacionados con los anteriores, pero abordados desde una perspectiva más profunda y teórica. Todo lo aprendido en los tres primeros niveles te convencerá de lo útil que resulta entender qué ocurre realmente bajo el capó.</p>
+<ol>
+<li>
+<p>Anatomía de un Binario en Ejecución: Cómo el sistema operativo carga un ejecutable en RAM y reparte tus variables entre las secciones .text, .rodata, .data, el Stack y el Heap.</p>
+</li>
+<li>
+<p><strong>El <em>Borrow Checker</em> bajo el capó (NLL y Polonius):</strong> Cómo evolucionó Rust desde los ámbitos léxicos antiguos hasta los <em>Non-Lexical Lifetimes</em> actuales usando grafos de flujo de control.</p>
+</li>
+<li>
+<p><strong>Despacho Estático vs. Dinámico (<code>Monomorphization</code> y <code>VTables</code>):</strong> Qué ocurre exactamente en el binario cuando usas genéricos (<code>fn procesar&lt;T: Trait&gt;</code>) frente a objetos rasgo (<code>&amp;dyn Trait</code> o <code>Box&lt;dyn Trait&gt;</code>), y cómo se construye una tabla virtual en memoria.</p>
+</li>
+<li>
+<p><strong>Anatomía de <code>async</code> / <code>.await</code> (Máquinas de Estado y <code>Pin&lt;P&gt;</code>):</strong> Cómo transforma el compilador una función <code>async</code> en un <code>enum</code> máquina de estados y por qué existe <code>Pin</code> para evitar que las referencias internas se invaliden en memoria.</p>
+</li>
+<li>
+<p><strong>Alineamiento de Memoria y <em>Padding</em> en Estructuras (<code>#[repr(C)]</code>):</strong> Cómo ordena Rust los campos de un <code>struct</code> para ahorrar bytes frente a C, y por qué es vital entenderlo al diseñar protocolos binarios de red TCP/UDP o comunicarse con hardware.</p>
+</li>
+</ol>
+<hr>
+<h2 id="cómo-aprovechar-este-libro"><a class="header" href="#cómo-aprovechar-este-libro">Cómo aprovechar este libro</a></h2>
+<ul>
+<li><strong>Ejecuta los ejemplos:</strong> En los capítulos básicos encontrarás bloques de código con un botón de reproducción (<strong>▶</strong>) en su esquina superior derecha. Púlsalo para compilar y ejecutar el código directamente desde el navegador.</li>
+<li><strong>Lee los mensajes del compilador:</strong> En Rust, el compilador no es un obstáculo, sino tu mejor compañero de equipo. Sus mensajes de error suelen incluir la explicación exacta del problema y cómo solucionarlo.</li>
+<li><strong>Construye los proyectos:</strong> Al final de cada bloque encontrarás un proyecto integrador que une todo lo aprendido. Escríbelo, modifícalo y experimenta con él.</li>
+</ul>
+<p>¡Abre tu editor, prepara tu terminal y disfruta del viaje por el ecosistema Rust! 🦀</p>
+<hr>
+<div id="revisados">
+<h2 id="estado-de-la-obra-y-registro-de-revisiones"><a class="header" href="#estado-de-la-obra-y-registro-de-revisiones">Estado de la obra y registro de revisiones</a></h2>
+<p>Este libro es una <strong>obra viva en constante evolución</strong>. Todos los temas cuentan ya con su estructura base, pero cada capítulo se somete a una revisión en profundidad —ampliando explicaciones técnicas y verificando cada ejemplo compilado— antes de darse por cerrado.</p>
+<ul>
+<li><strong>Todos los temas de los niveles <code>Básico</code>, <code>Ampliación</code>, <code>Especializados</code> y <code>monográficos</code> han sido revisados.</strong></li>
+</ul>
+<h2 id="reflexión-final-capitalismo-y-los-límites-del-crecimiento"><a class="header" href="#reflexión-final-capitalismo-y-los-límites-del-crecimiento">Reflexión final: Capitalismo y los límites del crecimiento</a></h2>
+<blockquote>
+<p><em>Antes de sumergirnos de lleno en el código y la arquitectura de Rust, queremos compartir una breve reflexión personal. Porque la tecnología no existe en el vacío, sino dentro de un mundo finito que nos sostiene.</em></p>
+</blockquote>
+<p>El capitalismo ha conseguido a lo largo de su historia innumerables avances en todas las ramas, pero también retrocesos, algunos de los cuales —como intentaré demostrar a continuación— lo convierten en un sistema insostenible si aspiramos a que el ser humano sobreviva en el planeta durante un periodo largo, como por ejemplo 100 años, 1.000 años o, espero, muchos más.</p>
+<p>Adam Smith estableció el principio de la <code>ley de la oferta y la demanda</code> en 1976 y desde entonces se emplea en todos los sitemas económicos del Mundo. Según esta ley se logra establecer un precio equilibrado que no se vea sesgado por las circunstancias. Hay numerosos casos que han demostrado que esta ley no puede ser universal, como por ejemplo el mercado inmobiliario que está expulsando a jóvenes y no tan jóvenes que tienen que alquilar habitaciones casi a precio de piso entero.</p>
+<p>De esta forma el capitalismo presume de no regular mientras está regulando para los ricos.</p>
+<p>Tampoco se regulan las superficies de bosque mínimas en el mundo, ni los glaciares ni los ríos. Numerosas especies animales preciosas (todas) han desaparecido porque no hay regulación. El mundo se divide entre paises ricos y paises que antes llamábamos del <code>tercer mundo</code> pero ahora podemos decir del <code>último mundo</code> o ni siquiera podemos decir paises (<code>Palestina</code>, <code>Sahara</code>).</p>
+<p>Hacer un pequeño estudio a tan largo plazo como proponemos cuando en la actualidad existen tantos seres humanos viviendo en condiciones casi inhumanas puede parecer una contradicción, pero es la humilde aportación que puedo hacer. Deseo estar equivocado, aunque me siento convencido cada vez que reparo en ello. Mi intención es solo compartir mi punto de vista y suscitar una reflexión para que personas más cualificadas valoren los datos que expongo.</p>
+<p>El cambio climático y la acumulación masiva de residuos en nuestro planeta no son más que una consecuencia directa de la naturaleza expansiva del capitalismo.</p>
+<p>Hagamos algunas cuentas aproximadas. Los cálculos que vienen a continuación fueron planteados originalmente en 2024, pero siguen siendo plenamente vigentes. El capitalismo utiliza su maquinaria para conseguir un aumento anual en torno al 2 % en el PIB (en países como España se han registrado crecimientos superiores al 3 % en años recientes, por lo que tomar un 2 % global es incluso una hipótesis prudente si aspiramos a que todo el mundo alcance el mismo ritmo de desarrollo).</p>
+<p>Dado que el PIB computa el valor de los bienes y servicios finales, un crecimiento del 2 % implica que cada año este volumen aumenta en esa proporción. Formalicemos este crecimiento para un periodo de <strong>N</strong> años respecto a un año base (tomemos 2024):</p>
+<p><strong>PIB(2024 + N) = PIB(2024) × (1,02)<sup>N</sup></strong></p>
+<p>De la fórmula se deduce que cuando <strong>N</strong> tiende a infinito, <strong>PIB(2024 + N)</strong> tiende también a infinito. Eso, de entrada, es incompatible con el hecho físico de que los recursos del planeta son finitos.</p>
+<p>La fórmula anterior no es solo una abstracción teórica. Veamos un par de casos particulares aplicando números redondos:</p>
+<ul>
+<li>Para <strong>N = 100 años</strong> ⇒ <strong>PIB(2124) ≈ PIB(2024) × 7,24</strong></li>
+<li>Para <strong>N = 1000 años</strong> ⇒ <strong>PIB(3024) ≈ PIB(2024) × 398.264.651</strong></li>
+</ul>
+<p>A la vista de los resultados podríamos afirmar, casi sin necesidad de más argumentos, que esto es imposible: no va a ocurrir. ¿De dónde van a salir los recursos materiales y energéticos para multiplicar la economía del planeta por casi 400 millones de veces? ¿O acaso estamos asumiendo que la vida humana en la Tierra no se prolongará más allá de 1.000 años? No creo que esa sea nuestra intención.</p>
+<h3 id="a-100-años-vista"><a class="header" href="#a-100-años-vista">A 100 años vista</a></h3>
+<p>Ubiquémonos más cerca, a 100 años vista. Si el PIB se multiplica aproximadamente por 7, donde ahora vemos un coche aparcado —simplificando mucho— dentro de 100 años veremos 7 coches aparcados. ¿En el mismo lugar? ¿Cómo cabrían? Donde ahora hay una fábrica, dentro de 100 años veremos o bien una fábrica 7 veces mayor, o bien 7 fábricas iguales a la primera. Y lo mismo ocurriría con las casas, las carreteras o las ciudades.</p>
+<p>Obviamente, este factor de 7 no se traduce de forma exacta e inmediata en objetos físicos: el PIB también incluye servicios intangibles y pueden surgir tecnologías que multipliquen el valor económico sin multiplicar las existencias materiales en la misma proporción. Sin embargo, una gran parte del PIB sigue ligada a bienes físicos. Quizás para multiplicar por 7 los bienes materiales no basten 100 años y hagan falta 200, pero con una tasa de crecimiento constante ese escenario se acabará alcanzando. Este cálculo nos da una idea muy clara de hacia dónde nos dirigimos.</p>
+<p>Tengamos en cuenta, además, que los aumentos del PIB se destinan en gran parte a crear nuevos puestos de trabajo para absorber el crecimiento de la población. En los últimos 100 años la población mundial se ha multiplicado por 4 (pasando de unos 2.000 millones a más de 8.000 millones de habitantes). Si mantuviéramos esa misma dinámica de crecimiento demográfico durante los próximos 100 años, estaríamos empujando el planeta hacia los 32.000 millones de habitantes, desbordando por completo la capacidad de la Tierra.</p>
+<p>Por otro lado, existen estudios demográficos que señalan que la población mundial se estabilizará antes de 100 años en torno a los 11.000 millones de habitantes. Si la población deja de crecer y se estabiliza en una cifra fija, la necesidad de expandir la economía cambia por completo: el crecimiento del PIB no tiene por qué caer necesariamente a cero, pero sí debería disminuir de forma muy notable, llegando por otra vía a la misma conclusión que arrojan nuestros cálculos.</p>
+<p>No he querido profundizar todavía en las consecuencias en cuanto a residuos producidos y contaminación medioambiental con una economía 7 veces mayor a la actual. Incluso contando con la energía de fusión —teóricamente limpia e inagotable— para impulsar ese sistema, el resultado físico de dicho proceso económico simplemente no cabría en la Tierra. ¿Multiplicar nuestra huella material por siete en uno o dos siglos?</p>
+<p>La solución no puede ser fabricar coches y más coches, porque además de contaminar, ya casi no caben los que hay. Aunque el coche eléctrico no emita gases al circular, sí contamina su sistema de producción, la extracción de minerales para sus baterías y las fuentes fósiles que aún se utilizan para generar gran parte de la electricidad que consume. La energía solar y la eólica por sí solas no bastan para sostener un crecimiento continuo. Si existiera una red de transporte público realmente eficiente —para ir a trabajar, acudir a centros de salud, de ocio o viajar entre ciudades— y solo alquiláramos un coche un día o una semana cuando fuera estrictamente necesario, reduciríamos enormemente ese impacto.</p>
+<p>A la luz de estas cifras, queda claro que un aumento anual sostenido del 2 % en el PIB no puede mantenerse de forma permanente.</p>
+<p>No soy sociólogo ni matemático, pero la única salida razonable que alcanzo a ver es estabilizar la población mundial en un número óptimo de habitantes y frenar el crecimiento continuo del PIB si queremos que la vida humana en la Tierra se prolongue lo máximo posible. Estos objetivos (estabilizar, frenar) no tienen por qué ser rígidos ni absolutos: pueden funcionar de forma oscilatoria, ajustándose según las necesidades reales para mantener una población estable y garantizar una larga vida a nuestro planeta como hogar habitable.</p>
+<p>Mi deseo es que finalice la etapa capitalista lo antes posible en todo el mundo y se instaure el verdadero comunismo, no el capitalismo de estado como en Rusia y China.</p>
+<p>Los partidos políticos solo compiten entre si y gana el que más dinero tiene y puede hacer más publicidad engañando a la gente. Eso no tiene de democracia ni la fachada.</p>
+<p>Debería haber un solo partido comunista y los que quieran ser líderes que tengan un altavoz gratuito para poder explicarse y ser elegidos. Si después de elegidos el pueblo considera que no cumplen lo prometido, que puedan ser sustituidos mediante iniciativas ciudadanas. Lo mismo para el que se postule como jefe de estado o cualquier otro cargo público.</p>
+<p>No se debe asfixiar, boicotear, bloquear, vilipendiar y amenazar militarmente a Cuba y luego decir que el comunismo no funciona. Cuba tiene la experiencia que necesitamos y la generosidad de serie como siempre ha demostrado. Estoy seguro de que nos ayudarán a pesar del desprecio con que los hemos tratado.</p>
+<p><strong>¡Basta ya de bloquear y amenazar a Cuba!</strong></p>
+<p>Lo digo por el presidente de EE.UU Donald Trump. Ya está bien, deja a Cuba y al mundo en paz.</p>
+<p>Elon Musk. ¿No dices que tienes  1,05 billones de dólares ? Podrías hacer un donativo a Cuba para que pongan sus infraestructuras a punto y puedan funcionar como país.</p>
+<p>Un gato mahulla al despertar la mañana y los camellos caminan hacia Belén.</p>
+<p>Es un buen síntoma.</p>
+<p><em>— Vicente Soriano Ocheda</em></p>
+<h2 id="un-poco-de-sexo-que-se-lleva-muy-bien-con-rust"><a class="header" href="#un-poco-de-sexo-que-se-lleva-muy-bien-con-rust">Un poco de sexo que se lleva muy bien con Rust</a></h2>
+<p>Este texto lo escribí hace unos años. Lo incorporo al libro porque estoy seguro que es para todos los públicos y no va a hacer daño a nadie.</p>
+<p>—Uy! ¿tan pronto llevas la pistola? jajaja.</p>
+<p>—La tenía preparada, por si acaso…</p>
+<p>—Quítame todo, piel con piel.</p>
+<p>—Espera, yo primero.</p>
+<p>—Me encanta rozarme contigo. Así, suave, apriéatame un poquito los pezones mmm… despacito… chúpamelos…</p>
+<p>—¿Te gusta?</p>
+<p>—Si, si. Baja un poco.</p>
+<p>—Vale, cojo la senda jajaja</p>
+<p>—Ummmm! Más abajo. Alégrame el clítoris un poquito… que bien. Uauuu! Quiero tu boca.</p>
+<p>—¡Cierra la ventana que nos ven!</p>
+<p>—Déjate de ventanas. Tranquila, iré despacito.</p>
+<p>—Uauuu ¿despacito? … sigue, sigue así…</p>
+<p>—Claro, vas a volar…</p>
+<p>—Sigue, sigue… !No te corras por favor!… mmm!… Ummm! Uauu… uau uauuuuuuuuuuu!!!… ya.</p>
+<p>—Sólo un poco más… Umm! uf … !Uf !uauuuuuuuuuuu!!!… yo también.</p>
+<p>…</p>
+<p>…</p>
+<p>…</p>
+<p>—Voy a cerrar la ventana.</p>
+<p>—¡Que bueno! ¿Dóne vas a ir ahora?</p>
+<p>—Tengo reunión de amigas para ver si vamos a la mani. ¿Y tú?</p>
+<p>—Pues tengo ensayo pero no sé si voy a ir, me has dejado… hecho polvo jajaja</p>
+<p>—Venga, no seas perezoso y ves jajaja… estrenáis en catorce dias…</p>
+<p><em>Vicente Soriano</em></p>
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="./imagenes/monitores.jpeg" alt="Mi puesto de trabajo" width="1024" style="mix-blend-mode: lighten;">
+</div>
+
+<p>Mi puesto de trabajo.</p>
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="./imagenes/huelo_daniel.png" alt="Mi abuelo Daniel" width="1024" style="mix-blend-mode: lighten;">
+</div>
+
+<p>Mi abuelo Daniel. Comunista. Fusilado en el 39 por los fascistas.</p>
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="./imagenes/halcon68.jpeg" alt="Halcón68" width="1024" style="mix-blend-mode: lighten;">
+</div>
+
+<p>Vicente Soriano. Comunista.</p>
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="./imagenes/Che_Guevara_-_Guerrillero_Heroico_by_Alberto_Korda.jpg" alt="Ghe Guevara" width="1024" style="mix-blend-mode: lighten;">
+</div>
+
+<p>Che Gevara: El revolucionario. Dio su vida y su inmensa valía para impedir lo que ahora tenemos.</p>
+<iframe width="1124" height="843" src="https://www.youtube.com/embed/04854XqcfCY" title="Queen - We Are The Champions (Official Video Remastered)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+<p>Freddie Mercury: Mi músico, cantante y actor favorito.
+Queen - We Are The Champions (Official Video Remastered)</p>
+<iframe width="1159" height="843" src="https://www.youtube.com/embed/WDGKU8oeNjM?si=tCYBEUXGlxstIZVk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+<p>Led Zeppelin: Ser una piedra y no rodar.</p>
+<iframe width="1159" height="843" src="https://www.youtube.com/embed/86LSuXi5TLU?list=RD86LSuXi5TLU" title="Hasta Siempre" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+<p>Nathalie Cardone — “Hasta siempre” <code>Comandante</code></p>
+<h2 id="hipótesis-sobre-la-condensación-energética-y-la-génesis-de-la-materia"><a class="header" href="#hipótesis-sobre-la-condensación-energética-y-la-génesis-de-la-materia">Hipótesis sobre la condensación energética y la génesis de la materia</a></h2>
+<p>En el estado primordial del espacio, la realidad física consistía exclusivamente en un continuo campo energético electromagnético no homogéneo. Lejos de comportarse como una onda plana, este campo primordial presentaba gradientes de densidad con nodos de máxima y mínima amplitud.</p>
+<p>En determinadas regiones singulares de alta densidad energética, se produjo una transición de fase mediante la cual la energía confinada <code>condensó</code>, dando origen a las primeras partículas subatómicas elementales dotadas simultáneamente de carga energética y masa en reposo.</p>
+<p>A partir de este sustrato corpuscular, la interacción electromagnética gobernó los primeros procesos de agregación, vinculando partículas de signo opuesto. Conforme los cúmulos incrementaron su densidad y escala, la interacción gravitatoria —atracción másica— adquirió relevancia dinámica, acelerando el colapso y la estructuración de sistemas complejos.</p>
+<p>Esta jerarquía de interacciones permitió la síntesis progresiva de estructuras atómicas estables, enlaces moleculares y, finalmente, los primeros sistemas biológicos unicelulares, punto en el que los mecanismos de la evolución biológica tomaron el relevo de la evolución físico-química. Bajo este marco, la materia viva no es más que una configuración altamente organizada de aquel campo energético original: somos energía estructurada y, por conservación fundamental, siempre lo seremos.</p>
+<p>— Vicente Soriano</p>
+<p>
+  <span style="color: #FF4B4B;">📌 Deu es amor </span>
+  <span style="color: #FFD700;">📌 Dios es amor </span>
+  <span style="color: #00E676;">📌 الله محبة </span>
+  <span style="color: #00B0FF;">📌 Dieu est amour </span>
+  <span style="color: #FF4081;">📌 Dīvs ir mīlesteiba </span>
+  <span style="color: #FF9100;">📌 God is love </span>
+  <span style="color: #E040FB;">📌 Dio estas amor </span>
+  <span style="color: #1DE9B6;">📌 Diosqa munakuymi </span>
+  <span style="color: #FFEA00;">. . . 📌 Tukuy kay pachapi, tukuy rimaykunapipas Diosqa munakuymi...</span>
+<p>En tot el món i amb totes les llengües <i><b>Déu és amor</b></i>.</p>
+
+<p>Un gran éxito del psicoanálisis.</p>
+<p>¡FELICIDADES!</p>
+<h1 id="gracias-a-todos-los-que-han-intervenido"><a class="header" href="#gracias-a-todos-los-que-han-intervenido">Gracias a todos los que han intervenido.</a></h1>
+<p>Esperemos saber aprovecharlo entre todos.</p>
+<p>Nos vemos.</p>
+<p>Vicent</p>
+<p style="margin:100px" ;="" align="center">----------</p>
+
+<hr>
+<h1 style="color:white">Vicent Soriano:</h1>
+
+<div class="segal">
+	
+<p class="rojo">Donal Trump, "hombre naranja", baila si quieres pero... ríndete</p>
+
+</div>
+</p>
+</div>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+                            <a rel="next prefetch" href="basico/01_entorno/index.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+                    <a rel="next prefetch" href="basico/01_entorno/index.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ventana-8dcc92d8.js"></script>
+        <script src="subir-0c193d4c.js"></script>
+        <script src="external-links-a41b30ea.js"></script>
+        <script src="slint-highlight-749cb1f0.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

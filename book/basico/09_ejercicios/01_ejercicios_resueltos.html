@@ -1,0 +1,770 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Ejercicios resueltos - Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Descripción general del libro para buscadores -->
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="keywords" content="Rust, libro Rust español, programación Rust, TCP UDP, Tokio, eframe, egui, Slint, Raspberry Pi, OpenCV, IA">
+        <meta name="author" content="Halcón68">
+        
+        <!-- Etiquetas Open Graph (para que al compartir el enlace salga una tarjeta atractiva) -->
+        <meta property="og:title" content="Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos">
+        <meta property="og:description" content="Aprende Rust desde cero hasta proyectos reales con redes, GUI, Raspberry Pi e Inteligencia Artificial.">
+        <meta property="og:type" content="book">
+        <meta property="og:locale" content="es_ES">
+        
+        <!-- Indicar a los robots que indexen todas las páginas y sigan los enlaces -->
+        <meta name="robots" content="index, follow">
+        
+        <!-- Etiqueta de Google Search Console -->
+        <meta name="google-site-verification" content="qsoKpSAZg_8AZFBkp6OBfOFlqd4X7NB1h5ieJ3IbXaY" />
+        <meta name="description" content="Curso práctico y progresivo de Rust en español: desde cero hasta redes TCP/UDP, Axum, interfaces gráficas con eframe y Slint, Raspberry Pi, OpenCV e IA.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="shortcut icon" href="../../favicon-7d74ff1a.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../custom-73b7553f.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-ec82f5c9.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-3119c5f3.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Curso Completo de Rust: Básico, Ampliación, Módulos Especializados Y Monográficos</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="ejercicios-resueltos"><a class="header" href="#ejercicios-resueltos">Ejercicios resueltos</a></h1>
+<p>Aquí tienes los ejercicios prácticos resueltos, diseñados específicamente para el Nivel Básico con explicaciones para que asimiles la materia explicada.</p>
+<h2 id="ejercicio-1-expresiones-vs-sentencias"><a class="header" href="#ejercicio-1-expresiones-vs-sentencias">Ejercicio 1: Expresiones vs. Sentencias</a></h2>
+<p><strong>Enunciado:</strong> Crea una función llamada <strong>calcular_area_rectangulo()</strong> que reciba la <em>base</em> y la <em>altura</em> del rectángulo (ambos de tipo f64) y devuelva el <em>área</em>. Aprovecha la característica de Rust de devolver el valor de la última línea como una expresión (sin usar la palabra clave return ni punto y coma). Luego, llámala desde el main.</p>
+<details>
+<summary>Ver solución</summary>
+<p><strong>Solución</strong></p>
+<pre class="playground"><code class="language-rust">fn calcular_area_rectangulo(base: f64, altura: f64) -&gt; f64 {
+    base * altura // Expresión: sin punto y coma para retornar el valor
+}
+
+fn main() {
+    let b = 5.5;
+    let a = 10.0;
+    let area = calcular_area_rectangulo(b, a);
+    println!("El área del rectángulo es: {}", area);
+}</code></pre>
+<p><strong>Explicación:</strong> Este ejercicio demuestra la diferencia fundamental entre una sentencia (que realiza una acción y termina en ;) y una expresión (que evalúa un valor). Al omitir el punto y coma en la última línea <em><code>base * altura</code></em>, Rust entiende automáticamente que ese es el valor que la función debe retornar a quien la llame.</p>
+</details>
+<hr>
+<h2 id="ejercicio-2-el-peligro-del-movimiento-move-con-strings"><a class="header" href="#ejercicio-2-el-peligro-del-movimiento-move-con-strings">Ejercicio 2: El peligro del Movimiento (Move) con Strings</a></h2>
+<p><strong>Enunciado:</strong> Intenta pasar una variable de tipo <code>String</code> a una función que simplemente imprima su contenido. Después de llamar a la función, intenta imprimir la variable de nuevo en el main. Observa el error de compilación por la regla del propietario único y arréglalo haciendo que la función reciba una referencia (préstamo) en lugar de tomar el ownership.</p>
+<details>
+<summary>Ver solución</summary>
+<p><strong>Código con error</strong></p>
+<pre class="playground"><code class="language-rust">fn imprimir_mensaje(mensaje: String) {
+    println!("El mensaje copiado es: {}", mensaje);
+}
+
+fn main() {
+    // la variable texto es propietaria del dato "Hola, Rustaceo"
+    let texto = String::from("Hola, Rustaceo");
+    
+    // Pasamos la variable texto a la función
+    // La propiedad del dato se mueve a la función
+    imprimir_mensaje(texto); 
+    
+    // ⬇️ ❌ --- error, no compilará, la variable texto ya no existe
+    println!("El texto original sigue vivo: {}", texto);
+}</code></pre>
+<p><strong>Código (Solución corregida):</strong></p>
+<pre class="playground"><code class="language-rust">fn imprimir_mensaje(mensaje: &amp;String) {
+    println!("El mensaje copiado es: {}", mensaje);
+}
+
+fn main() {
+    let texto = String::from("Hola, Rustaceo");
+    
+    // Pasamos una referencia (&amp;) para prestar el dato sin perder la propiedad
+    imprimir_mensaje(&amp;texto); 
+    
+    // Como solo lo prestamos antes, todavía podemos usarlo aquí
+    println!("El texto original sigue vivo: {}", texto);
+}
+</code></pre>
+<p><strong>Explicación:</strong> Si pasamos texto sin el ampersand (&amp;), la función <code>imprimir_mensaje()</code> se convierte en la dueña del String, destruyéndolo al terminar su ejecución. Al usar <code>&amp;String</code>, realizamos un “préstamo” (borrowing), lo que permite al main retener la propiedad del dato y seguir usándolo después.</p>
+</details>
+<hr>
+<h2 id="ejercicio-3-préstamos-mutables-mut"><a class="header" href="#ejercicio-3-préstamos-mutables-mut">Ejercicio 3: Préstamos Mutables (&amp;mut)</a></h2>
+<p><strong>Enunciado:</strong> Escribe una función llamada <em>duplicar_puntuacion()</em> que reciba una referencia mutable a un número entero (<em>&amp;mut i32</em>) e incremente su valor multiplicándolo por dos. Modifica el valor dentro de la función y muestra el resultado final desde el main.</p>
+<details>
+<summary>Ver solución</summary>
+<pre class="playground"><code class="language-rust">fn duplicar_puntuacion(puntuacion: &amp;mut i32) {
+    // Usamos el asterisco (*) para desreferenciar y modificar el valor real
+    *puntuacion *= 2;   // *puntuacion = *puntuacion * 2
+}
+
+fn main() {
+    let mut record = 150;   // La variable original DEBE ser mutable
+    
+    duplicar_puntuacion(&amp;mut record);   // Pasamos la referencia mutable
+    
+    println!("El nuevo récord es: {}", record);
+}
+</code></pre>
+<p><strong>Explicación:</strong> Para poder modificar un dato del main con una función y que la modificación sea visible desde el main, necesitamos pasar a la función una referencia o préstamo mutable (&amp;mut) del dato. Dentro de la función, utilizamos el operador de desreferenciación (<code>*</code>) para acceder directamente al valor guardado (<code>*</code>puntuacion) en la dirección de memoria apuntada por la referencia y poder modificarlo.</p>
+<p>Como pasamos un préstamo, después de la llamada a la función el dato ’record’no se destruye, podemos acceder a él e imprimirlo.</p>
+</details>
+<hr>
+<h2 id="ejercicio-4-inicialización-y-lectura-de-arrays"><a class="header" href="#ejercicio-4-inicialización-y-lectura-de-arrays">Ejercicio 4: Inicialización y Lectura de Arrays</a></h2>
+<p><strong>Enunciado:</strong> Crea un <code>array</code> de tamaño 5 que contenga las temperaturas de los últimos 5 días (valores f32). Escribe un programa que acceda e imprima la primera y la última temperatura de la lista de forma manual, y que muestre el tamaño total del array utilizando uno de sus métodos nativos.</p>
+<details>
+<summary>Ver solución</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    // Array con tamaño grabado a fuego (5 elementos)
+    let temperaturas: [f32; 5] = [18.5, 19.2, 21.0, 17.8, 16.4];
+    
+    let primera = temperaturas[0];
+
+    // [temperaturas.len() nos da la longitud
+    let ultima = temperaturas[temperaturas.len() - 1]; 
+    
+    println!("Primera temperatura: {}°C", primera);
+    println!("Última temperatura: {}°C", ultima);
+    println!("Se han registrado un total de {} días.", temperaturas.len());
+}
+</code></pre>
+<p><strong>Explicación:</strong> Los arrays en Rust tienen una longitud fija que se conoce en tiempo de compilación. En este ejercicio vemos cómo acceder a sus elementos mediante <em>índices</em> (empezando desde 0) y cómo utilizar el método nativo <em>.len()</em> para obtener dinámicamente la cantidad de elementos almacenados.</p>
+</details>
+<hr>
+<h2 id="ejercicio-5-trabajando-con-vectores-dinámicos"><a class="header" href="#ejercicio-5-trabajando-con-vectores-dinámicos">Ejercicio 5: Trabajando con Vectores Dinámicos</a></h2>
+<p><strong>Enunciado:</strong> Crea un <code>vector</code> vacío de números enteros. Añade dinámicamente los números del 10 al 30 (de 10 en 10) utilizando el método correspondiente. Finalmente, utiliza un bucle simple para recorrer el vector e imprimir cada elemento multiplicado por 100.</p>
+<details>
+<summary>Ver solución</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    // Creamos un vector mutable vacío
+    let mut puntuaciones = Vec::new();
+    
+    // Añadimos elementos dinámicamente
+    // (durante la ejecución del programaa)
+    puntuaciones.push(10);
+    puntuaciones.push(20);
+    puntuaciones.push(30);
+    
+    // Recorremos el vector con un préstamo del vector en el bucle for
+    for valor in &amp;puntuaciones {
+        println!("Valor amplificado: {}", valor * 100);
+    }
+
+    println!("El vector 'puntuaciones' sigue activo: {:?}", puntuaciones)
+}</code></pre>
+<p><strong>Explicación:</strong> A diferencia de los arrays, los vectores (<code>Vec</code>) pueden crecer o encogerse en tiempo de ejecución. El método <code>.push()</code> añade elementos al final de la colección. En el bucle <code>for</code>, usamos <code>*&amp;puntuaciones*</code> para recorrer los elementos mediante préstamos, evitando así que el bucle consuma (destruya) el vector.</p>
+<p>Como para recorrer el bucle for hemos utilizado <code>for valor in &amp;puntuaciones</code>, <code>valor</code> es una referencia y para acceder a su contenido debemos utilizar el asterisco <code>*valor</code>. Sin embargo, dentro de la instrucción <code>println!()</code> se interpreta por defecto que si escribimos valor nos referimos a su contenido. Obviamente si colocamos el asterisco también funciona.</p>
+<p>Podemos conprobar al final que el vector <code>puntuaciones</code> sigue activo y lo podemos imprimir. Utilizamos el marcador <code>{:?}</code> porque el vector es un dato compuesto y no podemos imprimirlo con <code>{}</code>.</p>
+</details>
+<hr>
+<h2 id="ejercicio-6-casting-de-tipos"><a class="header" href="#ejercicio-6-casting-de-tipos">Ejercicio 6: Casting de tipos</a></h2>
+<p><strong>Enunciado</strong>: Considera los vectores de enteros <code>let num = [10, 20, 30, 40, 50];</code> y <code>let den = [1, 2, 3, 4, 5];</code>. Calcula un vector de tipo [f32; 5] cuyo elemnto i sea el cociente entre el elemento i del vector <code>num</code> y el elemento i del vector <code>den.</code></p>
+<details>
+<summary>Ver solución</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let num = [10, 20, 30, 40, 50];
+    let den = [1, 2, 3, 4, 5];
+    
+    let mut resultados = [0f32; 5];
+    
+    for i in 0..5 {
+        resultados[i] = num[i] as f32 / den[i] as f32;
+    }
+    
+    println!("El resumtado es: {:?}", resultados)
+}</code></pre>
+<p><strong>Explicación:</strong> Inicializamos el vector <code>resultados</code> con todos sus elementos a cero y de tipo f32. Como los vectores <code>num</code> y <code>den</code> son de numeros enteros, por defecto i32, tenemos que convertirlos mediante <code>as f32</code> al realizar las divisiones para que los cocientes sean también de tipo f32.</p>
+</details>
+<hr>
+<h2 id="ejercicio-7-crea-tu-propia-struct-y-función-asociada-constructor"><a class="header" href="#ejercicio-7-crea-tu-propia-struct-y-función-asociada-constructor">Ejercicio 7: Crea tu propia Struct y Función Asociada (Constructor)</a></h2>
+<p><strong>Enunciado:</strong>  Crea una estructura llamada <strong>Dimensiones2D</strong> que contenga los campos <strong>ancho</strong> y <strong>alto</strong> (ambos f32). Implementa un bloque <code>impl</code> que contenga una función asociada llamada <code>cuadrado</code> que reciba un solo parámetro (el lado) y devuelva una instancia de la estructura donde el ancho y el alto sean iguales. Pruébalo en el main.</p>
+<details>
+<summary>Ver solución</summary>
+<pre class="playground"><code class="language-rust">struct Dimensiones2D {
+    ancho: f32,
+    alto: f32,
+}
+
+impl Dimensiones2D {
+    // Función asociada que actúa como constructor específico para cuadrados
+    fn cuadrado(lado: f32) -&gt; Dimensiones2D {
+        Dimensiones2D {
+            ancho: lado,
+            alto: lado,
+        }
+    }
+}
+
+fn main() {
+    let lienzo = Dimensiones2D::cuadrado(4.5);
+    println!("Lienzo creado: {}m de ancho por {}m de alto.", lienzo.ancho, lienzo.alto);
+}</code></pre>
+<p><strong>Explicación:</strong> Las funciones asociadas no reciben self porque no operan sobre un objeto ya existente. En este caso, funciona como un constructor alternativo muy útil cuando queremos inicializar una estructura con reglas específicas de forma limpia.</p>
+</details>
+<hr>
+<h2 id="ejercicio-8-métodos-mutables-mut-self"><a class="header" href="#ejercicio-8-métodos-mutables-mut-self">Ejercicio 8: Métodos Mutables (<code>&amp;mut self</code>)</a></h2>
+<p><strong>Enunciado:</strong> Define una estructura <code>Contador</code> que guarde un valor entero <code>u32</code>. Crea un <strong>método mutable llamado</strong> <code>incrementar</code> que sume 1 al valor interno, y otro método de lectura llamado <code>obtener_valor</code> que devuelva dicho número. Simula un par de incrementos en el main.</p>
+<details>
+<summary>Ver solución</summary>
+<pre class="playground"><code class="language-rust">struct Contador {
+    valor: u32,
+}
+
+impl Contador {
+    // Método mutable: necesita modificar el estado interno
+    fn incrementar(&amp;mut self) {
+        self.valor += 1;
+    }
+
+    // Método de lectura: solo lee el valor
+    fn obtener_valor(&amp;self) -&gt; u32 {
+        self.valor
+    }
+}
+
+fn main() {
+    // La instancia DEBE ser mutable para poder usar &amp;mut self
+    let mut mi_contador = Contador { valor: 0 };
+    
+    mi_contador.incrementar();
+    mi_contador.incrementar();
+    
+    println!("El valor del contador es: {}", mi_contador.obtener_valor());
+}</code></pre>
+<p><strong>Explicación:</strong> En Rust, si un método necesita alterar los datos que están dentro de la estructura, debe declararse explícitamente con un parámetro <code>&amp;mut self</code>. Además, cualquier variable (ej: mi_contador) que use dicho método en el main debe ser declarada obligatoriamente con la palabra clave <code>mut</code>.</p>
+</details>
+<hr>
+<h2 id="ejercicio-9-enumeraciones-con-datos-asociados"><a class="header" href="#ejercicio-9-enumeraciones-con-datos-asociados">Ejercicio 9: Enumeraciones con Datos Asociados</a></h2>
+<p><strong>Enunciado:</strong> Diseña una enumeración llamada <code>Dispositivo</code> que represente elementos de una red informática. Tendrá dos variantes: <code>Ordenador</code> (que guarda un <code>String</code> con el nombre de usuario) y <code>Router</code> (que guarda una <code>tupla</code> con 4 números <code>u8</code> para simular su dirección IP). Instancia uno de cada tipo en el main.</p>
+<details>
+<summary>Ver solución</summary>
+<pre class="playground"><code class="language-rust">enum Dispositivo {
+    Ordenador(String),
+    Router(u8, u8, u8, u8),
+}
+
+fn main() {
+    let pc_alumno = Dispositivo::Ordenador(String::from("Lucas"));
+    let router_aula = Dispositivo::Router(192, 168, 1, 1);
+    
+    println!("Dispositivos configurados en la memoria correctamente.");
+}</code></pre>
+<p><strong>Explicación:</strong> A diferencia de las enumeraciones clásicas de otros lenguajes, Rust nos permite adjuntar información heterogénea a cada variante. El tipo <code>Dispositivo</code> puede contener tanto <strong>una cadena de texto</strong> como <strong>una tupla de cuatro bytes</strong> según la variante que esté activa.</p>
+</details>
+<hr>
+<h2 id="ejercicio-10-extrayendo-datos-con-match"><a class="header" href="#ejercicio-10-extrayendo-datos-con-match">Ejercicio 10: Extrayendo Datos con <code>match</code></a></h2>
+<p><strong>Enunciado:</strong> Utilizando el enumerado <code>Dispositivo</code> del ejercicio anterior, escribe una función que <strong>reciba dicho enumerado</strong> y, mediante un <code>bloque match</code>, imprima un mensaje personalizado. Si es un ordenador, debe decir a quién pertenece; si es un router, debe mostrar su dirección IP formateada con puntos.</p>
+<details>
+<summary>Ver solución</summary>
+<pre class="playground"><code class="language-rust">enum Dispositivo {
+    Ordenador(String),
+    Router(u8, u8, u8, u8),
+}
+
+fn identificar_nodo(aparato: Dispositivo) {
+    match aparato {
+        Dispositivo::Ordenador(usuario) =&gt; {
+            println!("💻 Estación de trabajo activa. Usuario actual: {}", usuario);
+        }
+        Dispositivo::Router(a, b, c, d) =&gt; {
+            println!("🌐 Puerta de enlace detectada. IP: {}.{}.{}.{}", a, b, c, d);
+        }
+    }
+}
+
+fn main() {
+    let pc = Dispositivo::Ordenador("Juan".to_string());
+    let nodo = Dispositivo::Router(10, 0, 0, 254);
+
+    identificar_nodo(pc);
+    identificar_nodo(nodo);
+}</code></pre>
+<p><strong>Explicación:</strong> El bloque <code>match</code> no solo comprueba qué variante del enumerado se está ejecutando, sino que realiza un proceso llamado <strong>desestructuración</strong>: “abre” la variante y extrae las variables internas (usuario o los octetos a, b, c, d) para que podamos operar con ellas dentro de las llaves correspondientes.</p>
+</details>
+<hr>
+<h2 id="ejercicio-11-el-patrón-por-defecto-_-e-if-let-con-option"><a class="header" href="#ejercicio-11-el-patrón-por-defecto-_-e-if-let-con-option">Ejercicio 11: El patrón por defecto <code>_</code> e <code>if let</code> con <code>Option</code></a></h2>
+<p><strong>Enunciado:</strong> En los videojuegos, la tasa de críticos multiplica el daño. Crea una variable de tipo <em><code>Option&lt;u32&gt;</code></em> que represente el daño crítico extra. Si tiene valor (Some), imprímelo en pantalla. Si no tiene valor (None), usa un <code>bloque if let</code> para capturar de forma directa el estado y mostrar un mensaje avisando que ha sido un ataque normal.</p>
+<details>
+<summary>Ver solución</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    // 1. El jugador ha tenido mala suerte y no ha obtenido bonificador crítico
+    let daño_critico: Option&lt;u32&gt; = None;
+    
+    // Usamos 'if let' para buscar únicamente el caso de éxito (Some)
+    if let Some(bono) = daño_critico {
+        println!("🔥¡Golpe Crítico! Daño extra: +{}", bono);
+    } else {
+        // Se ejecuta esta rama
+        // El bloque else actúa como el patrón por defecto para capturar el None
+        println!("⚔️ Ataque normal. No se aplicaron multiplicadores.");
+    }
+    
+    // 2. El jugador tiene ahora buena suerte y obtiene bono crítico de 50
+    let daño_critico: Option&lt;u32&gt; = Some(50);
+    
+    // Usamos 'if let' para buscar únicamente el caso de éxito (Some)
+    if let Some(bono) = daño_critico {
+        // Se ejecuta esta rama
+        println!("🔥¡Golpe Crítico! Daño extra: +{}", bono);
+    } else {
+        // El bloque else actúa como el patrón por defecto para capturar el None
+        println!("⚔️ Ataque normal. No se aplicaron multiplicadores.");
+    }
+}
+</code></pre>
+<p><strong>Explicación:</strong> El atajo <code>if let</code> reduce enormemente las líneas de código cuando <strong>solo nos interesa reaccionar ante una variante específica de una enumeración</strong> (normalmente <code>Some</code>), relegando todas las demás opciones posibles a un <code>bloque else</code> general y opcional sin necesidad de escribir un <code>match</code> exhaustivo. Con <code>if let</code> no utilizamos el patrón por defecto <code>_</code> que queda sustituido por el bloque <code>else</code> si queremos utilizarlo.</p>
+<p>Nota: también hemos utilizado dos veces la definicion de variable <code>let daño_critico</code>. Esto se denomina en Rust <code>Shadowing</code> (sombreado) y te ahorra el  tener que inventar un nombre distinto para la variable. Muy pocos lenguajes permiten hacer este sombreado de variable.</p>
+</details>
+<hr>
+<h2 id="ejercicio-12-el-validador-de-edades-uso-avanzado-de-optiont"><a class="header" href="#ejercicio-12-el-validador-de-edades-uso-avanzado-de-optiont">Ejercicio 12: El Validador de Edades (Uso avanzado de Option<code>&lt;T&gt;</code>)</a></h2>
+<p><strong>Enunciado</strong>: Escribe una función llamada <code>obtener_edad_voto(edad: i32) -&gt; Option&lt;i32&gt;</code> que reciba la edad de una persona. Si la edad es menor de 18 años o directamente imposible (negativa o mayor a 120), debe retornar None. Si es apta para votar (18 o más), debe retornar la edad envuelta en Some. En el main, simula el caso con varios valores y muestra un mensaje amigable.</p>
+<details>
+<summary>Ver solución</summary>
+<pre class="playground"><code class="language-rust">fn obtener_edad_voto(edad: i32) -&gt; Option&lt;i32&gt; {
+    if edad &gt;= 18 &amp;&amp; edad &lt;= 120 {
+        Some(edad)
+    } else {
+        None
+    }
+}
+
+fn main() {
+    let casos_prueba = vec![16, 25, -5, 130];
+
+    for edad in casos_prueba {
+        match obtener_edad_voto(edad) {
+            Some(e) =&gt; println!("Edad {} años: ¡Voto permitido!", e),
+            None =&gt; println!("Edad {} años: Registro rechazado (Menor de edad o valor inválido).", edad),
+        }
+    }
+}</code></pre>
+<p><strong>Explicación</strong></p>
+<ul>
+<li>
+<p><strong>El tipo <code>Option</code> como filtro:</strong> El ejercicio demuestra cómo Option no solo sirve para la “ausencia” de datos, sino también para descartar activamente datos que no cumplen con las reglas de negocio (valores fuera de rango).</p>
+</li>
+<li>
+<p><strong>El uso de <code>match</code>:</strong> Te obliga a cubrir ambas variantes (Some y None) del enumerado Option, garantizando que el programa nunca intente procesar un voto procedente de una edad inválida como -5.</p>
+</li>
+</ul>
+</details>
+<hr>
+<h2 id="ejercicio-13-conversión-segura-de-temperatura-uso-de-resultt-e"><a class="header" href="#ejercicio-13-conversión-segura-de-temperatura-uso-de-resultt-e">Ejercicio 13: Conversión Segura de Temperatura (Uso de Result<code>&lt;T, E&gt;</code>)</a></h2>
+<p><strong>Enunciado:</strong> En física, el “Cero Absoluto” es la temperatura más baja posible (-273.15 °C). Crea una función <code>celsius_a_kelvin(celsius: f64) -&gt; Result&lt;f64, String&gt;</code>. Si la temperatura introducida es inferior al cero absoluto, debe devolver un error explicativo. En caso contrario, debe sumar 273.15 y devolver el valor envuelto en el Ok.</p>
+<details>
+<summary>Ver solución</summary>
+<pre class="playground"><code class="language-rust">fn celsius_a_kelvin(celsius: f64) -&gt; Result&lt;f64, String&gt; {
+    if celsius &lt; -273.15 {
+        Err(String::from("Error: La temperatura está por debajo del cero absoluto (–273.15 °C)."))
+    } else {
+        Ok(celsius + 273.15)
+    }
+}
+
+fn main() {
+    let temperaturas = vec![25.0, -300.0, 0.0];
+
+    for t in temperaturas {
+        match celsius_a_kelvin(t) {
+            Ok(k) =&gt; println!("{:.2} °C equivalen a {:.2} K", t, k),
+            Err(mensaje_error) =&gt; println!("{}", mensaje_error),
+        }
+    }
+}</code></pre>
+<p><strong>Explicación</strong></p>
+<ul>
+<li>
+<p><strong>Diferencia con Option:</strong> Aquí no usamos <code>Option</code> porque si algo falla, queremos explicar por qué ha fallado. La variante <code>Err</code> transporta un String con el motivo exacto del fallo físico.</p>
+</li>
+<li>
+<p><strong>Manejo explícito:</strong> Al procesar el vector con un match, el programa maneja con gracia el valor -300.0 imprimiendo la advertencia en lugar de romperse.</p>
+</li>
+</ul>
+</details>
+<hr>
+<h2 id="ejercicio-14-copia-de-seguridad-de-archivos-manejo-del-sistema-de-archivos-y-del-operador-"><a class="header" href="#ejercicio-14-copia-de-seguridad-de-archivos-manejo-del-sistema-de-archivos-y-del-operador-">Ejercicio 14: Copia de Seguridad de Archivos (Manejo del Sistema de Archivos y del operador <code>?</code>)</a></h2>
+<p><strong>Enunciado:</strong> Desarrolla una función llamada <code>respaldar_archivo() -&gt; std::io::Result&lt;()&gt;</code> que intente leer el contenido de un archivo llamado <code>notas.txt</code> y escribirlo íntegramente en un archivo nuevo llamado <code>notas_bak.txt.</code> Utiliza el operador <code>?</code> para propagar los errores de lectura y escritura.</p>
+<details>
+<summary>Ver solución</summary>
+<pre class="playground"><code class="language-rust">use std::fs;
+
+fn respaldar_archivo() -&gt; Result&lt;(), std::io::Error&gt; {
+    // 1. Intentamos leer el archivo origen
+    let contenido = fs::read_to_string("notas.txt")?;
+
+    // 2. Intentamos escribir en el archivo destino
+    fs::write("notas_bak.txt", contenido)?;
+
+    // 3. Si todo va bien, devolvemos la unidad que no es más
+    // que una tupla vacía envuelta en Ok
+    Ok(())
+}
+
+fn main() {
+    // Para probar el código, primero creamos un notas.txt simulado
+    let _ = fs::write("notas.txt", "Contenido importante de clase.");
+
+    match respaldar_archivo() {
+        Ok(_) =&gt; println!("¡Copia de seguridad realizada con éxito!"),
+        Err(e) =&gt; println!("Error crítico durante el respaldo: {}", e),
+    }
+}</code></pre>
+<p><strong>Explicación</strong></p>
+<p><strong>El poder de <code>?</code>:</strong> El operador <code>?</code> limpia el código. Sin <code>?</code>, necesitaríamos dos bloques <code>match</code> anidados (uno para leer y otro para escribir en el fichero), lo que haría el código muy farragoso. Con el operador <code>?</code> y el tipo adecuado en el <code>Result</code> <code>std::io::Error</code>, cualquiera de los dos errores que se produzcan se propagan al main y se tratan allí con un solo match.</p>
+<p><strong>El tipo de retorno <code>()</code>:</strong> El “tipo unidad” <code>()</code> dentro de <code>Result&lt;(), Error&gt;</code>, se utiliza para indicar que todo ha ido bien y no porque se necesite devolver un valor matemático.</p>
+</details>
+<hr>
+<h2 id="ejercicio-15-calculadora-parser-robusta-manejo-de-strings-y-entradas-numéricas"><a class="header" href="#ejercicio-15-calculadora-parser-robusta-manejo-de-strings-y-entradas-numéricas">Ejercicio 15: Calculadora Parser Robusta (Manejo de strings y entradas numéricas)</a></h2>
+<p><strong>Enunciado:</strong> Diseña un programa que reciba una cadena de texto que representa una suma simple (por ejemplo, “15+23”). El programa debe extraer ambos números, convertirlos a enteros (i32), sumarlos y mostrar el resultado. Si la cadena no tiene el formato correcto o no contiene números válidos, debe interceptar el error sin colapsar.</p>
+<details>
+<summary>Ver solución</summary>
+<pre class="playground"><code class="language-rust">fn sumar_cadena(operacion: &amp;str) -&gt; Result&lt;i32, String&gt; {
+    // Dividimos la cadena usando el carácter '+' como separador
+    let partes: Vec&lt;&amp;str&gt; = operacion.split('+').collect();
+
+    if partes.len() != 2 {
+        return Err(String::from("Formato inválido. Debe ser: número + número"));
+    }
+
+    // Intentamos parsear ambos operandos eliminando espacios en blanco adicionales
+    let num1: i32 = partes[0].trim().parse()
+        .map_err(|_| String::from("El primer operando no es un número válido."))?;
+        
+    let num2: i32 = partes[1].trim().parse()
+        .map_err(|_| String::from("El segundo operando no es un número válido."))?;
+
+    Ok(num1 + num2)
+}
+
+fn main() {
+    let pruebas = vec!["15+23", " 8 + 12 ", "10+tres", "45-5"];
+
+    for p in pruebas {
+        match sumar_cadena(p) {
+            Ok(resultado) =&gt; println!("Operación '{}' = {}", p, resultado),
+            Err(e) =&gt; println!("Error en '{}': {}", p, e),
+        }
+    }
+}</code></pre>
+<p><strong>Explicación</strong></p>
+<ul>
+<li>
+<p><strong>Robustez en Parsing:</strong> El uso de <code>.trim()</code> limpia los datos de entrada de los usuarios (quitando espacios no deseados).</p>
+</li>
+<li>
+<p>El método <code>.map_err()</code> (Opcional/Avanzado): Permite transformar el error técnico que da <code>.parse()</code> (un <code>ParseIntError</code>) en un mensaje de texto personalizado y entendible por cualquier usuario antes de usar el operador <code>?</code>.</p>
+</li>
+</ul>
+<p><em>Aclaramos esto último</em>.</p>
+<p>La función <code>.parse()</code> intenta convertir el texto en un número i32. Esto devuelve un <code>Result</code>:</p>
+<ul>
+<li>Si tiene éxito: Devuelve Ok(numero).</li>
+<li>Si falla: Devuelve Err(ParseIntError) (por ejemplo, si el texto era <code>"</code>hola<code>"</code> en lugar de <code>"</code>23<code>"</code> o similar).</li>
+<li>ParseIntError es lo que hemos llamado antes un error técnico.</li>
+</ul>
+<p>Al aplicar <code>.map_err(...)</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let num1: i32 = partes[0].trim().parse()
+  .map_err(|_| String::from("El primer operando no es un número válido."))?;
+<span class="boring">}</span></code></pre>
+<p>El error técnico es sustituido por el String que vemos a la derecha y si el operador ? actúa porque el Result dio error, lo que se transmite al main es el String, no el error técnico.</p>
+</details>
+<hr>
+<h2 id="ejercicio-16-registro-de-visitas-con-fecha-simulada-escritura-persistente"><a class="header" href="#ejercicio-16-registro-de-visitas-con-fecha-simulada-escritura-persistente">Ejercicio 16: Registro de Visitas con Fecha Simulada (Escritura persistente)</a></h2>
+<p><strong>Enunciado:</strong> Crea un programa que pida al usuario su nombre por consola y lo guarde en un archivo llamado <code>visitas.txt</code>. Cada nombre debe guardarse en una línea nueva. El archivo no debe borrarse cada vez que se abre el programa; los nuevos nombres deben añadirse al final del documento (modo append).</p>
+<details>
+<summary>Ver solución</summary>
+<pre class="playground"><code class="language-rust">use std::fs::OpenOptions;
+use std::io::{self, Write};
+
+fn registrar_usuario(nombre: &amp;str) -&gt; io::Result&lt;()&gt; {
+    // Abrimos el archivo permitiendo la escritura y forzando el añadido al final (append)
+    let mut archivo = OpenOptions::new()
+        .write(true)
+        .append(true)
+        .create(true) // Si no existe, lo crea automáticamente
+        .open("visitas.txt")?;
+
+    // Escribimos el nombre seguido de un salto de línea
+    writeln!(archivo, "Usuario: {}", nombre)?;
+    Ok(())
+}
+
+fn main() {
+    println!("Por favor, introduce tu nombre de estudiante:");
+    
+    let mut entrada = String::new();
+    io::stdin().read_line(&amp;mut entrada).expect("Error al leer de la consola");
+    let nombre_limpio = entrada.trim();
+
+    if nombre_limpio.is_empty() {
+        println!("No has introducido ningún nombre.");
+        return;
+    }
+
+    match registrar_usuario(nombre_limpio) {
+        Ok(_) =&gt; println!("¡Tu visita ha sido registrada en 'visitas.txt'!"),
+        Err(e) =&gt; println!("No se pudo acceder al registro: {}", e),
+    }
+}</code></pre>
+<p><strong>Explicación</strong></p>
+<ul>
+<li>
+<p><strong>Diferencia</strong> entre <code>File::create</code> y <code>OpenOptions</code>: Es crucial entender que <code>File::create</code> “machaca” (sobrescribe) el archivo desde cero. Para logs, agendas o bases de datos orientadas a registros, se necesita usar <code>OpenOptions</code> con la propiedad <code>.append(true)</code>.</p>
+</li>
+<li>
+<p>Hemos usado el patrón constructor (<code>Builder Pattern</code>) de <code>OpenOptions</code> para configurar el acceso al archivo:</p>
+</li>
+<li>
+<p><code>.write(true)</code> -&gt; Habilita permisos de escritura.</p>
+</li>
+<li>
+<p><code>.append(true)</code> -&gt; Posiciona el puntero al final del archivo para no sobrescribir lo existente.</p>
+</li>
+<li>
+<p><code>.create(true)</code> -&gt; Si el archivo ‘visitas.txt’ no existe, el sistema operativo lo creará automáticamente.</p>
+</li>
+<li>
+<p><strong>Interactividad básica:</strong> Conecta los conceptos del sistema de archivos con la entrada estándar (stdin).</p>
+</li>
+</ul>
+</details>
+<hr>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../basico/08_ecosistema/05_proyecto_final.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../basico/09_ejercicios/02_ejercicios_propuestos.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../basico/08_ecosistema/05_proyecto_final.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../basico/09_ejercicios/02_ejercicios_propuestos.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../ventana-8dcc92d8.js"></script>
+        <script src="../../subir-0c193d4c.js"></script>
+        <script src="../../external-links-a41b30ea.js"></script>
+        <script src="../../slint-highlight-749cb1f0.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
