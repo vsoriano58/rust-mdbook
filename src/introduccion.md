@@ -35,7 +35,7 @@
 
 ---
 
-Antes de empezar a desglosar los contenidos del libro de Rust, veamos como los propietarios de las 10 mayores fortunas del mudo podrían contribuir a la reconstrucción de Cuba y simultáneamente producir un enorme impacto huminatrio en vfavor de las personas más desfavorecidas.
+Antes de empezar a desglosar los contenidos del libro de Rust, veamos como los propietarios de las 10 mayores fortunas del mudo podrían contribuir a la reconstrucción de Cuba y simultáneamente producir un enorme impacto huminatrio en favor de las personas más desfavorecidas.
 
 A continuación redacto la justificación de porqué estas diez personas deberían emprender el mayor proyecto de amor de todos los tiempos. Les paso un texto generado por Gemini, la *IA* de Google.
 
@@ -93,13 +93,15 @@ Si se transfiriera el capital restante (**~$2,386 billones de dólares**) a las 
 * **Liquidez del patrimonio:** Estas fortunas no están en dinero en efectivo, sino en acciones de empresas (Tesla, Amazon, Alphabet, Meta). Liquidarlas de golpe desplomaría su valor bursátil antes de convertirlas en dólares reales.
 * **Capacidad de absorción:** Inyectar cientos de miles de millones de dólares de forma abrupta en economías pequeñas o zonas en conflicto genera inflación y cuellos de botella logísticos si no se ejecuta por fases plurianuales.
 
-Como se desprende este informe, no es suficiente que colaboren las 10 primeras fortunas del mundo sino que hay que hacerlo extensivo a todas aquellas fortunas que superen con mucho las necesidades de sus propietarios. Tampoco sería conveniente dejar a cero a los propietarios sino que deben quedar con la suficiente liquidez para llevar a cabo sus proyectos personales o empresariales pero sin esa avidez por los beneficios que nos caracteriza.
+Como se desprende de este informe, no es suficiente que colaboren las 10 primeras fortunas del mundo sino que hay que hacerlo extensivo a todas aquellas fortunas que superen con mucho las necesidades de sus propietarios. Tampoco sería conveniente dejar a cero a los propietarios sino que deben quedar con la suficiente liquidez para llevar a cabo sus proyectos personales o empresariales pero sin esa avidez por los beneficios que nos caracteriza.
 
 Por último señalar que llevar a cabo un proyecto así requiere de organización, detectar posibles problemas que puedan surgir, poner el interés de cada uno de nosotros en que la tarea llegue a buen puerto para poner en marcha y materializar el mayor proyecto solidario jamás realizado por la humanidad.
 
 De todo corazón deseo convencerles y si mi cuerpo me lo permite ayudaré en todo aquello que esté a mi alcance.
 
 Mi opinión personal, totalmente sometida a crítica, es que solo una esperanza por un verdadero mundo comunista puede empujar este titánico proyecto. Soy comunista pero respeto todas aquellas otras opciones políticas que se basen en "haz el bien y no mires a quien".
+
+Urge salvar a Cuba y a los países en conflicto lo antes posible. No olvidemos a Palestina y Sahara. Mi ignorancia me impide ser tanbién explicitos sobre otros países pero al ONU lo sabe todo.
 
 Amor para todos.
 Vicent
