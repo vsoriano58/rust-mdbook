@@ -33,15 +33,19 @@
   Ahora puedes acceder también a este libro desde: <a href="https://halcon68.es" style="color: green; text-decoration: none;">halcon68.es</a>
 </div>
 
+<!-- toc -->
+
 ---
+
+## La imprescindible labor de los millonarios para la Humanidad
 
 Antes de empezar a desglosar los contenidos del libro de Rust, veamos como los propietarios de las 10 mayores fortunas del mudo podrían contribuir a la reconstrucción de Cuba y simultáneamente producir un enorme impacto huminatrio en favor de las personas más desfavorecidas.
 
 A continuación redacto la justificación de porqué estas diez personas deberían emprender el mayor proyecto de amor de todos los tiempos. Les paso un texto generado por Gemini, la *IA* de Google.
 
-# Análisis de Riqueza Global, Reconstrucción de Cuba e Impacto Humanitario (Diciembre 2026)
+## Análisis de Riqueza Global, Reconstrucción de Cuba e Impacto Humanitario (Diciembre 2026)
 
-## 1. Las 10 personas más ricas del mundo
+### Las 10 personas más ricas del mundo
 
 Según la clasificación mensual de [Forbes (Diciembre 2026)](https://forbes.es "Forbes lista las 10 personas mas ricas del mundo diciembre 2026"), las diez mayores fortunas del planeta pertenecen exclusivamente a empresarios estadounidenses:
 
@@ -63,7 +67,7 @@ Según la clasificación mensual de [Forbes (Diciembre 2026)](https://forbes.es 
 
 ---
 
-## 2. ¿Cuánto costaría poner a punto las infraestructuras de Cuba?
+### ¿Cuánto costaría poner a punto las infraestructuras de Cuba?
 
 De acuerdo con estimaciones presentadas en foros de análisis económico sobre la isla en 2026, la reconstrucción y modernización integral de Cuba requeriría una inversión de entre **$275.000 millones y $375.000 millones de dólares** ejecutada en un horizonte de **10 a 15 años**.
 
@@ -76,7 +80,7 @@ De acuerdo con estimaciones presentadas en foros de análisis económico sobre l
 
 ---
 
-## 3. ¿Cómo resolver los problemas más urgentes del mundo vía Naciones Unidas?
+## ¿Cómo resolver los problemas más urgentes del mundo vía Naciones Unidas?
 
 Si se transfiriera el capital restante (**~$2,386 billones de dólares**) a las agencias de [Naciones Unidas](https://un.org "Naciones Unidas pagina oficial"), se podrían cubrir durante décadas los presupuestos de crisis humanitarias y desarrollo básico, aunque con límites frente al coste total de la Agenda 2030:
 
@@ -109,7 +113,7 @@ Vicent
 
 ----
 
-# Introducción al Libro sobre `Rust`
+## Introducción al Libro sobre `Rust`
 
 Bienvenido a este manual práctico y progresivo sobre **Rust**.
 
@@ -119,9 +123,10 @@ Este libro está diseñado como un cuaderno de ruta estructurado en **tres nivel
 
 ---
 
+*Las mariposas viajan en silencio cuando las dejan volar.*
+
 Aprender un lenguaje como Rust requiere paciencia, curiosidad y no rendirse cuando el compilador nos corrige una y otra vez. Este libro nace del deseo de acompañarte en ese camino, con calma y paso a paso. Antes de entrar en materia, quiero compartir contigo unas líneas personales a modo de bienvenida:
 
-> Las mariposas viajan en silencio cuando las dejan volar.
 > Este poema lo escribí hace unos cuarenta y cinco años.
 >
 > *Si algún día no ves en mis ojos la sonrisa,*  
@@ -204,7 +209,7 @@ Este libro es una **obra viva en constante evolución**. Todos los temas cuentan
 
 * **Todos los temas de los niveles `Básico`, `Ampliación`, `Especializados` y `monográficos` han sido revisados.**
 
-## Reflexión final: Capitalismo y los límites del crecimiento
+## Reflexión final: El Capitalismo y los límites del crecimiento
 
 > *Antes de sumergirnos de lleno en el código y la arquitectura de Rust, queremos compartir una breve reflexión personal. Porque la tecnología no existe en el vacío, sino dentro de un mundo finito que nos sostiene.*
 
@@ -264,8 +269,6 @@ No se debe asfixiar, boicotear, bloquear, vilipendiar y amenazar militarmente a 
 **¡Basta ya de bloquear y amenazar a Cuba!**
 
 Lo digo por el presidente de EE.UU Donald Trump. Ya está bien, deja a Cuba y al mundo en paz.
-
-Elon Musk. ¿No dices que tienes  1,05 billones de dólares ? Podrías hacer un donativo a Cuba para que pongan sus infraestructuras a punto y puedan funcionar como país.
 
 Un gato mahulla al despertar la mañana y los camellos caminan hacia Belén.
 
@@ -347,11 +350,12 @@ Vicente Soriano. Comunista.
   <img src="./imagenes/Che_Guevara_-_Guerrillero_Heroico_by_Alberto_Korda.jpg" alt="Ghe Guevara" width="1024" style="mix-blend-mode: lighten;">
 </div>
 
-Che Gevara: El revolucionario. Dio su vida y su inmensa valía para impedir lo que ahora tenemos.
+Che Gevara: Dio su vida, su amor revolucionario  y su inmensa valía para abolir el capitalismo.
 
 <iframe width="1124" height="843" src="https://www.youtube.com/embed/04854XqcfCY" title="Queen - We Are The Champions (Official Video Remastered)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 Freddie Mercury: Mi músico, cantante y actor favorito.
+
 Queen - We Are The Champions (Official Video Remastered)
 
 <iframe width="1159" height="843" src="https://www.youtube.com/embed/WDGKU8oeNjM?si=tCYBEUXGlxstIZVk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -404,8 +408,3 @@ Vicent
 <p style="margin:100px"; align="center">----------</p>
 
 ---
-
-<h1 style="color:white">Vicent Soriano:</h1>
-<div class="segal">
-	<p class="rojo">Donal Trump, "hombre naranja", baila si quieres pero... ríndete</p>
-</div>
