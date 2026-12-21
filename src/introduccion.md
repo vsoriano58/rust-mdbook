@@ -346,6 +346,10 @@ Mi abuelo Daniel. Comunista. Fusilado en el 39 por los fascistas.
 
 Vicente Soriano. Comunista.
 
+Busquen a todos los rojos que están en las fosas y en las cunetas, exhumen sus restos y denles digna sepultura para reparar el dolor de sus seres queridos. Los otros, los fascistas caidos, ya fueron homenajeados y sus nombre exhibidos en monumentos con cruces delante de las iglesias para humillar, si aún cabía más, a los republicanos.
+
+Estoy seguro de que lo harán.
+
 <div style="max-width: 82ch; text-align: center; margin: 20px 0;">
   <img src="./imagenes/Che_Guevara_-_Guerrillero_Heroico_by_Alberto_Korda.jpg" alt="Ghe Guevara" width="1024" style="mix-blend-mode: lighten;">
 </div>
