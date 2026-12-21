@@ -101,9 +101,10 @@ De todo corazón deseo convencerles y si mi cuerpo me lo permite ayudaré en tod
 
 Mi opinión personal, totalmente sometida a crítica, es que solo una esperanza por un verdadero mundo comunista puede empujar este titánico proyecto. Soy comunista pero respeto todas aquellas otras opciones políticas que se basen en "haz el bien y no mires a quien".
 
-Urge salvar a Cuba y a los países en conflicto lo antes posible. No olvidemos a Palestina y Sahara. Mi ignorancia me impide ser tanbién explicitos sobre otros países pero al ONU lo sabe todo.
+Urge salvar a Cuba y a los países en conflicto lo antes posible. No olvidemos a Palestina y Sahara. Mi ignorancia me impide ser tanbién explicito sobre otros países pero al ONU lo sabe todo.
 
 Amor para todos.
+
 Vicent
 
 ----
