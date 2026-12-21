@@ -33,6 +33,79 @@
   Ahora puedes acceder también a este libro desde: <a href="https://halcon68.es" style="color: green; text-decoration: none;">halcon68.es</a>
 </div>
 
+---
+
+Antes de empezar a desglosar los contenidos del libro de Rust, veamos como los propietarios de las 10 mayores fortunas del mudo podrían contribuir a la reconstrucción de Cuba y simultáneamente producir un enorme impacto huminatrio en vfavor de las personas más desfavorecidas.
+
+A continuación redacto la justificación de porqué estas diez personas deberían emprender el mayor proyecto de amor de todos los tiempos. Les paso un texto generado por Gemini, la *IA* de Google.
+
+# Análisis de Riqueza Global, Reconstrucción de Cuba e Impacto Humanitario (Diciembre 2026)
+
+## 1. Las 10 personas más ricas del mundo
+
+Según la clasificación mensual de [Forbes (Diciembre 2026)](https://forbes.es "Forbes lista las 10 personas mas ricas del mundo diciembre 2026"), las diez mayores fortunas del planeta pertenecen exclusivamente a empresarios estadounidenses:
+
+| Puesto | Nombre | Fortuna (USD) | Fuente principal de riqueza |
+| :--- | :--- | :--- | :--- |
+| **1** | **Elon Musk** | $890.000 millones | Tesla, SpaceX |
+| **2** | **Jeff Bezos** | $377.000 millones | Amazon |
+| **3** | **Larry Page** | $244.000 millones | Google (Alphabet) |
+| **4** | **Sergey Brin** | $225.000 millones | Google (Alphabet) |
+| **5** | **Mark Zuckerberg** | $218.000 millones | Meta (Facebook) |
+| **6** | **Michael Dell** | $194.000 millones | Dell Technologies |
+| **7** | **Warren Buffett** | $158.000 millones | Berkshire Hathaway |
+| **8** | **Steve Ballmer** | $153.000 millones | Microsoft |
+| **9** | **Rob Walton** | $152.000 millones | Walmart |
+| **10** | **Larry Ellison** | $150.000 millones | Oracle |
+| **TOTAL** | **Top 10 Global** | **$2.761.000 millones** *(2,761 billones)* | **Concentración tecnológica y minorista** |
+
+*(Nota: En el seguimiento en tiempo real de [Forbes Real-Time Billionaires](https://forbes.com "Forbes Real Time Billionaires"), las fluctuaciones bursátiles elevan esta suma conjunta por encima de los **2,873 billones de dólares**).*
+
+---
+
+## 2. ¿Cuánto costaría poner a punto las infraestructuras de Cuba?
+
+De acuerdo con estimaciones presentadas en foros de análisis económico sobre la isla en 2026, la reconstrucción y modernización integral de Cuba requeriría una inversión de entre **$275.000 millones y $375.000 millones de dólares** ejecutada en un horizonte de **10 a 15 años**.
+
+### Desglose de prioridades críticas:
+* **Sistema eléctrico (Urgente):** Entre **$5.000 y $8.000 millones** (plazo de 3 a 5 años para renovar centrales termoeléctricas obsoletas y desplegar generación inmediata).
+* **Agua y alcantarillado:** Más de **$8.000 millones** (24 meses para estabilización básica y hasta 10 años para una red moderna).
+* **Resto de sectores clave:** Vivienda, carreteras, ferrocarriles, telecomunicaciones, agricultura y turismo absorberían el resto del presupuesto hasta alcanzar los $375.000 millones.
+
+> **Comparativa:** Poner a punto Cuba al 100 % consumiría apenas entre el **10 % y el 13,6 %** de la fortuna acumulada por estas 10 personas, dejando un remanente superior a los **2,38 billones de dólares**.
+
+---
+
+## 3. ¿Cómo resolver los problemas más urgentes del mundo vía Naciones Unidas?
+
+Si se transfiriera el capital restante (**~$2,386 billones de dólares**) a las agencias de [Naciones Unidas](https://un.org "Naciones Unidas pagina oficial"), se podrían cubrir durante décadas los presupuestos de crisis humanitarias y desarrollo básico, aunque con límites frente al coste total de la Agenda 2030:
+
+### A. Lo que SÍ se resolvería de inmediato y a medio plazo:
+1. **Crisis humanitarias activas (OCHA):** La ONU solicita unos **$33.000 a $37.000 millones anuales** para asistir a más de 135 millones de personas afectadas por guerras, desplazamientos y desastres climáticos (Sudán, Gaza, Siria, etc.). Este fondo cubriría el **100 % de las emergencias humanitarias globales durante más de 60 años**.
+2. **Erradicación del hambre mundial (FAO / PMA):** Según estimaciones de la ONU, acabar con el hambre en el planeta requiere unos **$93.000 millones al año** (mientras que el Programa Mundial de Alimentos necesita unos $13.000 millones anuales para asistencia alimentaria de emergencia). Con el fondo disponible se financiaría la erradicación total del hambre durante **más de 25 años**.
+3. **Brecha de digitalización inclusiva:** Cerrar la brecha digital en países en desarrollo cuesta **$468.000 millones anuales** según la UNCTAD; se podría financiar íntegramente durante **5 años**.
+
+### B. El límite estructural (Objetivos de Desarrollo Sostenible):
+* Según la [UNCTAD](https://unctad.org "UNCTAD Naciones Unidas"), alcanzar todos los **Objetivos de Desarrollo Sostenible (ODS)** a nivel global cuesta entre **$5,4 y $6,4 billones de dólares cada año** (con un déficit de financiación anual estimado por la ONU en unos **$4 billones**).
+* **Conclusión financiera:** Aunque la fortuna del Top 10 resolvería las emergencias agudas (hambre, refugiados, agua y reconstrucción de países enteros como Cuba) durante décadas, **no bastaría para cubrir ni un solo año** del déficit estructural completo de los ODS mundiales.
+
+### C. Obstáculos prácticos de ejecución:
+* **Liquidez del patrimonio:** Estas fortunas no están en dinero en efectivo, sino en acciones de empresas (Tesla, Amazon, Alphabet, Meta). Liquidarlas de golpe desplomaría su valor bursátil antes de convertirlas en dólares reales.
+* **Capacidad de absorción:** Inyectar cientos de miles de millones de dólares de forma abrupta en economías pequeñas o zonas en conflicto genera inflación y cuellos de botella logísticos si no se ejecuta por fases plurianuales.
+
+Como se desprende este informe, no es suficiente que colaboren las 10 primeras fortunas del mundo sino que hay que hacerlo extensivo a todas aquellas fortunas que superen con mucho las necesidades de sus propietarios. Tampoco sería conveniente dejar a cero a los propietarios sino que deben quedar con la suficiente liquidez para llevar a cabo sus proyectos personales o empresariales pero sin esa avidez por los beneficios que nos caracteriza.
+
+Por último señalar que llevar a cabo un proyecto así requiere de organización, detectar posibles problemas que puedan surgir, poner el interés de cada uno de nosotros en que la tarea llegue a buen puerto para poner en marcha y materializar el mayor proyecto solidario jamás realizado por la humanidad.
+
+De todo corazón deseo convencerles y si mi cuerpo me lo permite ayudaré en todo aquello que esté a mi alcance.
+
+Mi opinión personal, totalmente sometida a crítica, es que solo una esperanza por un verdadero mundo comunista puede empujar este titánico proyecto. Soy comunista pero respeto todas aquellas otras opciones políticas que se basen en "haz el bien y no mires a quien".
+
+Amor para todos.
+Vicent
+
+----
+
 # Introducción al Libro sobre `Rust`
 
 Bienvenido a este manual práctico y progresivo sobre **Rust**.
