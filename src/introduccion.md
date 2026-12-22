@@ -24,10 +24,15 @@
  <span class="asc-w">\    </span><span class="asc-g">Ubuntu</span>         <span class="asc-g">Rust</span>      <span class="asc-w">/</span>
   <span class="asc-w">'---------------------------'</span>
 </pre>
+</div>
+
 <p class="ascii-caption">
 <b>Sinergia en código abierto:</b> el criterio humano y la asistencia de la IA trabajando juntos sobre el ecosistema libre de Ubuntu y Rust.
 </p>
-</div>
+
+<p class="ascii-caption">
+Los <b>hombres</b> debemos reconocer el el inmenso trabajo que realizan las <b>mujeres</b> y valorarlo en consecuencia, sea de la naturaleza que sea.</b>
+</p>
 
 <div style="margin-top: 50px;">
   Ahora puedes acceder también a este libro desde: <a href="https://halcon68.es" style="color: green; text-decoration: none;">halcon68.es</a>
