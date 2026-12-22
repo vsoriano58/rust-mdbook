@@ -36,7 +36,7 @@ Los <b>hombres</b> debemos reconocer el el inmenso trabajo que realizan las <b>m
 
 ## Prefacio
 
-*Los kinces*
+***Los kinces***
 
 Los kinces son una raza animal completamente emparejada con los linces pero tienen una particularidad fundamenteal: las hembras kinces pueden decidir el número de hijes que van a tener. Se alimentan básicamente de conejos y son habiles cazadores.
 
@@ -44,11 +44,11 @@ En Jarandilla de la Vega, un pueblo de Cáceres, los agricultores sufrían una s
 
 Después de una reunión para exponer el problema, decidieron soltar dos parejas de kinces para acabar con él.
 
-Al principio bien, mantenían los conejos a raya pero con tan abundante comida empezaron a areproducires de manera alarmante. La polación de conejos empezó a menguar drásticamente hasta el punto que los kinces se vieron obligados a buscar conejos fuera de los límites del pueblo, cosa que tenían prohibida por la matriarca de la colonia.
+Al principio bien, mantenían los conejos a raya pero con tan abundante comida empezaron a reproducires de manera alarmante. La polación de conejos empezó a menguar drásticamente hasta el punto de que los kinces se vieron obligados a buscar conejos fuera de los límites del pueblo, cosa que tenían prohibida por la matriarca de la colonia.
 
 Así las cosas, la matriarca hizo un bando y anunció que las parejas de kinces tenían que tener, todas, dos hijes. Pero con tan esctricta restricción la cosa tampoco funcionó. Muchas parejas se quedaron sin procrear y otras, aún queriendo cumplir la norma, tenían más de dos hijes.
 
-Cambió entonces su estrategia y sacó cuentas en todas las redes sociales para todes les kinces. Ella puso el primer mensaje en todas ellas:
+Cambió entonces su estrategia y "sacó cuentas" en todas las redes sociales para todes les kinces. Ella puso el primer mensaje en todas las cuentas:
 
 Miren, estamos incumpliendo la norma entre todes. He cambiado la norma, les he dado de alta a todes en redes sociales y cada una de ustedes debe contactar con otra pareja para que la suma de descendencias sea cuatro. Es decir, si una pareja quiere tener un hije, puede contactar con otra pareja que quiere tener tres hijes y así la norma se cumplirá porque todas ustedes están capacitadas para tener el número de hijes al que se comprometieron. Las que no quieran tener hijes, que se asocien con quien quiera tener cuatro.
 
@@ -56,7 +56,7 @@ Las parejas de kinces empezaron a contactar y siempre encontraban una complement
 
 Tal vez fuera una cosa mágica pero aquello funcionó.
 
-Al cabo del tiempo, la población de kinces se estabilizó en un número óptimo relacionado con la población de conejos que querían tener en el pueblo. La matriarca ya había pactado esa población con el alcalde Jarandilla.
+Al cabo del tiempo, la población de kinces se estabilizó en un número óptimo relacionado con la población de conejos que querían tener en el pueblo. La matriarca ya había pactado esa población con el alcalde de Jarandilla.
 
 Los conejos ya no devoraban las plantaciones de los agricultores, ya no iban saltando por las carreteras y produciendo accidentes. Estaban escondiditos cerca de sus madrigueras. 
 
