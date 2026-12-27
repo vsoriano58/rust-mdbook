@@ -34,6 +34,8 @@
 Los <b>hombres</b> debemos reconocer el el inmenso trabajo que realizan las <b>mujeres</b> y valorarlo en consecuencia, sea de la naturaleza que sea.</b>
 </p>
 
+### ¡SI LOS HDLGP VOLARAN TAPARÍAN EL SOL!
+
 ## Prefacio
 
 ***Los kinces***
