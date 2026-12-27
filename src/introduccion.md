@@ -56,11 +56,15 @@ Algunos cristianos, algunos que se dicen cristianos, descienden de aquellos que 
 
 ---
 
-Los cristianos buenos los echaron a los leones. ¿Qué queda ahora? Inmensos templos entre cuyas paredes no pueden dormir los sin techo, sotanas para cubrir sus vergúenzas, anillos, báculos, palios y demás chatarreriía para escarnio de los buenos. Se inventan un cielo y un infierno y se labran el camino para morir entre llamas.
+Los cristianos buenos los echaron a los leones. ¿Qué queda ahora? Inmensos templos entre cuyas paredes no pueden dormir los sin techo, sotanas para cubrir sus vergúenzas, anillos, báculos, palios y demás chatarrería para escarnio de los buenos. Se inventan un cielo y un infierno y se labran el camino para morir entre llamas.
 
 ---
 
 Todos los jefes evangélicos que bendicieron a Trump posando sus manos en su cabeza, deben analizar si el susodicho hombre naranja ha actuado como ellos deseaban. En caso de ser cierto y según sus propias creencias, su lugar de reposo está tan profundo y caliente como el de los que mataron a Jesús.
+
+---
+
+En el territorio llamadao actualmente "Israel" solo hay dos tipos de personas: Defensores del pueblo y terroristas. El pueblo se llama Palestina y los terroristas sionistas".
 
 ## Prefacio
 
