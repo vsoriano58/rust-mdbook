@@ -46,6 +46,8 @@ Hace 30 años que me dijeron que soy un enfermo mental siendo mucho más brillan
 
 Pasarle el mensaje a mi psiquiatra Carlos García Yuste.
 
+<P style="text-align: center; color:red"> OJALÁ LES REVIENTE LA CABEZA A TODOS AQUELLOS QUE UTILICAEN LA <b><i>IA </i></b>O PIENSEN UTILIZARLA PARA HACER EL MAL.</p>
+
 ## Prefacio
 
 ***Los kinces***
