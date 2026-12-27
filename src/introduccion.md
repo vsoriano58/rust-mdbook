@@ -54,6 +54,10 @@ Pasarle el mensaje a mi psiquiatra Carlos García Yuste.
 
 Algunos cristianos, algunos que se dicen cristianos, descienden de aquellos que mataron a Cristo, crucificándolo y humilládolo en la Cruz. Con todos sus rulos y parafernalia de judíos ortodoxos, ahora quieren terminar de matar también a los palestinos. No les ha resultado bastante lección pagar duarnte 2000 años, quieren otros 2000. Hijos de Puta. Ir leer la Torá allá al infierno que es donde debéis estar, malnacidos. Israel está podrido como nunca ha estado. Todos los jefes de gobierno actuales y los últimos que han estado activos, se van a quemar en el infierno si no salen de Palestina a toda hostia. Netanyahu, dirije la estampida y se el primero en esfumarte.
 
+---
+
+Los cristianos buenos los echaron a los leones. ¿Qué queda ahora? Inmensos templos entre cuyas paredes no pueden dormir los sin techo, sotanas para cubrir sus vergúenzas, anillos, báculos, palios y demás chatarreriía para escarnio de los buenos. Se inventan un cielo y un infierno y se labran el camino para morir entre llamas.
+
 ## Prefacio
 
 ***Los kinces***
