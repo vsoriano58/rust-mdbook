@@ -36,6 +36,8 @@ Los <b>hombres</b> debemos reconocer el el inmenso trabajo que realizan las <b>m
 
 ### ¡SI LOS HDLGP VOLARAN TAPARÍAN EL SOL!
 
+No me gusta que la gente tenga licencia para matar o herir mortalmente.
+
 ## Prefacio
 
 ***Los kinces***
