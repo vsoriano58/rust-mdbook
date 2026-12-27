@@ -46,11 +46,11 @@ Hace 30 años que me dijeron que soy un enfermo mental siendo mucho más brillan
 
 Pasarle el mensaje a mi psiquiatra Carlos García Yuste.
 
-<P style="text-align: center; color:red"> OJALÁ LES REVIENTE LA CABEZA A TODOS AQUELLOS QUE UTILICAEN LA <b><i><span style=color:white>IA </span></i></b>O PIENSEN UTILIZARLA PARA HACER EL MAL.</p>
+<P style="text-align: center; color:red"> OJALÁ LES REVIENTE LA CABEZA A TODOS AQUELLOS QUE UTILICAEN LA <b><i><span style=color:green>IA </span></i></b>O PIENSEN UTILIZARLA PARA HACER EL MAL.</p>
 
-<P style="text-align: center; color:red"> Los que van a <b><i><span style="color:white">cazar</span></i></b> por gusto o deporte que se peguen primero un tiro en los huevos, a ver si les gusta. Las mujeres no suelen cazar, seducen, pero si se les ocurre, otro en los ovarios.</p>
+<P style="text-align: center; color:red"> Los que van a <b><i><span style="color:green">cazar</span></i></b> por gusto o deporte que se peguen primero un tiro en los huevos, a ver si les gusta. Las mujeres no suelen cazar, seducen, pero si se les ocurre, otro en los ovarios.</p>
 
-<P style="text-align: center; color:red"> Las corridas de <b><i><span style=color:white>toros</span></i></b> y todo tipo de maltrato animal queda prohibido desde este momento.</p
+<P style="text-align: center; color:red"> Las corridas de <b><i><span style=color:green>toros</span></i></b> y todo tipo de maltrato animal queda prohibido desde este momento.</p
 
 ## Prefacio
 
