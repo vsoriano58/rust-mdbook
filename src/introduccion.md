@@ -52,11 +52,11 @@ Pasarle el mensaje a mi psiquiatra Carlos García Yuste.
 
 <P style="text-align: center; color:red"> Las corridas de <b><i><span style=color:green>toros</span></i></b> y todo tipo de maltrato animal queda prohibido desde este momento.</p
 
-Algunos cristianos, algunos que se dicen cristianos, descienden de aquellos que mataron a Cristo, crucificándolo y humilládolo en la Cruz. Con todos sus rulos y parafernalia de judíos ortodoxos, ahora quieren terminar de matar también a los palestinos. No les ha resultado bastante lección pagar duarnte 2000 años, quieren otros 2000. Hijos de Puta. Ir leer la Torá allá al infierno que es donde debéis estar, malnacidos. Israel está podrido como nunca ha estado. Todos los jefes de gobierno actuales y los últimos que han estado activos, se van a quemar en el infierno si no salen de Palestina a toda hostia. Netanyahu, dirije la estampida y se el primero en esfumarte.
+Algunos cristianos, algunos que se dicen cristianos, descienden de aquellos que mataron a Cristo, crucificándolo y humilládolo en la Cruz. Con todos sus rulos y parafernalia de judíos ortodoxos, ahora quieren terminar de matar también a los palestinos. No les ha resultado bastante lección pagar duarnte 2000 años, quieren otros 2000. Hijos de Puta. Ir a leer la Torá allá al infierno que es donde debéis estar, malnacidos. Israel está podrido como nunca ha estado. Todos los jefes de gobierno actuales y los últimos que han estado activos, se van a quemar en el infierno si no salen de Palestina a toda hostia. Netanyahu, dirije la estampida y se el primero en esfumarte.
 
 ---
 
-Los cristianos buenos los echaron a los leones. ¿Qué queda ahora? Inmensos templos entre cuyas paredes no pueden dormir los sin techo, sotanas para cubrir sus vergúenzas, anillos, báculos, palios y demás chatarrería para escarnio de los buenos. Se inventan un cielo y un infierno y se labran el camino para morir entre llamas.
+Los cristianos buenos los echaron a los leones. ¿Qué queda ahora? Inmensos templos entre cuyas paredes no pueden dormir los sin techo, sotanas para cubrir sus vergúenzas, anillos, báculos, palios y demás chatarrería para burlarse de los buenos. Se inventan un cielo y un infierno y se labran el camino para morir entre llamas.
 
 ---
 
@@ -64,7 +64,7 @@ Todos los jefes evangélicos que bendicieron a Trump posando sus manos en su cab
 
 ---
 
-En el territorio llamadao actualmente "Israel" solo hay dos tipos de personas: Defensores del pueblo y terroristas. El pueblo se llama Palestina y los terroristas sionistas".
+En el territorio llamado actualmente "Israel" solo hay dos tipos de personas: Defensores del pueblo y terroristas. El pueblo se llama Palestina y los terroristas sionistas".
 
 ## Prefacio
 
