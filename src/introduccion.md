@@ -38,6 +38,14 @@ Los <b>hombres</b> debemos reconocer el el inmenso trabajo que realizan las <b>m
 
 No me gusta que la gente tenga licencia para matar o herir mortalmente.
 
+### La psiquiatría es una Locura
+
+Hace 30 años que me dijeron que soy un enfermo mental siendo mucho más brillante que ellos; no han rectificado y persisten en su actidud represiva, inmoral y contranaturaa.
+
+¿Porque hablo de locura? Porque no son capaces de observar en la naturaleza criaturas diversas. Han querido destruir a los homosexuales durante algún tiempo y ahora también pretenden destruir a las personas que se muestran más sensibles de lo que ellos pueden tolerar. Esa profesión debería desaparacer porque los pacientes que tienen necesitan cuidados humanos, no sesiones de corrientes eléctricas (electroshocs).
+
+Pasarle el mensaje a mi psiquiatra Carlos García Yuste.
+
 ## Prefacio
 
 ***Los kinces***
