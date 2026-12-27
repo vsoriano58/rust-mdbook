@@ -52,6 +52,8 @@ Pasarle el mensaje a mi psiquiatra Carlos García Yuste.
 
 <P style="text-align: center; color:red"> Las corridas de <b><i><span style=color:green>toros</span></i></b> y todo tipo de maltrato animal queda prohibido desde este momento.</p
 
+Algunos cristianos, algunos que se dicen cristianos, descienden de aquellos que mataron a Cristo, crucificándolo y humilládolo en la Cruz. Con todos sus rulos y parafernalia de judíos ortodoxos, ahora quieren terminar de matar también a los palestinos. No les ha resultado bastante lección pagar duarnte 2000 años, quieren otros 2000. Hijos de Puta. Ir leer la Torá allá al infierno que es donde debéis estar, malnacidos. Israel está podrido como nunca ha estado. Todos los jefes de gobierno actuales y los últimos que han estado activos, se van a quemar en el infierno si no salen de Palestina a toda hostia. Netanyahu, dirije la estampida y se el primero en esfumarte.
+
 ## Prefacio
 
 ***Los kinces***
