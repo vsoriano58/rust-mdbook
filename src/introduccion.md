@@ -78,6 +78,8 @@ En el territorio llamado actualmente "Israel" solo hay dos tipos de personas: De
 
 ¡MUERTE AL CAPITALISMO MUNDIAL!
 
+Preparad los pepinos.
+
 ---
 
 ## Prefacio
