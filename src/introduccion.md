@@ -82,6 +82,8 @@ Preparad los pepinos.
 
 ---
 
+En mi opinión, preparar la transición del capitalismo al socialismo requiere una planificación mundial en donde participen todos los países. Pero las opiniones son como los gustos, los hay para todos los colores.
+
 ## Prefacio
 
 ***Los kinces***
