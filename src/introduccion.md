@@ -66,6 +66,20 @@ Todos los jefes evangélicos que bendicieron a Trump posando sus manos en su cab
 
 En el territorio llamado actualmente "Israel" solo hay dos tipos de personas: Defensores del pueblo y terroristas. El pueblo se llama Palestina y los terroristas sionistas".
 
+---
+
+### Resumen
+
+¡Viva Cuba Libre!
+
+¡Viva Palestina Libre desde el Río hasta el Mar!
+
+¡Viva Sahara Libre!
+
+¡MUERTE AL CAPITALISMO MUNDIAL!
+
+---
+
 ## Prefacio
 
 ***Los kinces***
