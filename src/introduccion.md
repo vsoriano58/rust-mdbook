@@ -137,25 +137,5 @@ Este libro es una **obra viva en constante evolución**. Todos los temas cuentan
 
 * **Todos los temas de los niveles `Básico`, `Ampliación`, `Especializados` y `monográficos` han sido revisados.**
 
-<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
-  <img src="./imagenes/monitores.jpeg" alt="Mi puesto de trabajo" width="1024" style="mix-blend-mode: lighten;">
-</div>
-
-Mi puesto de trabajo.
-
-<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
-  <img src="./imagenes/huelo_daniel.png" alt="Mi abuelo Daniel" width="1024" style="mix-blend-mode: lighten;">
-</div>
-
-Mi abuelo Daniel. Comunista. Fusilado en el 39 por los fascistas.
-
-<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
-  <img src="./imagenes/halcon68.jpeg" alt="Halcón68" width="1024" style="mix-blend-mode: lighten;">
-</div>
-
-Vicente Soriano. Comunista.
-
-
-
 <p style="margin:100px"; align="center">----------</p>
 
