@@ -325,11 +325,18 @@ Nos vemos.
 
 Vicent
 
-<p style="margin:100px"; align="center">----------</p>
-
 ---
 
 <h1 style="color:white">Vicent Soriano:</h1>
 <div class="segal">
 	<p class="rojo">Donal Trump, "hombre naranja", baila si quieres pero... ríndete</p>
 </div>
+
+¡Viva Cuba Libre!
+
+¡Viva Palestina Libre desde el Río hasta el Mar!
+
+¡Viva Sahara Libre!
+
+¡Viva el mundo Libre!
+
