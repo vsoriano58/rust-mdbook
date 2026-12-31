@@ -24,24 +24,16 @@
  <span class="asc-w">\    </span><span class="asc-g">Ubuntu</span>         <span class="asc-g">Rust</span>      <span class="asc-w">/</span>
   <span class="asc-w">'---------------------------'</span>
 </pre>
-</div>
-
 <p class="ascii-caption">
 <b>Sinergia en código abierto:</b> el criterio humano y la asistencia de la IA trabajando juntos sobre el ecosistema libre de Ubuntu y Rust.
 </p>
+</div>
 
-<p class="ascii-caption">
-Los <b>hombres</b> debemos reconocer el el inmenso trabajo que realizan las <b>mujeres</b> y valorarlo en consecuencia, sea de la naturaleza que sea.</b>
-</p>
+<div style="margin-top: 50px;">
+  Ahora puedes acceder también a este libro desde: <a href="https://halcon68.es" style="color: green; text-decoration: none;">halcon68.es</a>
+</div>
 
-
-
-
-<!-- toc -->
-
-----
-
-## Introducción al Libro sobre `Rust`
+# Introducción al Libro sobre `Rust`
 
 Bienvenido a este manual práctico y progresivo sobre **Rust**.
 
@@ -51,10 +43,9 @@ Este libro está diseñado como un cuaderno de ruta estructurado en **tres nivel
 
 ---
 
-*Las mariposas viajan en silencio cuando las dejan volar.*
-
 Aprender un lenguaje como Rust requiere paciencia, curiosidad y no rendirse cuando el compilador nos corrige una y otra vez. Este libro nace del deseo de acompañarte en ese camino, con calma y paso a paso. Antes de entrar en materia, quiero compartir contigo unas líneas personales a modo de bienvenida:
 
+> Las mariposas viajan en silencio cuando las dejan volar.
 > Este poema lo escribí hace unos cuarenta y cinco años.
 >
 > *Si algún día no ves en mis ojos la sonrisa,*  
@@ -137,5 +128,208 @@ Este libro es una **obra viva en constante evolución**. Todos los temas cuentan
 
 * **Todos los temas de los niveles `Básico`, `Ampliación`, `Especializados` y `monográficos` han sido revisados.**
 
+## Reflexión final: Capitalismo y los límites del crecimiento
+
+> *Antes de sumergirnos de lleno en el código y la arquitectura de Rust, queremos compartir una breve reflexión personal. Porque la tecnología no existe en el vacío, sino dentro de un mundo finito que nos sostiene.*
+
+El capitalismo ha conseguido a lo largo de su historia innumerables avances en todas las ramas, pero también retrocesos, algunos de los cuales —como intentaré demostrar a continuación— lo convierten en un sistema insostenible si aspiramos a que el ser humano sobreviva en el planeta durante un periodo largo, como por ejemplo 100 años, 1.000 años o, espero, muchos más.
+
+Adam Smith estableció el principio de la `ley de la oferta y la demanda` en 1976 y desde entonces se emplea en todos los sitemas económicos del Mundo. Según esta ley se logra establecer un precio equilibrado que no se vea sesgado por las circunstancias. Hay numerosos casos que han demostrado que esta ley no puede ser universal, como por ejemplo el mercado inmobiliario que está expulsando a jóvenes y no tan jóvenes que tienen que alquilar habitaciones casi a precio de piso entero.
+
+De esta forma el capitalismo presume de no regular mientras está regulando para los ricos.
+
+Tampoco se regulan las superficies de bosque mínimas en el mundo, ni los glaciares ni los ríos. Numerosas especies animales preciosas (todas) han desaparecido porque no hay regulación. El mundo se divide entre paises ricos y paises que antes llamábamos del `tercer mundo` pero ahora podemos decir del `último mundo` o ni siquiera podemos decir paises (`Palestina`, `Sahara`).
+
+Hacer un pequeño estudio a tan largo plazo como proponemos cuando en la actualidad existen tantos seres humanos viviendo en condiciones casi inhumanas puede parecer una contradicción, pero es la humilde aportación que puedo hacer. Deseo estar equivocado, aunque me siento convencido cada vez que reparo en ello. Mi intención es solo compartir mi punto de vista y suscitar una reflexión para que personas más cualificadas valoren los datos que expongo.
+
+El cambio climático y la acumulación masiva de residuos en nuestro planeta no son más que una consecuencia directa de la naturaleza expansiva del capitalismo.
+
+Hagamos algunas cuentas aproximadas. Los cálculos que vienen a continuación fueron planteados originalmente en 2024, pero siguen siendo plenamente vigentes. El capitalismo utiliza su maquinaria para conseguir un aumento anual en torno al 2 % en el PIB (en países como España se han registrado crecimientos superiores al 3 % en años recientes, por lo que tomar un 2 % global es incluso una hipótesis prudente si aspiramos a que todo el mundo alcance el mismo ritmo de desarrollo).
+
+Dado que el PIB computa el valor de los bienes y servicios finales, un crecimiento del 2 % implica que cada año este volumen aumenta en esa proporción. Formalicemos este crecimiento para un periodo de **N** años respecto a un año base (tomemos 2024):
+
+**PIB(2024 + N) = PIB(2024) × (1,02)<sup>N</sup>**
+
+De la fórmula se deduce que cuando **N** tiende a infinito, **PIB(2024 + N)** tiende también a infinito. Eso, de entrada, es incompatible con el hecho físico de que los recursos del planeta son finitos.
+
+La fórmula anterior no es solo una abstracción teórica. Veamos un par de casos particulares aplicando números redondos:
+
+* Para **N = 100 años** ⇒ **PIB(2124) ≈ PIB(2024) × 7,24**
+* Para **N = 1000 años** ⇒ **PIB(3024) ≈ PIB(2024) × 398.264.651**
+
+A la vista de los resultados podríamos afirmar, casi sin necesidad de más argumentos, que esto es imposible: no va a ocurrir. ¿De dónde van a salir los recursos materiales y energéticos para multiplicar la economía del planeta por casi 400 millones de veces? ¿O acaso estamos asumiendo que la vida humana en la Tierra no se prolongará más allá de 1.000 años? No creo que esa sea nuestra intención.
+
+### A 100 años vista
+
+Ubiquémonos más cerca, a 100 años vista. Si el PIB se multiplica aproximadamente por 7, donde ahora vemos un coche aparcado —simplificando mucho— dentro de 100 años veremos 7 coches aparcados. ¿En el mismo lugar? ¿Cómo cabrían? Donde ahora hay una fábrica, dentro de 100 años veremos o bien una fábrica 7 veces mayor, o bien 7 fábricas iguales a la primera. Y lo mismo ocurriría con las casas, las carreteras o las ciudades.
+
+Obviamente, este factor de 7 no se traduce de forma exacta e inmediata en objetos físicos: el PIB también incluye servicios intangibles y pueden surgir tecnologías que multipliquen el valor económico sin multiplicar las existencias materiales en la misma proporción. Sin embargo, una gran parte del PIB sigue ligada a bienes físicos. Quizás para multiplicar por 7 los bienes materiales no basten 100 años y hagan falta 200, pero con una tasa de crecimiento constante ese escenario se acabará alcanzando. Este cálculo nos da una idea muy clara de hacia dónde nos dirigimos.
+
+Tengamos en cuenta, además, que los aumentos del PIB se destinan en gran parte a crear nuevos puestos de trabajo para absorber el crecimiento de la población. En los últimos 100 años la población mundial se ha multiplicado por 4 (pasando de unos 2.000 millones a más de 8.000 millones de habitantes). Si mantuviéramos esa misma dinámica de crecimiento demográfico durante los próximos 100 años, estaríamos empujando el planeta hacia los 32.000 millones de habitantes, desbordando por completo la capacidad de la Tierra.
+
+Por otro lado, existen estudios demográficos que señalan que la población mundial se estabilizará antes de 100 años en torno a los 11.000 millones de habitantes. Si la población deja de crecer y se estabiliza en una cifra fija, la necesidad de expandir la economía cambia por completo: el crecimiento del PIB no tiene por qué caer necesariamente a cero, pero sí debería disminuir de forma muy notable, llegando por otra vía a la misma conclusión que arrojan nuestros cálculos.
+
+No he querido profundizar todavía en las consecuencias en cuanto a residuos producidos y contaminación medioambiental con una economía 7 veces mayor a la actual. Incluso contando con la energía de fusión —teóricamente limpia e inagotable— para impulsar ese sistema, el resultado físico de dicho proceso económico simplemente no cabría en la Tierra. ¿Multiplicar nuestra huella material por siete en uno o dos siglos?
+
+La solución no puede ser fabricar coches y más coches, porque además de contaminar, ya casi no caben los que hay. Aunque el coche eléctrico no emita gases al circular, sí contamina su sistema de producción, la extracción de minerales para sus baterías y las fuentes fósiles que aún se utilizan para generar gran parte de la electricidad que consume. La energía solar y la eólica por sí solas no bastan para sostener un crecimiento continuo. Si existiera una red de transporte público realmente eficiente —para ir a trabajar, acudir a centros de salud, de ocio o viajar entre ciudades— y solo alquiláramos un coche un día o una semana cuando fuera estrictamente necesario, reduciríamos enormemente ese impacto.
+
+A la luz de estas cifras, queda claro que un aumento anual sostenido del 2 % en el PIB no puede mantenerse de forma permanente.
+
+No soy sociólogo ni matemático, pero la única salida razonable que alcanzo a ver es estabilizar la población mundial en un número óptimo de habitantes y frenar el crecimiento continuo del PIB si queremos que la vida humana en la Tierra se prolongue lo máximo posible. Estos objetivos (estabilizar, frenar) no tienen por qué ser rígidos ni absolutos: pueden funcionar de forma oscilatoria, ajustándose según las necesidades reales para mantener una población estable y garantizar una larga vida a nuestro planeta como hogar habitable.
+
+Mi deseo es que finalice la etapa capitalista lo antes posible en todo el mundo y se instaure el verdadero comunismo, no el capitalismo de estado como en Rusia y China.
+
+Los partidos políticos solo compiten entre si y gana el que más dinero tiene y puede hacer más publicidad engañando a la gente. Eso no tiene de democracia ni la fachada.
+
+Debería haber un solo partido comunista y los que quieran ser líderes que tengan un altavoz gratuito para poder explicarse y ser elegidos. Si después de elegidos el pueblo considera que no cumplen lo prometido, que puedan ser sustituidos mediante iniciativas ciudadanas. Lo mismo para el que se postule como jefe de estado o cualquier otro cargo público.
+
+No se debe asfixiar, boicotear, bloquear, vilipendiar y amenazar militarmente a Cuba y luego decir que el comunismo no funciona. Cuba tiene la experiencia que necesitamos y la generosidad de serie como siempre ha demostrado. Estoy seguro de que nos ayudarán a pesar del desprecio con que los hemos tratado.
+
+**¡Basta ya de bloquear y amenazar a Cuba!**
+
+Lo digo por el presidente de EE.UU Donald Trump. Ya está bien, deja a Cuba y al mundo en paz.
+
+Elon Musk. ¿No dices que tienes  1,05 billones de dólares ? Podrías hacer un donativo a Cuba para que pongan sus infraestructuras a punto y puedan funcionar como país.
+
+Un gato mahulla al despertar la mañana y los camellos caminan hacia Belén.
+
+Es un buen síntoma.
+
+*— Vicente Soriano Ocheda*
+
+## Un poco de sexo que se lleva muy bien con Rust
+
+Este texto lo escribí hace unos años. Lo incorporo al libro porque estoy seguro que es para todos los públicos y no va a hacer daño a nadie.
+
+---Uy! ¿tan pronto llevas la pistola? jajaja.
+
+---La tenía preparada, por si acaso...
+
+---Quítame todo, piel con piel.
+
+---Espera, yo primero.
+
+---Me encanta rozarme contigo. Así, suave, apriéatame un poquito los pezones mmm... despacito... chúpamelos...
+
+---¿Te gusta?
+
+---Si, si. Baja un poco.
+
+---Vale, cojo la senda jajaja
+
+---Ummmm! Más abajo. Alégrame el clítoris un poquito... que bien. Uauuu! Quiero tu boca.
+
+---¡Cierra la ventana que nos ven!
+
+---Déjate de ventanas. Tranquila, iré despacito.
+
+---Uauuu ¿despacito? ... sigue, sigue así...
+
+---Claro, vas a volar...
+
+---Sigue, sigue... !No te corras por favor!... mmm!... Ummm! Uauu... uau uauuuuuuuuuuu!!!... ya.
+
+---Sólo un poco más... Umm! uf ... !Uf !uauuuuuuuuuuu!!!... yo también.
+
+...
+
+...
+
+...
+
+---Voy a cerrar la ventana.
+
+---¡Que bueno! ¿Dóne vas a ir ahora?
+
+---Tengo reunión de amigas para ver si vamos a la mani. ¿Y tú?
+
+---Pues tengo ensayo pero no sé si voy a ir, me has dejado... hecho polvo jajaja
+
+---Venga, no seas perezoso y ves jajaja... estrenáis en catorce dias...
+
+*Vicente Soriano*
+
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="./imagenes/monitores.jpeg" alt="Mi puesto de trabajo" width="1024" style="mix-blend-mode: lighten;">
+</div>
+
+Mi puesto de trabajo.
+
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="./imagenes/huelo_daniel.png" alt="Mi abuelo Daniel" width="1024" style="mix-blend-mode: lighten;">
+</div>
+
+Mi abuelo Daniel. Comunista. Fusilado en el 39 por los fascistas.
+
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="./imagenes/halcon68.jpeg" alt="Halcón68" width="1024" style="mix-blend-mode: lighten;">
+</div>
+
+Vicente Soriano. Comunista.
+
+<div style="max-width: 82ch; text-align: center; margin: 20px 0;">
+  <img src="./imagenes/Che_Guevara_-_Guerrillero_Heroico_by_Alberto_Korda.jpg" alt="Ghe Guevara" width="1024" style="mix-blend-mode: lighten;">
+</div>
+
+Che Gevara: El revolucionario. Dio su vida y su inmensa valía para impedir lo que ahora tenemos.
+
+<iframe width="1124" height="843" src="https://www.youtube.com/embed/04854XqcfCY" title="Queen - We Are The Champions (Official Video Remastered)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+Freddie Mercury: Mi músico, cantante y actor favorito.
+Queen - We Are The Champions (Official Video Remastered)
+
+<iframe width="1159" height="843" src="https://www.youtube.com/embed/WDGKU8oeNjM?si=tCYBEUXGlxstIZVk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+Led Zeppelin: Ser una piedra y no rodar.
+
+<iframe width="1159" height="843" src="https://www.youtube.com/embed/86LSuXi5TLU?list=RD86LSuXi5TLU" title="Hasta Siempre" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+Nathalie Cardone --- "Hasta siempre" `Comandante`
+
+## Hipótesis sobre la condensación energética y la génesis de la materia
+
+En el estado primordial del espacio, la realidad física consistía exclusivamente en un continuo campo energético electromagnético no homogéneo. Lejos de comportarse como una onda plana, este campo primordial presentaba gradientes de densidad con nodos de máxima y mínima amplitud.
+
+En determinadas regiones singulares de alta densidad energética, se produjo una transición de fase mediante la cual la energía confinada `condensó`, dando origen a las primeras partículas subatómicas elementales dotadas simultáneamente de carga energética y masa en reposo.
+
+A partir de este sustrato corpuscular, la interacción electromagnética gobernó los primeros procesos de agregación, vinculando partículas de signo opuesto. Conforme los cúmulos incrementaron su densidad y escala, la interacción gravitatoria —atracción másica— adquirió relevancia dinámica, acelerando el colapso y la estructuración de sistemas complejos.
+
+Esta jerarquía de interacciones permitió la síntesis progresiva de estructuras atómicas estables, enlaces moleculares y, finalmente, los primeros sistemas biológicos unicelulares, punto en el que los mecanismos de la evolución biológica tomaron el relevo de la evolución físico-química. Bajo este marco, la materia viva no es más que una configuración altamente organizada de aquel campo energético original: somos energía estructurada y, por conservación fundamental, siempre lo seremos.
+
+— Vicente Soriano
+
+<p>
+  <span style="color: #FF4B4B;">📌 Deu es amor </span>
+  <span style="color: #FFD700;">📌 Dios es amor </span>
+  <span style="color: #00E676;">📌 الله محبة </span>
+  <span style="color: #00B0FF;">📌 Dieu est amour </span>
+  <span style="color: #FF4081;">📌 Dīvs ir mīlesteiba </span>
+  <span style="color: #FF9100;">📌 God is love </span>
+  <span style="color: #E040FB;">📌 Dio estas amor </span>
+  <span style="color: #1DE9B6;">📌 Diosqa munakuymi </span>
+  <span style="color: #FFEA00;">. . . 📌 Tukuy kay pachapi, tukuy rimaykunapipas Diosqa munakuymi...</span>
+</p
+
+<p>En tot el món i amb totes les llengües <i><b>Déu és amor</b></i>.</p>
+
+Un gran éxito del psicoanálisis.
+
+¡FELICIDADES!
+
+Gracias a todos los que han intervenido.
+========================================
+
+Esperemos saber aprovecharlo entre todos.
+
+Nos vemos.
+
+Vicent
+
 <p style="margin:100px"; align="center">----------</p>
 
+---
+
+<h1 style="color:white">Vicent Soriano:</h1>
+<div class="segal">
+	<p class="rojo">Donal Trump, "hombre naranja", baila si quieres pero... ríndete</p>
+</div>
